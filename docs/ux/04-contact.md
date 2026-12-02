@@ -29,7 +29,7 @@ Two columns above 860px; the aside stacks above the form under 860px so intent a
 - Selected intent: the segment fills Advegen Purple with white text; its description stays available to assistive technology.
 - Invalid on submit: inline error text under each failing field, focus moved to the first error, `aria-describedby` wired.
 - Submitting: button disabled, status reads "Sending…".
-- Success: status confirms, form reset, redirect to `/thanks/` in JS path.
+- Success: status confirms inline, form reset; no redirect. `/thanks/` remains a direct/fallback page.
 - Network/server error: status explains and surfaces the direct email as fallback.
 - JS off: native validation + provider confirmation page; noscript notice explains the difference.
 - Honeypot filled: silently rejected server-side by the provider.

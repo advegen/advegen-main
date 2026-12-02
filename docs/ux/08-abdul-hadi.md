@@ -20,7 +20,7 @@
 **First:** the relationship to Advegen ("contributor", "contract basis"). **One action:** go to the studio's contact or about page — this page is not a separate business.
 
 ## 5. Responsive
-Same two-column person hero as `/ali-nisar`; stacks under 860px with the monogram below the actions. Prose stays within measure.
+Same two-column person hero as `/muhammad-ali`; stacks under 860px with the monogram below the actions. Prose stays within measure.
 
 ## 6. States
 Static. No project collection — intentionally, because there is no approved public work to list. Nothing here is a "coming soon" placeholder.

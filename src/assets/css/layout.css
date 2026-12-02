@@ -9,7 +9,7 @@
   }
 
   .section--mist {
-    background: var(--mist);
+    background: var(--surface-soft);
   }
 
   .section--wash {
@@ -55,7 +55,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--white);
+    background: var(--surface);
     border-block-end: 1px solid var(--line);
   }
 
@@ -103,7 +103,7 @@
 
   .nav-desktop a:hover,
   .nav-desktop a[aria-current="page"] {
-    border-block-end-color: var(--purple);
+    border-block-end-color: var(--accent-ink);
   }
 
   /* Native disclosure menu — no JS required */
@@ -125,7 +125,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    border-block-end: 1px solid var(--charcoal);
+    border-block-end: 1px solid var(--border-strong);
   }
 
   .menu > summary::-webkit-details-marker {
@@ -133,7 +133,7 @@
   }
 
   .menu[open] > summary {
-    color: var(--purple);
+    color: var(--accent-ink);
   }
 
   .menu-panel {
@@ -141,7 +141,7 @@
     inset-inline-end: 0;
     top: calc(100% + 0.75rem);
     min-width: 15rem;
-    background: var(--white);
+    background: var(--surface);
     border: 1px solid var(--line);
     padding: var(--s-2);
   }
@@ -198,7 +198,7 @@
   }
 
   .hero-aside {
-    border-block-start: 1px solid var(--charcoal);
+    border-block-start: 1px solid var(--border-strong);
     padding-block-start: var(--s-2);
   }
 

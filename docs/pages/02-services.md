@@ -14,7 +14,7 @@ Founders comparing agencies; marketing leads who need scope language; visitors f
 | Claim | Source |
 |---|---|
 | Core offer: SEO (+AEO/GEO), Content, Branding | D4 |
-| Strategy across all channels; omnichannel social | D4 |
+| Strategy across all channels; omnichannel marketing | D4 |
 | Five pillars | Build guide's 3–5 rule + D4 |
 | Process (Discovery → Strategy → Execution → Refinement) | Build guide §4 |
 | Engagement models | Company Profile |
@@ -39,7 +39,7 @@ stack:     { strategy, growth, architecture }
 ```
 
 ## 7. States
-Static. Deep-link anchors (`#branding`, `#seo`, `#aeo-geo`, `#content`, `#social`, `#strategy`) are stable and used by the home page.
+Static. Deep-link anchors (`#branding`, `#seo`, `#aeo-geo`, `#content`, `#omnichannel`, `#strategy`) are stable and used by the home page. A hidden `#social` anchor keeps pre-rename links working.
 
 ## 8. Accessibility
 - H1 once; hidden H2 for the grid; H2 per pillar; H3 for the four blocks.
@@ -51,7 +51,7 @@ Static. Deep-link anchors (`#branding`, `#seo`, `#aeo-geo`, `#content`, `#social
 No images. Text-only page; LCP is the H1. CSS shared bundle only; no page-specific JS.
 
 ## 10. SEO / AEO
-- Title: `Services — Branding, SEO, AEO & GEO, Content, Social | Advegen`
+- Title: `Services — Branding, SEO, AEO/GEO, Content, Omnichannel | Advegen` (65 characters)
 - JSON-LD: `Service` with `hasOfferCatalog` listing all five services with URLs.
 - Answer-first structure (problem → work → outcome) supports snippet extraction.
 - Internal links: `/contact/`, `/work/`, home via breadcrumb.

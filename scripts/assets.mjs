@@ -17,16 +17,28 @@ async function css() {
 }
 
 async function js() {
-  await build({
-    entryPoints: ["src/assets/ts/main.ts"],
-    bundle: true,
-    format: "esm",
-    target: ["es2022"],
-    minify: prod,
-    sourcemap: prod ? false : "inline",
-    outfile: "_site/assets/js/main.js",
-    logLevel: "warning"
-  });
+  await Promise.all([
+    build({
+      entryPoints: ["src/assets/ts/main.ts"],
+      bundle: true,
+      format: "esm",
+      target: ["es2022"],
+      minify: prod,
+      sourcemap: prod ? false : "inline",
+      outfile: "_site/assets/js/main.js",
+      logLevel: "warning"
+    }),
+    build({
+      entryPoints: ["src/assets/ts/theme.ts"],
+      bundle: true,
+      format: "iife",
+      target: ["es2020"],
+      minify: prod,
+      sourcemap: false,
+      outfile: "_site/assets/js/theme.js",
+      logLevel: "warning"
+    })
+  ]);
   console.log("js   built");
 }
 

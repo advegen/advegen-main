@@ -32,10 +32,10 @@ Intro → contact layout (aside + form) → form → JS enhancement.
 - Submit: `fetch(endpoint, {method:"post", body: FormData})`; success when `result.success === true`.
 
 ## 7. States
-Default · invalid (per-field) · submitting (button disabled) · success (reset + `/thanks/`) · error (direct email fallback) · no-JS (native post, provider confirmation) · spam (provider reject).
+Default · invalid (per-field, described inline) · submitting (button disabled) · success (form reset + inline status; `/thanks/` is a direct/fallback page) · error (direct email fallback) · no-JS (native validation and post, provider confirmation) · spam (provider reject).
 
 ## 8. Accessibility
-Labels + `fieldset/legend`; the intent control is three real radios in three flat segments (the input is visually hidden, not removed), so arrow keys and `checked` state still work; `aria-describedby` on name/email/message; error `<p hidden>` toggled; `#form-status` is `role="status" aria-live="polite"`; submit is a real `<button>`; no `novalidate`, so native checks still run without JS.
+Labels + `fieldset/legend`; the intent control is three real radios in three flat segments (the input is visually hidden, not removed), so arrow keys and `checked` state still work; `aria-describedby` on name/email/message, the intent fieldset and consent; `aria-invalid` on the invalid control/group; error `<p hidden>` toggled; `#form-status` is `role="status" aria-live="polite"`; submit is a real `<button>`. The script sets `noValidate` only after it loads, so native checks still run without JS.
 
 ## 9. Performance
 No images; a single small TS module bundled into the shared `main.js`. No third-party scripts — the provider is called only on submit.
@@ -57,3 +57,4 @@ No images; a single small TS module bundled into the shared `main.js`. No third-
 |---|---|
 | 2026-12-02 | Initial build; JS enhancement; honeypot; 3-intent model |
 | 2026-12-02 | Intent selector converted to a 3-column segmented control per UI spec v1.0; flat inputs |
+| 2026-12-02 | Unified JS validation with described errors; intent/consent clear correctly; native validation preserved for no-JS |

@@ -5,6 +5,7 @@ pagination:
   data: collections.projects
   size: 1
   alias: project
+  addAllPagesToCollections: true
 permalink: "/work/{{ project.data.slug }}/"
 eleventyComputed:
   title: "{{ project.data.title }} — Advegen"
@@ -19,8 +20,8 @@ ogType: article
   "name": "{{ project.data.title }}",
   "description": "{{ project.data.summary }}",
   "datePublished": "{{ project.data.year }}-01-01",
-  "creator": { "@id": "{{ site.url }}/#organization" },
-  "url": "{{ site.url }}/work/{{ project.data.slug }}/"
+  "creator": { "@id": "{{ siteUrl }}/#organization" },
+  "url": "{{ siteUrl }}/work/{{ project.data.slug }}/"
 }
 </script>
 {% endblock %}

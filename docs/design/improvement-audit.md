@@ -1,0 +1,98 @@
+# Improvement audit — 2 December 2026
+
+A full pass over the built site: code, tokens, copy, responsive behaviour, theming, accessibility, SEO/AEO, forms and operations. Every finding has an owner-facing priority and a status. Resolved items were changed and re-verified; open items are recommendations, not hidden defects.
+
+**Scope reviewed:** all 15 HTML routes plus `sitemap.xml`, `robots.txt` and `llms.txt`, both layouts, seven CSS layers, TypeScript behaviour, `site.json` / `services.json`, sitemap, robots, `llms.txt`, JSON-LD, CI and Pages workflows, backup procedure and documentation.
+
+**Method:** static review; contrast calculation for every semantic ink/background pair; headless Chrome at 1440, 1200, 1024, 768, 390 and 320px; light, dark, system-dark and no-JS states; keyboard and reduced-motion checks; `tsc --noEmit`, `npm run check:brand`, `npm run build`, `html-validate`.
+
+## Summary
+
+| Priority | Found | Resolved this pass | Open |
+|---|---|---|---|
+| P0 — launch blocker | 4 | 0 | 4 |
+| P1 — high value | 17 | 8 | 9 |
+| P2 — polish / later | 17 | 7 | 10 |
+| **Total** | **38** | **15** | **23** |
+
+“Resolved” counts every fix verified in this pass, including the correctness and accessibility items below. The four P0 items were already documented as launch prerequisites and remain open.
+
+## 1. Resolved in this pass
+
+| ID | Area | Finding | Change | Priority |
+|---|---|---|---|---|
+| F-01 | Theming | No dark mode; the site was light-only | Semantic surface/ink tokens, `:root[data-theme="dark"]`, system preference, persistent toggle, adaptive light/reverse brand mark, `color-scheme` and `theme-color` sync. External `theme.js` keeps the CSP free of inline scripts. | P1 |
+| F-02 | Identity | Founder page, route, schema and docs still said “Ali Nisar” | Renamed to **Muhammad Ali** at `/muhammad-ali/`, including Person JSON-LD, nav, footer, drawer, `llms.txt` and all docs. Old `/ali-nisar/` now serves a `noindex` meta-refresh alias. | P1 |
+| F-03 | Mobile type | 390px service titles were 15px, descriptors 10px, lede 14px; tapes cramped | 18px service titles, 12px descriptors, 16px/1.7 lede, 11px tape labels, single-column service list, 48px tapes, 40px touch targets; verified at 390 and 320. | P1 |
+| F-04 | Copy | “Omni Channel Marketing” was written inconsistently and the anchor was `#social` | Canonical name **Omnichannel Marketing**, id `#omnichannel`, metadata and schema updated. A hidden `#social` anchor keeps old links working. | P1 |
+| F-05 | Service index | “Omnichannel Marketing” wrapped awkwardly at 1024px; descriptors wrapped with orphans | Five-column index now starts at 1200px; the final column is 1.3fr wide so “Omnichannel Marketing” holds one line; 768–1199 uses two columns; mobile uses one column with no truncation at 390/320. | P2 |
+| F-06 | Tokens | `--error`, `--error-bg`, `--success`, `--success-bg` referenced themselves, so computed values were invalid | Restored concrete light values; dark overrides remain. | P1 |
+| F-07 | Accessibility | `--ink-40` was 3.61:1 on white at 9–10px (below AA) | Lightened to `#766f7b` (4.85:1); dark value is 5.17:1. Used for numbers, place labels and muted meta. | P1 |
+| F-08 | SEO | Canonical, OG, sitemap, robots and JSON-LD pointed at `advegen.com` while the live site is `advegen.github.io/advegen-main` | Added `SITE_URL` data (`src/_data/siteUrl.js`); deploy workflow derives the Pages origin. Domain launch only needs the variable changed. | P1 |
+| F-09 | SEO plumbing | `robots.txt` was a passthrough copy, so its Nunjucks placeholders leaked into output | Converted to `src/robots.njk` with `permalink: /robots.txt`; verified processed `Sitemap:` line. | P2 |
+| F-10 | Forms | Intent and consent errors stayed visible after the user fixed them; the group error was not associated and focus could target a non-focusable paragraph | `aria-describedby` + `aria-invalid` on the fieldset and consent checkbox; errors clear on `change`; focus goes to the first invalid control or the first intent radio. | P2 |
+| F-11 | Theming | Choosing light on a dark OS could still give dark native controls | `color-scheme: light` on `:root`; dark applies only when chosen or preferred. | P2 |
+| F-12 | No-JS | Inner pages had no nav without JavaScript; the Index button did nothing | Added a `<noscript>` site nav below the top bar; theme falls back to system preference. | P2 |
+| F-13 | Motion | Reduced-motion ticker showed a chunky native scrollbar | Thin, token-coloured scrollbar; animation still stops. | P2 |
+| F-14 | Docs | Screenshots showed the old founder route and light mode only | Regenerated every screenshot, added desktop/mobile dark captures, updated README, docs index and UI map. | P2 |
+| F-15 | Sitemap | Only one of three project pages was listed; paginated pages were absent from `collections.all` | Added `addAllPagesToCollections: true` to the project template; sitemap now lists all three project URLs. | P1 |
+
+## 2. Open — P0 launch blockers
+
+1. **Form key is a placeholder.** `site.form.accessKey` is `REPLACE_WITH_WEB3FORMS_ACCESS_KEY`, so live submissions are rejected. Create the Web3Forms key, lock it to the production domain, then test success and failure paths.
+2. **`hello@advegen.com` is not provisioned.** The address appears in the header, footer, contact page, form fallback and schema (`emailIsPlaceholder: true`). Create the mailbox or change `site.email` before launch.
+3. **Custom domain is not connected.** GitHub Pages still serves the project URL. At launch: add `CNAME`, set `PATH_PREFIX=/`, set `SITE_URL=https://advegen.com`, and enable Enforce HTTPS.
+4. **Decap CMS has no OAuth proxy.** `/admin` loads but cannot authenticate. Deploy a small proxy and set `base_url` in `src/admin/config.yml`, or remove the CMS from the public build.
+
+## 3. Open — P1 next
+
+1. **No permissioned proof.** Work is honest but limited to Advegen’s own projects. Two or three client case studies with written permission and a measurable outcome would do more for conversion than any visual change.
+2. **No analytics.** Goatcounter is wired but disabled, so there is no data on enquiries or page performance. A privacy-friendly counter needs a CSP `connect-src` update.
+3. **No dedicated service pages.** All five services live as anchors on `/services/`. Dedicated routes (starting with omnichannel and AEO/GEO) would improve search intent matching and give each pillar its own metadata and schema.
+4. **No breadcrumb or FAQ schema.** Visible breadcrumbs exist on inner pages but are not emitted as `BreadcrumbList`; there is no FAQ content to mark up. Both are low-effort AEO gains.
+5. **Form hardening.** Honeypot only; add Web3Forms spam filtering/Turnstile if volume appears, and keep the email fallback prominent on provider failure.
+6. **Security headers.** GitHub Pages cannot set HSTS, `X-Content-Type-Options` or `frame-ancestors`; the CSP is meta-only. A CDN/proxy at launch is the only real fix.
+7. **No booking path.** `site.booking.enabled` is false; the contact form is the only conversion route.
+8. **Editorial is mentioned but disabled.** `llms.txt` and Work reference the Brand Breakdown series, while `site.editorial.enabled` is false and `/resources/` does not exist. Publish or soften the wording before launch.
+9. **No automated accessibility check.** CI validates HTML and brand values but does not run axe/Lighthouse. Add a smoke test for the home, contact and drawer states.
+
+## 4. Open — P2 polish
+
+1. **One shared OG image.** Per-page social images would improve share previews for services, Work and Muhammad Ali.
+2. **Raster-only logo.** The Brand Kit supplies no SVG; request one before large-format or print use.
+3. **Urdu is declared, not delivered.** `availableLanguage` includes `ur` but the site is English-only. Either add an Urdu surface or narrow the claim.
+4. **No `prefers-contrast` / `forced-colors` tuning.** The token system makes this cheap to add when needed.
+5. **No responsive image set.** Only brand marks and the OG image are raster; `srcset` is unnecessary at current sizes but should be revisited if photography is added.
+6. **Sitemap `lastmod` is build-relative.** It reflects Eleventy page dates, not true content edits. Add explicit `updated` front matter if search engines should trust it.
+7. **Meta-refresh is not a 301.** GitHub Pages has no server redirects; `/ali-nisar/` uses `noindex` + canonical + refresh, which is the best static fallback.
+8. **Desktop stage scrolls internally at short heights.** At 1024×900 the cover scrolls inside the frame rather than the page. Deliberate, but worth revisiting if analytics shows short laptop heights.
+9. **Backups are manual.** Snapshots are correct but depend on running the documented commands; schedule them if the site becomes business-critical.
+10. **Mobile drawer footer wraps.** Email and phone fall to a second line at 390px; acceptable, but a two-row layout would be cleaner.
+
+## 5. Verified states
+
+- **Build:** TypeScript strict passes, brand guard passes, Eleventy builds 15 HTML pages plus sitemap, robots and llms, `html-validate` passes.
+- **Light:** 1440, 1200, 1024, 768, 390, 320. No horizontal overflow (`scrollWidth === clientWidth`).
+- **Dark:** system dark on home, services, about, contact and drawer; explicit toggle persists across reload; `aria-pressed`, label and `theme-color` update.
+- **No JS:** system dark applies, toggle hidden, reverse logo shown, `<noscript>` nav available.
+- **Reduced motion:** intro and ticker stop, content remains readable and scrollable.
+- **Rename:** `/muhammad-ali/` renders the new identity and schema; `/ali-nisar/` redirects with `noindex`.
+- **Copy:** “Omnichannel Marketing” appears in nav data, service index, service section, metadata, schema and `llms.txt`.
+- **Sitemap:** all five main routes, all three project pages, both people pages and legal pages; alias, admin, thanks and 404 excluded.
+
+## 6. Re-running the checks
+
+```bash
+npx tsc --noEmit
+npm run check:brand
+npm run build
+npx html-validate "_site/**/*.html"
+```
+
+For a preview build with correct absolute URLs:
+
+```bash
+SITE_URL=https://advegen.github.io/advegen-main PATH_PREFIX=/advegen-main/ npm run build
+```
+
+The screenshot procedure and viewport list are documented in [../screenshots/README.md](../screenshots/README.md).

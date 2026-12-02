@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 {%- for item in collections.all -%}
 {%- if item.url and item.url != "/admin/" and item.url != "/404.html" and item.url != "/thanks/" and item.url != "/sitemap.xml" %}
   <url>
-    <loc>{{ site.url }}{{ item.url }}</loc>
+    <loc>{{ siteUrl }}{{ item.url }}</loc>
     <lastmod>{{ item.date | dateISO }}</lastmod>
   </url>
 {%- endif -%}

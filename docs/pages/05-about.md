@@ -8,7 +8,7 @@
 Explain the studio: what it is, the philosophy and its order, vision and mission, and the operating standards that constrain the work. Route interested readers to the founder portfolio.
 
 ## 2. Audience & entry points
-Prospects comparing studios; partners checking legitimacy; visitors from the header nav "About" and from `/ali-nisar`.
+Prospects comparing studios; partners checking legitimacy; visitors from the header nav "About" and from `/muhammad-ali`.
 
 ## 3. Content source
 | Claim | Source |
@@ -17,7 +17,7 @@ Prospects comparing studios; partners checking legitimacy; visitors from the hea
 | Philosophy | Company Profile + Brand Kit voice |
 | Vision / Mission | Company Profile (verbatim-adapted) |
 | Operating standards | Derived from Brand Kit + build rules (no invented proof) |
-| Founder identity | Locked decision: Ali Nisar is the founder |
+| Founder identity | Locked decision: Muhammad Ali is the founder |
 | Editorial practice mention | Plan (editorial feed deferred; no name yet — D8) |
 
 ## 4. Structure
@@ -27,7 +27,7 @@ Intro → what → pullquote → philosophy → vision/mission → standards →
 `.page-intro`, `.split--wide`, `.prose`, `.pullquote`, `.section--mist`, `.section-head`, `.row-list`, `.grid-2`, `.card`, `.section--wash`, `.link-arrow`, `partials/cta.njk`.
 
 ## 6. Data contract
-No dynamic data. All copy is in the template; name/link to founder is hard-coded to `/ali-nisar/`. Site-level name, tagline and contact come from `site.json` via the layout.
+No dynamic data. All copy is in the template; name/link to founder is hard-coded to `/muhammad-ali/`. Site-level name, tagline and contact come from `site.json` via the layout.
 
 ## 7. States
 Static. No empty/loading/error states.
@@ -41,7 +41,7 @@ Text-only, no images. Uses the shared CSS bundle; no extra JS.
 ## 10. SEO / AEO
 - Title: `About — A strategy-led branding studio | Advegen`
 - Organization JSON-LD comes from the layout (sitewide), so this page reinforces entity facts (name, philosophy, founder).
-- Internal links: `/ali-nisar/`, `/services/`, `/work/`, CTA to `/contact/`.
+- Internal links: `/muhammad-ali/`, `/services/`, `/work/`, CTA to `/contact/`.
 - No `foundingDate` or `numberOfEmployees` published, by honesty rule.
 
 ## 11. Open items

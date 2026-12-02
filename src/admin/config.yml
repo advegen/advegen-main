@@ -64,7 +64,7 @@ collections:
       - { name: deck, label: Standfirst, widget: text }
       - { name: pillar, label: Pillar, widget: select, options: ["Brand Breakdown", "Marketing Breakdown", "Founder Spotlight", "Strategy Cheat Sheet", "Poll"] }
       - { name: date, label: Date, widget: datetime }
-      - { name: author, label: Author, widget: string, default: "Ali Nisar" }
+      - { name: author, label: Author, widget: string, default: "Muhammad Ali" }
       - { name: tags, label: Tags, widget: list, required: false }
       - { name: draft, label: Draft, widget: boolean, default: true }
       - { name: body, label: Body, widget: markdown }

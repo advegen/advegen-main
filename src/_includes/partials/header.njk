@@ -1,12 +1,13 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="/" aria-label="Advegen — home">
-      <img src="/assets/img/brand/logo-icon-128.png" alt="" width="128" height="115">
+      {% include "partials/brand-mark.njk" %}
     </a>
 
     <p class="topbar-page">{{ pageIndex or "Advegen" }}</p>
 
     <div class="topbar-actions">
+      {% include "partials/theme-toggle.njk" %}
       <button class="index-button" type="button" data-index-open aria-haspopup="dialog">Index</button>
       <a class="btn topbar-cta" href="/contact/">Start a project</a>
     </div>

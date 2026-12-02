@@ -4,7 +4,7 @@
 
 ## 1. Goal & metric
 **Goal:** state what Advegen is, what it believes, and how it behaves — in under two minutes of reading.
-**Metric:** `/ali-nisar` click-through ≥ 8%; `/services` or `/work` click-through ≥ 12%; scroll to the standards section ≥ 45%.
+**Metric:** `/muhammad-ali` click-through ≥ 8%; `/services` or `/work` click-through ≥ 12%; scroll to the standards section ≥ 45%.
 
 ## 2. Mental model
 **Before:** "Is this a real studio or a one-person shop with a big promise?"
@@ -17,7 +17,7 @@
 4. Philosophy (mist) — three numbered verbs
 5. Vision / Mission — two columns
 6. Operating standards (wash) — 4 cards
-7. Founder — Ali Nisar, link to portfolio
+7. Founder — Muhammad Ali, link to portfolio
 8. CTA band
 
 ## 4. Hierarchy
@@ -36,11 +36,11 @@ None beyond global view transitions. The pullquote is static, not a carousel.
 - No founding date, headcount or office claim that the company profile does not support.
 - "No invented proof" must be lived: no implied client roster on this page.
 - Vision and mission are verbatim-adapted from the company profile, not expanded.
-- Founder paragraph must not inflate Ali into a team.
+- Founder paragraph must not inflate Muhammad Ali into a team.
 
 ## 9. A11y acceptance
 One H1; ordered list for the three verbs; cards are H3 under one H2 per section; pullquote is a `blockquote` with `cite`; links are underlined on hover and focus; contrast AA on mist and wash backgrounds.
 
 ## 10. Risks
 - A philosophy page can read as abstract. Mitigated by the concrete operating standards directly after it.
-- Overlap with `/ali-nisar` — kept separate by scope: company belief here, personal portfolio there.
+- Overlap with `/muhammad-ali` — kept separate by scope: company belief here, personal portfolio there.

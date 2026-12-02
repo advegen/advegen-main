@@ -1,6 +1,6 @@
 # Screenshots
 
-Captured from the production build on 2 December 2026. Desktop frames are 1440px wide; mobile frames are 390px wide (iPhone 12/13/14 class). Mobile Start Screen is a full-page capture; the drawer uses the viewport.
+Captured from the production build on 2 December 2026. Desktop frames are 1440px wide; inner pages use a 1440×1000 viewport. Mobile frames are 390px wide (iPhone 12/13/14 class); the Start Screen is a full-page capture, inner pages use the 844px viewport. Dark captures emulate `prefers-color-scheme: dark`.
 
 The captures use the real templates, fonts and CSS — no mockups. The Start Screen and index drawer were captured after the session intro settled, with reduced motion emulated so the ticker rests at its first frame.
 
@@ -8,11 +8,17 @@ The captures use the real templates, fonts and CSS — no mockups. The Start Scr
 
 ![Advegen Start Screen at 1440px](home.png)
 
+![Advegen Start Screen in dark theme at 1440px](home-dark.png)
+
 ![Advegen Start Screen at 390px](home-mobile.png)
+
+![Advegen Start Screen in dark theme at 390px](home-mobile-dark.png)
 
 ## Index drawer
 
 ![Index drawer at 1440px](drawer.png)
+
+![Index drawer in dark theme at 1440px](drawer-dark.png)
 
 ![Index drawer at 390px](drawer-mobile.png)
 
@@ -40,9 +46,11 @@ The captures use the real templates, fonts and CSS — no mockups. The Start Scr
 
 ![Contact page at 1440px](contact.png)
 
-### Ali Nisar
+![Contact page in dark theme at 1440px](contact-dark.png)
 
-![Ali Nisar portfolio page at 1440px](ali-nisar.png)
+### Muhammad Ali
+
+![Muhammad Ali portfolio page at 1440px](muhammad-ali.png)
 
 ### Abdul Hadi
 

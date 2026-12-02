@@ -15,8 +15,8 @@
 
   body {
     margin: 0;
-    background: var(--white);
-    color: var(--charcoal);
+    background: var(--surface);
+    color: var(--text);
     font-family: var(--font-body);
     font-size: var(--step-0);
     font-weight: 400;
@@ -30,7 +30,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    color: var(--plum);
+    color: var(--heading);
     font-weight: 700;
     line-height: 1.1;
     margin: 0;
@@ -66,7 +66,7 @@
   }
 
   a:hover {
-    color: var(--purple);
+    color: var(--accent-ink);
   }
 
   img,
@@ -93,7 +93,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--purple);
+    outline: 2px solid var(--accent-ink);
     outline-offset: 3px;
   }
 

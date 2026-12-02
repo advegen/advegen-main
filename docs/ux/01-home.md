@@ -16,16 +16,18 @@
    - Top tape: philosophy line, then a closed `INDEX 05` control at the right edge
    - Stage: editorial cover — kicker/place rule, large `Branding built on strategy.` headline, one lede, Start a project + See the services, a deep-purple brand panel with the reverse logomark, and a five-pillar service index
    - Bottom tape: services ticker with Pause / Play
-2. Mobile — 56px bar (logo, `INDEX` button), 40px philosophy tape, stacked cover, 44px ticker; the page scrolls
+2. Mobile — 56px bar (logo, theme toggle, `INDEX` button), auto-height philosophy tape that wraps, stacked cover, single-column service index, 48px ticker; the page scrolls
 3. Index drawer — deep purple full viewport, five stepped links, secondary links, contact; closed until the visitor asks for it
+4. Theme — light or dark, system-aware on first visit, persistent after an explicit toggle; the brand mark swaps to the reverse logo in dark
 
 ## 4. Hierarchy
 **First:** the headline and the reverse logomark. **One action:** Start a project. The service index and drawer are navigation, not a second CTA. On desktop the frame fills the viewport; on mobile the cover is allowed to scroll.
 
 ## 5. Responsive
-- **≥ 1024:** two-column cover body; five service columns.
-- **768–1023:** cover body stacks; the brand panel becomes a horizontal lockup; services fall to two columns with the fifth spanning the row.
-- **≤ 767:** rails hide; mobile bar, 40/44px tapes, scrolling cover, two service columns.
+- **≥ 1200:** two-column cover body; five service columns, the last widened to keep “Omnichannel Marketing” on one line.
+- **768–1199:** cover body stacks; the brand panel becomes a horizontal lockup; services fall to two columns with the fifth spanning the row.
+- **≤ 767:** rails hide; mobile bar, auto-height tape, 48px ticker, scrolling cover, single-column service list with 18px titles and 12px descriptors.
+- **≤ 380:** brand panel tightens to a 64px logomark and 1.05rem channel line.
 - **≤ 640 height (desktop):** headline and spacing compress, service index hides.
 
 ## 6. States
@@ -33,7 +35,8 @@
 - Index: closed by default on every breakpoint; the top-tape control (desktop) or mobile bar button opens the shared dialog.
 - Ticker: animates only when JS is present; Pause/Play toggles `aria-pressed`; hover also pauses; reduced motion leaves a scrollable static list.
 - Drawer: opens modally; closes on Close, Escape, backdrop, or link.
-- No JS: no ticker animation, no drawer; the mobile bar's `INDEX` control is inert, so the `<noscript>` link row and the visible service index carry navigation.
+- Theme: follows `prefers-color-scheme` until the visitor toggles; the choice persists; `aria-pressed`, label and `theme-color` update together.
+- No JS: system theme only, toggle hidden, no ticker animation, no drawer; the mobile bar's `INDEX` control is inert, so the `<noscript>` link row and the visible service index carry navigation.
 
 ## 7. Motion
 One 1.4s intro at most, once per session, revealing the cover rather than a logo. One linear ticker with a pause control. No scroll reveals, no parallax, no hover lifts. Reduced motion removes both.

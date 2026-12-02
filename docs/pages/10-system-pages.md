@@ -1,6 +1,6 @@
 # Page Doc — System surfaces
 
-**Page index:** 10 · **Templates:** `src/admin/index.html`, `src/admin/config.yml`, `src/404.njk`, `src/thanks.njk`, `src/sitemap.njk`, `src/robots.txt`, `src/llms.njk`
+**Page index:** 10 · **Templates:** `src/admin/index.html`, `src/admin/config.yml`, `src/404.njk`, `src/thanks.njk`, `src/sitemap.njk`, `src/robots.njk`, `src/llms.njk`, `src/ali-nisar.njk`
 **Last verified:** 2026-12-02
 **Screenshots:** [404](../screenshots/404.png) · [thanks](../screenshots/thanks.png)
 
@@ -8,8 +8,9 @@
 Cover everything that is not a marketing page but is required for the site to function: content editing, error recovery, confirmation, and crawler/agent instructions.
 
 ## 2. Audience & entry points
-- `/admin/` — Ali Nisar / editors.
+- `/admin/` — Muhammad Ali / editors.
 - `/404` — anyone with an old or mistyped URL.
+- `/ali-nisar/` — old founder route; redirects to `/muhammad-ali/`.
 - `/thanks/` — form submitters (JS success redirect) and direct visits.
 - `sitemap.xml` — search engines.
 - `robots.txt` — crawlers.
@@ -22,7 +23,7 @@ Cover everything that is not a marketing page but is required for the site to fu
 | 404 copy | Template |
 | Thanks copy | Template + `site.email` |
 | Sitemap | `collections.all` filtered |
-| Robots | Static passthrough |
+| Robots | `robots.njk`, processed with `siteUrl` |
 | llms.txt | Static, mirrors site facts |
 
 ## 4. Structure
@@ -30,7 +31,8 @@ Cover everything that is not a marketing page but is required for the site to fu
 - 404: `.notfound` section with label, decorative number, H1, lede, actions.
 - Thanks: `.section` with label, H1, lede, actions.
 - Sitemap: `urlset` loop with `dateISO`.
-- Robots: 4 lines.
+- Robots: user-agent rules plus an absolute `Sitemap:` line.
+- Alias: `noindex` document with canonical and zero-delay meta refresh.
 - llms: H1, blockquote summary, H2 sections with bullet links.
 
 ## 5. Components used
@@ -40,8 +42,9 @@ Cover everything that is not a marketing page but is required for the site to fu
 - Admin: `backend.github` (`advegen/Advegen-Website-Main`, branch `main`), `local_backend: true`, `media_folder` → `src/assets/img/uploads`, collections `projects|partners|resources|brands`.
 - 404: `permalink: /404.html`, excluded from collections.
 - Thanks: `permalink: /thanks/`, excluded.
-- Sitemap: excludes `/admin/`, `/404.html`, `/thanks/`, `/sitemap.xml`.
-- Robots: disallows `/admin/`, `/thanks/`; points to sitemap.
+- Sitemap: excludes `/admin/`, `/404.html`, `/thanks/`, `/sitemap.xml`, and the `/ali-nisar/` alias.
+- Robots: disallows `/admin/`, `/thanks/`; points to the sitemap at `siteUrl`.
+- Alias: excluded from collections and sitemap; canonical points to `/muhammad-ali/`.
 
 ## 7. States
 - Admin: logged out → OAuth; logged in → collections; save → commit to `main`; failure → Decap error toast. OAuth proxy not yet configured (commented `base_url`).
@@ -61,7 +64,8 @@ Cover everything that is not a marketing page but is required for the site to fu
 - `/admin/` `noindex, nofollow` + robots disallow.
 - `/thanks/` disallowed in robots, excluded from sitemap.
 - `llms.txt` is an informal proposal, not a standard; content kept factual and current.
-- Sitemap lists canonical URLs only, with `lastmod` from page dates.
+- Sitemap lists canonical URLs only, with `lastmod` from page dates and an origin from `SITE_URL`.
+- Canonical, Open Graph and JSON-LD use the same `SITE_URL`, so the project Pages preview never advertises the unlaunched domain.
 
 ## 11. Open items
 - Configure Decap GitHub OAuth proxy (`base_url`, `auth_endpoint`) before using `/admin/` in production.
@@ -73,3 +77,4 @@ Cover everything that is not a marketing page but is required for the site to fu
 | Date | Change |
 |---|---|
 | 2026-12-02 | Initial admin, 404, thanks, sitemap, robots, llms.txt |
+| 2026-12-02 | Robots moved to `robots.njk`; `SITE_URL` drives absolute URLs; `/ali-nisar/` alias added |

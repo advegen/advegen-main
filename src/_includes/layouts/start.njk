@@ -10,14 +10,17 @@
   <div class="start-screen">
     <div class="start-mobilebar">
       <a class="topbar-brand" href="/" aria-label="Advegen — home">
-        <img src="/assets/img/brand/logo-icon-128.png" alt="" width="128" height="115">
+        {% include "partials/brand-mark.njk" %}
       </a>
-      <button class="index-button" type="button" data-index-open aria-haspopup="dialog">Index</button>
+      <div class="start-mobile-actions">
+        {% set themeToggleClass = "" %}{% include "partials/theme-toggle.njk" %}
+        <button class="index-button" type="button" data-index-open aria-haspopup="dialog">Index</button>
+      </div>
     </div>
 
     <aside class="start-rail" aria-label="Start">
       <button class="start-trigger" type="button" data-index-open aria-haspopup="dialog" aria-label="Open the index">
-        <img src="/assets/img/brand/logo-icon-128.png" alt="" width="128" height="115">
+        {% include "partials/brand-mark.njk" %}
       </button>
       <p class="start-axis">Advegen // Strategy-led branding</p>
       <a class="start-contact" href="/contact/">Contact</a>
@@ -27,6 +30,7 @@
       <div class="tidbit-set">
         <span>Understand people. Shape perception. Build brands.</span>
       </div>
+      {% set themeToggleClass = "theme-toggle--bar" %}{% include "partials/theme-toggle.njk" %}
       <button class="start-index" type="button" data-index-open aria-haspopup="dialog">
         Index <span>05</span>
       </button>

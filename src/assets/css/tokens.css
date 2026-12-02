@@ -1,5 +1,7 @@
 @layer tokens {
   :root {
+    color-scheme: light;
+
     /* Brand Kit 2026 — locked */
     --purple: #43225e;
     --plum: #4f2b62;
@@ -12,8 +14,24 @@
 
     /* Derived, from the same hues only */
     --ink-60: #5f5866;
-    --ink-40: #8b8492;
+    --ink-40: #766f7b;
     --purple-wash: #f7f4fa;
+
+    /* Semantic surfaces and ink */
+    --surface: #ffffff;
+    --surface-soft: var(--mist);
+    --text: var(--charcoal);
+    --heading: var(--plum);
+    --accent-ink: var(--purple);
+    --border-strong: var(--charcoal);
+    --on-brand: #ffffff;
+    --btn-bg: var(--purple);
+    --btn-ink: #ffffff;
+    --btn-border: var(--purple);
+    --error: #8f1d2c;
+    --error-bg: #fbf1f2;
+    --success: #2f6b46;
+    --success-bg: #f1f8f3;
 
     /* Type */
     --font-display: "League Spartan", "Arial Black", sans-serif;
@@ -49,5 +67,50 @@
     --tape-bottom: 48px;
     --topbar: 56px;
     --hairline: 1px solid var(--line);
+  }
+
+  /* Dark theme — derived from the brand's deep, charcoal and lilac only. */
+  :root[data-theme="dark"] {
+    --surface: #151019;
+    --surface-soft: #201827;
+    --text: #f1ecf5;
+    --heading: #eadff3;
+    --accent-ink: #c1a4d2;
+    --border-strong: #c1a4d2;
+    --line: #382c43;
+    --ink-60: #b7aac3;
+    --ink-40: #8f819d;
+    --purple-wash: #241b2c;
+    --btn-bg: #c1a4d2;
+    --btn-ink: #2d133d;
+    --btn-border: #c1a4d2;
+    --error: #f2aab3;
+    --error-bg: #2b161b;
+    --success: #a6d8b9;
+    --success-bg: #14241a;
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface: #151019;
+      --surface-soft: #201827;
+      --text: #f1ecf5;
+      --heading: #eadff3;
+      --accent-ink: #c1a4d2;
+      --border-strong: #c1a4d2;
+      --line: #382c43;
+      --ink-60: #b7aac3;
+      --ink-40: #8f819d;
+      --purple-wash: #241b2c;
+      --btn-bg: #c1a4d2;
+      --btn-ink: #2d133d;
+      --btn-border: #c1a4d2;
+      --error: #f2aab3;
+      --error-bg: #2b161b;
+      --success: #a6d8b9;
+      --success-bg: #14241a;
+      color-scheme: dark;
+    }
   }
 }

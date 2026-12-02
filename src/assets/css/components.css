@@ -5,7 +5,7 @@
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--purple);
+    color: var(--accent-ink);
   }
 
   .label--muted {
@@ -27,6 +27,81 @@
     color: #d9cfe3;
   }
 
+  /* ---------- Brand mark ---------- */
+  .brand-mark__dark {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .brand-mark__dark {
+    display: block;
+  }
+
+  :root[data-theme="dark"] .brand-mark__light {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .brand-mark__dark {
+      display: block;
+    }
+
+    :root:not([data-theme="light"]) .brand-mark__light {
+      display: none;
+    }
+  }
+
+  /* ---------- Theme toggle ---------- */
+  .theme-toggle {
+    display: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    cursor: pointer;
+  }
+
+  .has-js .theme-toggle {
+    display: inline-grid;
+  }
+
+  .theme-toggle:hover {
+    background: var(--text);
+    color: var(--surface);
+    border-color: var(--text);
+  }
+
+  .theme-toggle svg {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .theme-toggle .theme-toggle-icon--sun {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .theme-toggle .theme-toggle-icon--sun {
+    display: block;
+  }
+
+  :root[data-theme="dark"] .theme-toggle .theme-toggle-icon--moon {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .theme-toggle-icon--sun {
+      display: block;
+    }
+
+    :root:not([data-theme="light"]) .theme-toggle .theme-toggle-icon--moon {
+      display: none;
+    }
+  }
+
   /* ---------- Buttons ---------- */
   .btn {
     display: inline-flex;
@@ -35,22 +110,22 @@
     gap: 0.6rem;
     min-height: 3rem;
     padding: 0.875rem 1.75rem;
-    background: var(--purple);
-    color: var(--white);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
-    border: 1px solid var(--purple);
+    border: 1px solid var(--btn-border);
     border-radius: var(--radius);
   }
 
   .btn:hover {
-    background: var(--white);
-    border-color: var(--purple);
-    color: var(--purple);
+    background: var(--surface);
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
   }
 
   .btn--sm {
@@ -61,20 +136,20 @@
 
   .btn--ghost {
     background: transparent;
-    color: var(--charcoal);
-    border-color: var(--charcoal);
+    color: var(--text);
+    border-color: var(--border-strong);
   }
 
   .btn--ghost:hover {
-    background: var(--purple);
-    color: var(--white);
-    border-color: var(--purple);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-color: var(--btn-border);
   }
 
   .section--dark .btn {
-    background: var(--white);
+    background: var(--on-brand);
     color: var(--deep);
-    border-color: var(--white);
+    border-color: var(--on-brand);
   }
 
   .section--dark .btn:hover {
@@ -110,7 +185,7 @@
     gap: var(--s-2);
     padding: var(--s-3);
     border: 1px solid var(--line);
-    background: var(--white);
+    background: var(--surface);
   }
 
   .card .num {
@@ -138,9 +213,9 @@
   }
 
   .card--mist {
-    background: var(--white);
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-block-start: 1px solid var(--purple);
+    border-block-start: 1px solid var(--accent-ink);
     padding: var(--s-4);
   }
 
@@ -187,7 +262,7 @@
   .row-list .term {
     font-family: var(--font-display);
     font-size: var(--step-2);
-    color: var(--plum);
+    color: var(--heading);
     font-weight: 700;
   }
 
@@ -210,12 +285,12 @@
     padding: 0.3rem 0.6rem;
     border: 1px solid var(--line);
     color: var(--ink-60);
-    background: var(--white);
+    background: var(--surface);
   }
 
   /* ---------- Notice ---------- */
   .notice {
-    border-inline-start: 2px solid var(--purple);
+    border-inline-start: 2px solid var(--accent-ink);
     padding: var(--s-2) var(--s-3);
     background: var(--purple-wash);
     font-size: 0.9375rem;
@@ -223,7 +298,7 @@
   }
 
   .notice strong {
-    color: var(--charcoal);
+    color: var(--text);
   }
 
   /* ---------- Pull quote ---------- */
@@ -236,7 +311,7 @@
     font-family: var(--font-display);
     font-size: var(--step-4);
     line-height: 1.15;
-    color: var(--plum);
+    color: var(--heading);
     max-width: 22ch;
     margin: 0;
   }
@@ -334,21 +409,21 @@
     top: 0.72em;
     width: 0.5rem;
     height: 1px;
-    background: var(--purple);
+    background: var(--accent-ink);
   }
 
   .prose blockquote {
     margin: var(--s-4) 0;
     padding: var(--s-3) 0 var(--s-3) var(--s-4);
-    border-inline-start: 2px solid var(--purple);
+    border-inline-start: 2px solid var(--accent-ink);
     font-family: var(--font-display);
     font-size: var(--step-2);
     line-height: 1.3;
-    color: var(--plum);
+    color: var(--heading);
   }
 
   .prose a {
-    color: var(--purple);
+    color: var(--accent-ink);
   }
 
   /* ---------- Meta strip ---------- */
@@ -399,7 +474,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--charcoal);
+    color: var(--text);
   }
 
   .field .hint {
@@ -413,8 +488,8 @@
     width: 100%;
     min-height: 3rem;
     padding: 0.7rem 0.8rem;
-    background: var(--white);
-    border: 1px solid var(--charcoal);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
     border-radius: 0;
     font-size: 1rem;
   }
@@ -427,19 +502,19 @@
   .field input:focus,
   .field select:focus,
   .field textarea:focus {
-    border-color: var(--purple);
-    outline: 2px solid var(--purple);
+    border-color: var(--accent-ink);
+    outline: 2px solid var(--accent-ink);
     outline-offset: 2px;
   }
 
   .field [aria-invalid="true"] {
-    border-color: #8f1d2c;
-    outline-color: #8f1d2c;
+    border-color: var(--error);
+    outline-color: var(--error);
   }
 
   .error-text {
     font-size: 0.8125rem;
-    color: #8f1d2c;
+    color: var(--error);
     font-weight: 600;
   }
 
@@ -457,12 +532,12 @@
     align-items: flex-start;
     padding: 0.9rem 1rem;
     border: 1px solid var(--line);
-    background: var(--white);
+    background: var(--surface);
     cursor: pointer;
   }
 
   .choice:has(input:checked) {
-    border-color: var(--purple);
+    border-color: var(--accent-ink);
     background: var(--purple-wash);
   }
 
@@ -470,7 +545,7 @@
     width: 1.1rem;
     height: 1.1rem;
     margin-block-start: 0.2rem;
-    accent-color: var(--purple);
+    accent-color: var(--accent-ink);
   }
 
   .choice strong {
@@ -488,7 +563,7 @@
   .intent-tabs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    border: 1px solid var(--charcoal);
+    border: 1px solid var(--border-strong);
   }
 
   .intent .choice {
@@ -498,8 +573,8 @@
     min-height: 3.25rem;
     padding: 0.7rem 0.6rem;
     border: 0;
-    border-inline-end: 1px solid var(--charcoal);
-    background: var(--white);
+    border-inline-end: 1px solid var(--border-strong);
+    background: var(--surface);
     text-align: center;
   }
 
@@ -508,8 +583,8 @@
   }
 
   .intent .choice:has(input:checked) {
-    background: var(--purple);
-    color: var(--white);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
   }
 
   .intent .choice input {
@@ -520,7 +595,7 @@
   }
 
   .intent .choice:has(input:focus-visible) {
-    outline: 2px solid var(--purple);
+    outline: 2px solid var(--accent-ink);
     outline-offset: 2px;
     z-index: 1;
   }
@@ -557,19 +632,19 @@
   .form-status {
     margin-block-start: var(--s-2);
     padding: var(--s-2) var(--s-3);
-    border-inline-start: 2px solid var(--purple);
+    border-inline-start: 2px solid var(--accent-ink);
     background: var(--purple-wash);
     font-size: 0.9375rem;
   }
 
   .form-status[data-state="error"] {
-    border-inline-start-color: #8f1d2c;
-    background: #fbf1f2;
+    border-inline-start-color: var(--error);
+    background: var(--error-bg);
   }
 
   .form-status[data-state="success"] {
-    border-inline-start-color: #2f6b46;
-    background: #f1f8f3;
+    border-inline-start-color: var(--success);
+    background: var(--success-bg);
   }
 
   .form-status:empty {
@@ -652,9 +727,9 @@
   }
 
   .cta-band .btn {
-    background: var(--white);
+    background: var(--on-brand);
     color: var(--deep);
-    border-color: var(--white);
+    border-color: var(--on-brand);
   }
 
   .cta-band .btn:hover {

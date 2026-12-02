@@ -24,11 +24,14 @@ function validate(): boolean {
 
   const intent = form.querySelector<HTMLInputElement>('input[name="intent"]:checked');
   const intentError = document.getElementById("intent-error");
+  const intentField = form.querySelector<HTMLFieldSetElement>("fieldset.intent");
   if (!intent) {
     if (intentError) intentError.hidden = false;
+    if (intentField) intentField.setAttribute("aria-invalid", "true");
     ok = false;
-  } else if (intentError) {
-    intentError.hidden = true;
+  } else {
+    if (intentError) intentError.hidden = true;
+    if (intentField) intentField.removeAttribute("aria-invalid");
   }
 
   const name = form.querySelector<HTMLInputElement>("#name");
@@ -49,6 +52,7 @@ function validate(): boolean {
   const consent = form.querySelector<HTMLInputElement>('input[name="consent"]');
   const consentOk = !!consent && consent.checked;
   const consentError = document.getElementById("consent-error");
+  if (consent) consent.setAttribute("aria-invalid", String(!consentOk));
   if (consentError) consentError.hidden = consentOk;
   if (!consentOk) ok = false;
 
@@ -56,11 +60,17 @@ function validate(): boolean {
 }
 
 if (form) {
+  // Native validation stays for no-JS; the script takes over when it runs so
+  // every field reports through the same inline, described error messages.
+  form.noValidate = true;
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!validate()) {
       setStatus("Please check the highlighted fields.", "error");
-      const firstInvalid = form.querySelector<HTMLElement>('[aria-invalid="true"], #intent-error:not([hidden])');
+      const firstInvalid =
+        form.querySelector<HTMLElement>('input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"]') ??
+        form.querySelector<HTMLInputElement>('input[name="intent"]');
       firstInvalid?.focus();
       return;
     }
@@ -113,5 +123,20 @@ if (form) {
     if (target.id === "name") setError("name", "name-error", false);
     if (target.id === "email") setError("email", "email-error", false);
     if (target.id === "message") setError("message", "message-error", false);
+  });
+
+  form.addEventListener("change", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.name === "intent") {
+      const intentError = document.getElementById("intent-error");
+      if (intentError) intentError.hidden = true;
+      target.closest("fieldset")?.removeAttribute("aria-invalid");
+    }
+    if (target.name === "consent") {
+      const consentError = document.getElementById("consent-error");
+      if (consentError) consentError.hidden = target.checked;
+      target.removeAttribute("aria-invalid");
+    }
   });
 }

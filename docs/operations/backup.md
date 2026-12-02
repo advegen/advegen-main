@@ -119,24 +119,26 @@ The site is deployed from `advegen/advegen-main`, not from the SHA-256 source re
 - `deploy.yml` builds `_site` and publishes it through `actions/deploy-pages`.
 - Pages is configured with **Source: GitHub Actions**.
 
-### Path prefix
+### Path prefix and public origin
 
 The workflow sets:
 
 ```yaml
 PATH_PREFIX: ${{ vars.PATH_PREFIX || format('/{0}/', github.event.repository.name) }}
+SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
 ```
 
-Eleventy's `pathPrefix` and `HtmlBasePlugin` rewrite internal URLs to `/advegen-main/…`; font URLs in `fonts.css` are relative to the stylesheet. This keeps the project Pages preview working without a custom domain.
+Eleventy's `pathPrefix` and `HtmlBasePlugin` rewrite internal URLs to `/advegen-main/…`; font URLs in `fonts.css` are relative to the stylesheet. `SITE_URL` feeds canonical links, Open Graph images, the sitemap, `robots.txt` and JSON-LD, so those never point at a host that is not serving the site.
 
-When `advegen.com` is live, set the repository variable `PATH_PREFIX` to `/` so the build returns to root-relative URLs.
+When `advegen.com` is live, set `PATH_PREFIX` to `/` and `SITE_URL` to `https://advegen.com`.
 
 ### Custom domain
 
 1. Point `advegen.com` at GitHub Pages (A/AAAA records or `www` CNAME).
 2. Set the `PATH_PREFIX` repository variable to `/`.
-3. Add a `CNAME` file containing `advegen.com`.
-4. Enable **Enforce HTTPS** after the certificate is issued.
+3. Set the `SITE_URL` repository variable to `https://advegen.com`.
+4. Add a `CNAME` file containing `advegen.com`.
+5. Enable **Enforce HTTPS** after the certificate is issued.
 
 ### Workflow scope
 

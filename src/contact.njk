@@ -68,7 +68,7 @@ ogType: website
         <input type="hidden" name="from_name" value="Advegen website">
         <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" aria-hidden="true">
 
-        <fieldset class="fieldset intent">
+        <fieldset class="fieldset intent" aria-describedby="intent-error">
           <legend>What is this about?</legend>
           <div class="intent-tabs">
             <label class="choice">
@@ -143,7 +143,7 @@ ogType: website
         </div>
 
         <label class="consent">
-          <input type="checkbox" name="consent" value="yes" required>
+          <input type="checkbox" name="consent" value="yes" required aria-describedby="consent-error">
           <span>I agree to Advegen storing these details to respond to my enquiry, as described in the <a href="/privacy/">privacy policy</a>.</span>
         </label>
         <p class="error-text" id="consent-error" hidden>Please confirm consent to continue.</p>

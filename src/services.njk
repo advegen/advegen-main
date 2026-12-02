@@ -1,8 +1,8 @@
 ---
 layout: layouts/base.njk
 pageIndex: "03 / Services"
-title: "Services — Branding, SEO, AEO & GEO, Content, Social | Advegen"
-description: "Branding, SEO, AEO and GEO, content and omnichannel social — with strategy across every channel. See the problem, the work, the deliverables and the outcome for each."
+title: "Services — Branding, SEO, AEO/GEO, Content, Omnichannel | Advegen"
+description: "Branding, SEO, AEO and GEO, content and omnichannel marketing — with strategy across every channel. See the problem, the work, the deliverables and the outcome for each."
 ogType: website
 ---
 {% block head %}
@@ -10,8 +10,8 @@ ogType: website
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "serviceType": "Branding, search and content",
-  "provider": { "@id": "{{ site.url }}/#organization" },
+  "serviceType": "Branding, search, content and omnichannel marketing",
+  "provider": { "@id": "{{ siteUrl }}/#organization" },
   "areaServed": "Worldwide",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -24,7 +24,7 @@ ogType: website
           "@type": "Service",
           "name": "{{ p.title }}",
           "description": "{{ p.summary }}",
-          "url": "{{ site.url }}/services/#{{ p.id }}"
+          "url": "{{ siteUrl }}/services/#{{ p.id }}"
         }
       }{% if not loop.last %},{% endif %}
       {% endfor %}
@@ -71,6 +71,7 @@ ogType: website
 {% for p in services.pillars %}
 <section class="section" id="{{ p.id }}">
   <div class="container">
+    {% if p.id == "omnichannel" %}<span id="social" class="visually-hidden"></span>{% endif %}
     <div class="pillar">
       <div class="pillar-head">
         <span class="num">{{ p.number }}</span>

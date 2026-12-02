@@ -1,19 +1,19 @@
-# UX Spec — Ali Nisar (`/ali-nisar/`)
+# UX Spec — Muhammad Ali (`/muhammad-ali/`)
 
 **Page index:** 07 · **Status:** built · **Last verified:** 2026-12-02
 
 ## 1. Goal & metric
 **Goal:** give the founder a standalone portfolio that stands on its own in search and in a shared link, while staying visibly part of Advegen.
-**Metric:** LinkedIn outbound ≥ 12%; "Work with Advegen" ≥ 6%; direct traffic and branded search for "Ali Nisar".
+**Metric:** LinkedIn outbound ≥ 12%; "Work with Advegen" ≥ 6%; direct traffic and branded search for "Muhammad Ali".
 
 ## 2. Mental model
 **Before:** "Who actually does the work at this studio?"
 **After:** "This is the founder, this is what he does, and here is proof he can show — inside a real studio brand."
 
 ## 3. Wireframe (text)
-1. Person hero — label "Portfolio · Founder", H1 "Ali Nisar", lede, two actions (Work with Advegen, LinkedIn), monogram tile
+1. Person hero — label "Portfolio · Founder", H1 "Muhammad Ali", lede, two actions (Work with Advegen, LinkedIn), monogram tile
 2. Focus — "What I work on" + four focus items
-3. Pullquote — a line attributed to Ali
+3. Pullquote — a line attributed to Muhammad Ali
 4. Selected work — two project cards + link to `/work`
 5. CTA band
 

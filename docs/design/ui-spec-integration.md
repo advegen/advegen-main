@@ -16,6 +16,9 @@
 | Display size | `--step-5` = `clamp(2.75rem, 6vw, 4.5rem)` | 1.02 line-height, `-0.02em` |
 | Body size | `--step-0` = `1.125rem` | 1.65 line-height |
 | Tape/label size | `0.6875–0.875rem`, uppercase, `0.08–0.14em` | |
+| Semantic colour | `--surface`, `--text`, `--heading`, `--accent-ink`, `--line`, `--btn-*` | Components consume roles, never raw brand values |
+| Dark theme | `:root[data-theme="dark"]`, `prefers-color-scheme`, `color-scheme` | Derived only from deep purple, charcoal, lilac and mist; same hairlines and 0px radii |
+| Muted ink contrast | `--ink-40: #766f7b` (light), `#8f819d` (dark) | ≥4.8:1 on surface at the 9–10px sizes where it is used |
 
 ## 2. Home — Start Screen
 
@@ -39,10 +42,11 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 ## 3. Inner-page frame
 
 - `.topbar` — sticky 56px, hairline bottom, white.
-- `.topbar-brand` — 26px icon, home link.
+- `.topbar-brand` — 26px icon, home link; swaps to the reverse mark in dark.
 - `.topbar-page` — `pageIndex` front matter: `02 / About`, `03 / Services`, `04 / Work`, `05 / Contact`, `People / …`, `Legal / …`, `404 / Not found`, `Enquiry / Received`.
-- `.index-button` + `.topbar-cta` — right actions; CTA hidden below 768px.
+- `.theme-toggle` + `.index-button` + `.topbar-cta` — right actions; CTA hidden below 768px.
 - Every inner page still ends with the deep-purple `.cta-band` and the dark footer.
+- `<noscript>` adds a plain site nav below the top bar so inner pages stay navigable without the dialog.
 
 ## 4. Index drawer
 
@@ -50,7 +54,7 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 - Deep purple `#2D133D`, lilac numbers, white labels, 24px desktop / 16px mobile steps.
 - Opens from `[data-index-open]`; closes on Close, Escape (native), backdrop click, or link activation.
 - `body.drawer-open` blocks background scroll.
-- Secondary links: Ali Nisar, Abdul Hadi, Privacy, Terms, email, phone.
+- Secondary links: Muhammad Ali, Abdul Hadi, Privacy, Terms, email, phone.
 
 ## 5. Components
 
@@ -62,10 +66,12 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 
 ## 6. Responsive
 
-- `≥ 1024px`: two-column cover body; five service columns.
-- `768–1023px`: cover body stacks; the brand panel becomes a horizontal lockup; service index becomes two columns with the fifth spanning the row.
-- `≤ 767px`: left rail and top-tape index hide; 56px mobile bar with `INDEX`, 40px top tape, scrolling cover, 44px bottom tape; drawer becomes full viewport with 16px steps.
+- `≥ 1200px`: two-column cover body; five service columns with a wider final column so “Omnichannel Marketing” stays on one line.
+- `768–1199px`: cover body stacks; the brand panel becomes a horizontal lockup; service index becomes two columns with the fifth spanning the row.
+- `≤ 767px`: left rail and top-tape index hide; 56px mobile bar with theme toggle and `INDEX`, auto-height top tape that wraps, single-column service list at 18px titles / 12px descriptors, 48px bottom tape; drawer becomes full viewport with 24px steps and 44px controls.
+- `≤ 380px`: brand panel tightens to a 64px logomark and 1.05rem channel line so “Branding / Search” stays on one line.
 - `≤ 640px` height on desktop: headline and spacing compress, service index hides.
+- Reduced motion: intro and ticker animation stop; the ticker becomes a thin-scrollbar overflow region.
 
 ## 7. Deliberate deviations
 
@@ -73,18 +79,18 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 2. **Home carries no footer.** The desktop frame is `100dvh`; on mobile the cover scrolls. The visible service index, drawer and `<noscript>` links cover the footer's navigation role.
 3. **The headline is real text.** `Branding built on strategy.` is the H1, styled as a display headline rather than baked into the lockup image.
 4. **The old home sections moved, not deleted.** Services, method, projects and standards remain on `/services`, `/work`, `/about` and project pages.
-5. **No-JS fallback.** `<noscript>` home links, the visible service index and the inner-page footer cover navigation without the dialog.
+5. **No-JS fallback.** `<noscript>` home links and the visible service index cover the home route; inner pages get a plain `<noscript>` site nav below the top bar. The theme follows the system preference and the toggle stays hidden.
 6. **Index on demand.** The 280px stairs rail is gone; `INDEX 05` in the top tape (and `INDEX` in the mobile bar) opens the shared drawer. See [ADR-0009](../adr/0009-editorial-cover-home.md).
 
 ## 8. Visual verification
 
-Captured from the production build on 2 December 2026, after the session intro settled, with reduced motion emulated so the ticker rests at its first frame. Mobile captures are full-page.
+Captured from the production build on 2 December 2026, after the session intro settled, with reduced motion emulated so the ticker rests at its first frame. Mobile captures are full-page. Dark captures use `prefers-color-scheme: dark`.
 
-| Surface | 1440px | 390px |
-|---|---|---|
-| Start Screen | [desktop](../screenshots/home.png) | [mobile](../screenshots/home-mobile.png) |
-| Index drawer | [desktop](../screenshots/drawer.png) | [mobile](../screenshots/drawer-mobile.png) |
-| Services | [desktop](../screenshots/services.png) | [mobile](../screenshots/services-mobile.png) |
-| Contact | [desktop](../screenshots/contact.png) | — |
+| Surface | Light 1440px | Dark 1440px | Mobile 390px |
+|---|---|---|---|
+| Start Screen | [desktop](../screenshots/home.png) | [dark](../screenshots/home-dark.png) | [mobile](../screenshots/home-mobile.png) · [dark](../screenshots/home-mobile-dark.png) |
+| Index drawer | [desktop](../screenshots/drawer.png) | [dark](../screenshots/drawer-dark.png) | [mobile](../screenshots/drawer-mobile.png) |
+| Services | [desktop](../screenshots/services.png) | — | [mobile](../screenshots/services-mobile.png) |
+| Contact | [desktop](../screenshots/contact.png) | [dark](../screenshots/contact-dark.png) | — |
 
-The full set, including Work, project detail, About, Ali Nisar, Abdul Hadi and the system pages, is in the [screenshot gallery](../screenshots/README.md).
+The full set, including Work, project detail, About, Muhammad Ali, Abdul Hadi and the system pages, is in the [screenshot gallery](../screenshots/README.md). The prioritised gap analysis is in [improvement-audit.md](improvement-audit.md).

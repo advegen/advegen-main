@@ -1,14 +1,14 @@
-# Page Doc — Ali Nisar (`/ali-nisar/`)
+# Page Doc — Muhammad Ali (`/muhammad-ali/`)
 
-**Page index:** 07 · **Template:** `src/ali-nisar.njk`
+**Page index:** 07 · **Template:** `src/muhammad-ali.njk`
 **Last verified:** 2026-12-02
-**Screenshot:** [desktop](../screenshots/ali-nisar.png)
+**Screenshot:** [desktop](../screenshots/muhammad-ali.png)
 
 ## 1. Purpose
-A standalone founder portfolio in the Advegen theme: who Ali Nisar is, what he works on, a line of belief, and the public work — with a direct path back to the studio.
+A standalone founder portfolio in the Advegen theme: who Muhammad Ali is, what he works on, a line of belief, and the public work — with a direct path back to the studio.
 
 ## 2. Audience & entry points
-People searching the founder's name; prospective clients referred to Ali directly; partners vetting the studio; visitors from `/about` "The founder" block.
+People searching the founder's name; prospective clients referred to Muhammad Ali directly; partners vetting the studio; visitors from `/about` "The founder" block.
 
 ## 3. Content source
 | Claim | Source |
@@ -41,9 +41,10 @@ Single H1; monogram `aria-hidden="true"`; focus items H3 under one H2; project c
 No photos, no images beyond the shared header/footer icon. Font preloads shared. One extra inline JSON-LD block.
 
 ## 10. SEO / AEO
-- Title: `Ali Nisar — Founder, Advegen | Portfolio`
+- Title: `Muhammad Ali — Founder, Advegen | Portfolio`
 - `ProfilePage` + `Person` schema; `worksFor` points at the sitewide Organization node so the two entities connect.
-- Canonical `/ali-nisar/`; disambiguates from the company page.
+- Canonical `/muhammad-ali/`; disambiguates from the company page.
+- Legacy `/ali-nisar/` serves a `noindex` meta-refresh alias with the same canonical.
 - Internal links: `/contact/`, `/work/`, project pages, `/about/`.
 
 ## 11. Open items
@@ -56,3 +57,4 @@ No photos, no images beyond the shared header/footer icon. Font preloads shared.
 | Date | Change |
 |---|---|
 | 2026-12-02 | Initial build; monogram hero; ProfilePage schema |
+| 2026-12-02 | Founder renamed from Ali Nisar; route, schema, links, docs and legacy alias updated |
