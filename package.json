@@ -1,0 +1,25 @@
+{
+  "name": "advegen-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Advegen — branding built on strategy. Eleventy static site.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "clean": "rm -rf _site",
+    "build:site": "eleventy",
+    "build:assets": "node scripts/assets.mjs",
+    "build": "npm run clean && npm run build:site && npm run build:assets",
+    "start": "npm run build && eleventy --serve --watch",
+    "check:brand": "node scripts/check-brand.mjs",
+    "check:html": "html-validate \"_site/**/*.html\"",
+    "check": "npm run check:brand && npm run build && npm run check:html"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "esbuild": "^0.24.0",
+    "lightningcss": "^1.28.0",
+    "typescript": "^5.7.2",
+    "html-validate": "^9.2.0"
+  }
+}

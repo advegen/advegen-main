@@ -1,0 +1,146 @@
+---
+layout: layouts/base.njk
+pageIndex: "04 / Work"
+title: "Work — Public proof, in progress | Advegen"
+description: "Client work is shared with permission, not displayed by default. See the systems we are building publicly, how we select projects, and the partners we work with."
+ogType: website
+---
+<section class="page-intro">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Work</li>
+      </ol>
+    </nav>
+    <p class="label">Work</p>
+    <h1>Public proof, in progress.</h1>
+    <p class="lede">Client work is shared in conversation, with permission. What we can show publicly is the system we use, the projects we are building, and the way we decide who to work with.</p>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">On-going projects</p>
+        <h2>What we are building now.</h2>
+      </div>
+      <p class="lede">These are Advegen's own projects. They are documented because they show the work more honestly than a logo wall.</p>
+    </div>
+
+    <div class="case-list">
+      {% for project in collections.projects %}
+        <a class="case-card" href="/work/{{ project.data.slug }}/">
+          <div>
+            <span class="status">{{ project.data.status }}</span>
+            <h3>{{ project.data.title }}</h3>
+            <div class="tags mt-1">
+              {% for tag in project.data.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+            </div>
+          </div>
+          <div>
+            <p>{{ project.data.summary }}</p>
+            <p class="mt-4"><span class="link-arrow">Read the project</span></p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="notice mt-4">
+      <strong>About client work.</strong> Case studies are published only when a client agrees and the numbers are real. Until then, we would rather show you how we think than borrow credibility we have not earned.
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">Selected engagements</p>
+        <h2>What a case study would show.</h2>
+      </div>
+      <p class="lede">When we publish a project, it follows the same structure: the baseline, the decision, the result. No vanity metrics.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Baseline</h3>
+        <p>Where the brand was before the work: perception, visibility, message and the constraint that mattered.</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Decision</h3>
+        <p>The strategic choice we made and why. The alternatives we rejected and what they would have cost.</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Result</h3>
+        <p>What changed, measured where possible. If a number cannot be verified, it is described, not invented.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="partners">
+  <div class="container split split--wide">
+    <div>
+      <p class="label">Partner agencies</p>
+      <h2>A small network, by design.</h2>
+    </div>
+    <div>
+      <p class="lede">Advegen delivers directly, and collaborates with specialists when a project needs them. Partner names are published only when both sides agree to it.</p>
+      <ul class="row-list">
+        <li>
+          <span class="num">01</span>
+          <span class="term">Build</span>
+          <p class="desc">Web development and technical implementation partners.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <span class="term">Production</span>
+          <p class="desc">Photography, video and motion specialists.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <span class="term">Reach</span>
+          <p class="desc">Media buying and distribution partners where a campaign requires it.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--wash">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">Selective fit</p>
+        <h2>Who we work with — and who we don't.</h2>
+      </div>
+      <p class="lede">A clear fit filter saves both sides time. This is not a target list; it is an honest description of where the work goes well.</p>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-col">
+        <h3>Good fit</h3>
+        <ul>
+          <li>Growing businesses that have outgrown their current brand</li>
+          <li>Established companies in transformation</li>
+          <li>Founders and leaders willing to be involved in the thinking</li>
+          <li>Teams that value research and clear scope</li>
+        </ul>
+      </div>
+      <div class="fit-col fit-col--no">
+        <h3>Not a fit</h3>
+        <ul>
+          <li>Requests for a logo with no strategy behind it</li>
+          <li>Projects that need guaranteed rankings or AI placement</li>
+          <li>Briefs built on invented claims or fake scarcity</li>
+          <li>Work that requires publishing terms we cannot disclose</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.njk" %}

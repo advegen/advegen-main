@@ -1,0 +1,88 @@
+backend:
+  name: github
+  repo: advegen/Advegen-Website-Main
+  branch: main
+  # OAuth proxy is required for GitHub login on a static site.
+  # Set base_url to the deployed worker, e.g. https://advegen-cms-auth.example.workers.dev
+  # base_url: https://REPLACE_WITH_OAUTH_PROXY
+  # auth_endpoint: auth
+  commit_messages:
+    create: "content({{collection}}): add {{slug}}"
+    update: "content({{collection}}): update {{slug}}"
+    delete: "content({{collection}}): remove {{slug}}"
+    uploadMedia: "media: upload {{path}}"
+    deleteMedia: "media: remove {{path}}"
+
+local_backend: true
+publish_mode: simple
+
+media_folder: "src/assets/img/uploads"
+public_folder: "/assets/img/uploads"
+
+collections:
+  - name: projects
+    label: "Projects"
+    label_singular: "Project"
+    folder: "src/content/projects"
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{fields.slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: slug, label: Slug, widget: string, hint: "Lowercase, hyphens. Used in the URL." }
+      - { name: order, label: Order, widget: number, default: 10, value_type: int }
+      - { name: status, label: Status, widget: select, options: ["Live", "In use", "In development", "Research note"] }
+      - { name: year, label: Year, widget: number, value_type: int }
+      - { name: summary, label: Summary, widget: text }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: partners
+    label: "Partners"
+    label_singular: "Partner"
+    folder: "src/content/partners"
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: url, label: Website, widget: string, required: false }
+      - { name: relation, label: Relation, widget: string, required: false }
+      - { name: order, label: Order, widget: number, default: 10, value_type: int }
+      - { name: body, label: Notes, widget: markdown, required: false }
+
+  - name: resources
+    label: "Editorial"
+    label_singular: "Article"
+    folder: "src/content/resources"
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: deck, label: Standfirst, widget: text }
+      - { name: pillar, label: Pillar, widget: select, options: ["Brand Breakdown", "Marketing Breakdown", "Founder Spotlight", "Strategy Cheat Sheet", "Poll"] }
+      - { name: date, label: Date, widget: datetime }
+      - { name: author, label: Author, widget: string, default: "Ali Nisar" }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: brands
+    label: "Brand notes"
+    label_singular: "Brand note"
+    folder: "src/content/brands"
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Brand, widget: string }
+      - { name: slug, label: Slug, widget: string }
+      - { name: order, label: Order, widget: number, default: 10, value_type: int }
+      - { name: status, label: Status, widget: string }
+      - { name: year, label: Year, widget: number, value_type: int }
+      - { name: summary, label: Summary, widget: text }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: body, label: Notes, widget: markdown }

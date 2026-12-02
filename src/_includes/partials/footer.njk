@@ -1,0 +1,37 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/brand/logo-reverse-160.png" alt="Advegen" width="160" height="143" loading="lazy">
+        <p>{{ site.tagline }} A strategy-led branding and consulting studio working from {{ site.country }} and remotely.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Studio</h2>
+        <ul>
+          {% for item in site.footer %}
+            <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></li>
+          <li><a href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a></li>
+          {% for s in site.socials %}
+            <li><a href="{{ s.url }}" rel="noopener">{{ s.label }}</a></li>
+          {% endfor %}
+          <li><a href="/ali-nisar/">Ali Nisar — portfolio</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ page.date | year }} {{ site.name }}. All rights reserved.</p>
+      <p>{{ site.philosophy }}</p>
+    </div>
+  </div>
+</footer>

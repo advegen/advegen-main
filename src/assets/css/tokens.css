@@ -1,0 +1,54 @@
+@layer tokens {
+  :root {
+    /* Brand Kit 2026 — locked */
+    --purple: #43225e;
+    --plum: #4f2b62;
+    --deep: #2d133d;
+    --lilac: #c1a4d2;
+    --mist: #f3f0f6;
+    --charcoal: #1c1a1f;
+    --white: #ffffff;
+    --line: #e4dfea;
+
+    /* Derived, from the same hues only */
+    --ink-60: #5f5866;
+    --ink-40: #8b8492;
+    --purple-wash: #f7f4fa;
+
+    /* Type */
+    --font-display: "League Spartan", "Arial Black", sans-serif;
+    --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --step--1: 0.875rem;
+    --step-0: 1.125rem;
+    --step-1: clamp(1.25rem, 1.5vw, 1.375rem);
+    --step-2: clamp(1.5rem, 2vw, 1.75rem);
+    --step-3: clamp(1.75rem, 3.5vw, 2.5rem);
+    --step-4: clamp(2.25rem, 4.5vw, 3.25rem);
+    --step-5: clamp(2.75rem, 6vw, 4.5rem);
+
+    /* Space — 8px base */
+    --s-1: 0.5rem;
+    --s-2: 1rem;
+    --s-3: 1.5rem;
+    --s-4: 2rem;
+    --s-5: 3rem;
+    --s-6: 4rem;
+    --s-7: 6rem;
+    --section: clamp(4rem, 8vw, 7rem);
+
+    --container: 1140px;
+    --gutter: clamp(1.25rem, 5vw, 2.5rem);
+    --radius: 0px;
+    --dur: 240ms;
+    --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+
+    /* Frame — UI specification v1.0 */
+    --start-rail: 64px;
+    --stairs-rail: 280px;
+    --tape-top: 48px;
+    --tape-bottom: 48px;
+    --topbar: 56px;
+    --hairline: 1px solid var(--line);
+  }
+}

@@ -1,0 +1,163 @@
+---
+layout: layouts/base.njk
+pageIndex: "05 / Contact"
+title: "Contact — Start a project | Advegen"
+description: "Tell Advegen about the business, the constraint and the timeline. Choose an intent — hire the studio, a brand collaboration, or an agency partnership."
+ogType: website
+---
+<section class="page-intro">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Contact</li>
+      </ol>
+    </nav>
+    <p class="label">Contact</p>
+    <h1>Start with the problem.</h1>
+    <p class="lede">Tell us what you are building and what is not working. The more specific you are, the more useful our first reply can be.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <aside class="contact-aside">
+      <p class="label">Direct</p>
+      <dl class="contact-list">
+        <dt>Email</dt>
+        <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+        <dt>Phone / WhatsApp</dt>
+        <dd><a href="https://wa.me/923162821983" rel="noopener">{{ site.phone }}</a></dd>
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/company/advegen" rel="noopener">Advegen on LinkedIn</a></dd>
+        <dt>Location</dt>
+        <dd>{{ site.country }} · remote</dd>
+      </dl>
+
+      <div class="notice mt-4">
+        <strong>Response time.</strong> We reply to fit enquiries within two working days. If we are not the right studio, we will say so and point you somewhere better if we can.
+      </div>
+
+      <h2 class="mt-4">What happens next</h2>
+      <ol class="row-list">
+        <li>
+          <span class="num">01</span>
+          <span class="term">Read</span>
+          <p class="desc">We read the brief and check fit against how we work.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <span class="term">Reply</span>
+          <p class="desc">A short reply with questions, or a clear no.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <span class="term">Call</span>
+          <p class="desc">A conversation about the business, scope and timeline.</p>
+        </li>
+      </ol>
+    </aside>
+
+    <div class="form-panel">
+      <h2>Project enquiry</h2>
+      <p>Fields marked required. Your details are sent to our form provider and then to our inbox — see the <a href="/privacy/">privacy policy</a>.</p>
+
+      <form class="form" id="contact-form" method="post" action="{{ site.form.endpoint }}">
+        <input type="hidden" name="access_key" value="{{ site.form.accessKey }}">
+        <input type="hidden" name="subject" value="Advegen website enquiry">
+        <input type="hidden" name="from_name" value="Advegen website">
+        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" aria-hidden="true">
+
+        <fieldset class="fieldset intent">
+          <legend>What is this about?</legend>
+          <div class="intent-tabs">
+            <label class="choice">
+              <input type="radio" name="intent" value="Hire Advegen" required>
+              <span><strong>Hire Advegen</strong><span>A brand, search or content project.</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="intent" value="Brand collaboration">
+              <span><strong>Brand collaboration</strong><span>A joint project or co-authored work.</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="intent" value="Agency partnership">
+              <span><strong>Agency partnership</strong><span>White-label or specialist support.</span></span>
+            </label>
+          </div>
+          <p class="error-text" id="intent-error" hidden>Choose one option.</p>
+        </fieldset>
+
+        <div class="form-row form-row--2">
+          <div class="field">
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="name-error">
+            <p class="error-text" id="name-error" hidden>Please enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="error-text" id="email-error" hidden>Please enter a valid email address.</p>
+          </div>
+        </div>
+
+        <div class="form-row form-row--2">
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="url" inputmode="url" placeholder="https://" autocomplete="url">
+          </div>
+        </div>
+
+        <div class="form-row form-row--2">
+          <div class="field">
+            <label for="budget">Budget band</label>
+            <select id="budget" name="budget">
+              <option value="">Prefer not to say</option>
+              <option value="Under 100k PKR">Under 100k PKR</option>
+              <option value="100k – 300k PKR">100k – 300k PKR</option>
+              <option value="300k – 750k PKR">300k – 750k PKR</option>
+              <option value="750k PKR +">750k PKR +</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timeline">Timeline</label>
+            <select id="timeline" name="timeline">
+              <option value="">Prefer not to say</option>
+              <option value="As soon as possible">As soon as possible</option>
+              <option value="Within a month">Within a month</option>
+              <option value="1–3 months">1–3 months</option>
+              <option value="Later this year">Later this year</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">What are you working on? <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required minlength="20" aria-describedby="message-hint message-error"></textarea>
+          <p class="hint" id="message-hint">The business, the audience, what is not working, and what a good outcome looks like.</p>
+          <p class="error-text" id="message-error" hidden>Please give us at least a couple of sentences.</p>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" name="consent" value="yes" required>
+          <span>I agree to Advegen storing these details to respond to my enquiry, as described in the <a href="/privacy/">privacy policy</a>.</span>
+        </label>
+        <p class="error-text" id="consent-error" hidden>Please confirm consent to continue.</p>
+
+        <div>
+          <button class="btn" type="submit">Send enquiry</button>
+        </div>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+        <noscript>
+          <p class="notice">JavaScript is off. The form still posts, but you will see the provider's confirmation page instead of this one.</p>
+        </noscript>
+      </form>
+    </div>
+  </div>
+</section>

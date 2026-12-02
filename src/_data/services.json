@@ -1,0 +1,133 @@
+{
+  "intro": "We lead with three things: branding, search, and content. Strategy runs across all of them, and across every channel you use.",
+  "pillars": [
+    {
+      "id": "branding",
+      "number": "01",
+      "title": "Branding",
+      "summary": "Positioning, identity and the decisions that make a brand recognisable.",
+      "problem": "Most brands look like a category, not like themselves. The logo changes, the perception does not.",
+      "work": "We start with the business, the market and the people. Positioning comes before identity, and identity is built to carry that position consistently.",
+      "deliverables": [
+        "Brand strategy and positioning",
+        "Naming and messaging direction",
+        "Visual identity and guidelines",
+        "Launch and rollout plan"
+      ],
+      "outcome": "A brand that can explain itself in one sentence and hold that meaning across every surface.",
+      "short": "Positioning · Identity"
+    },
+    {
+      "id": "seo",
+      "number": "02",
+      "title": "SEO",
+      "summary": "Technical, on-page and local search work that makes you findable for the right intent.",
+      "problem": "Traffic arrives for words that never convert, while the searches that matter are won by competitors.",
+      "work": "We map intent, fix the technical foundations, structure content around real questions, and measure what reaches the business rather than what reaches the dashboard.",
+      "deliverables": [
+        "Technical audit and fixes",
+        "Keyword and intent map",
+        "On-page and internal linking",
+        "Local and entity foundations"
+      ],
+      "outcome": "Visibility for the searches your buyers actually make.",
+      "short": "Technical · On-page"
+    },
+    {
+      "id": "aeo-geo",
+      "number": "03",
+      "title": "AEO & GEO",
+      "summary": "Answer Engine and Generative Engine Optimisation for AI-assisted search.",
+      "problem": "Answers increasingly arrive before the click — in snippets, voice results and AI summaries. Brands that are not structured for that are not cited.",
+      "work": "We make the site legible to machines: clear entities, structured data, quotable passages, consistent facts, and crawlable text. We describe the work, not a guaranteed placement.",
+      "deliverables": [
+        "Entity and fact consistency",
+        "Structured data (schema.org)",
+        "Answer-first content structure",
+        "Crawl and alternate-format access"
+      ],
+      "outcome": "A site that is easier for search and AI systems to understand, quote and attribute correctly.",
+      "short": "Answer engines"
+    },
+    {
+      "id": "content",
+      "number": "04",
+      "title": "Content",
+      "summary": "Editorial strategy and production built on the Advegen Method.",
+      "problem": "Publishing without a system produces volume, not authority.",
+      "work": "Every idea is classified, researched, angled and reviewed before it is written. Format follows the idea, never the other way round.",
+      "deliverables": [
+        "Content strategy and pillars",
+        "Editorial calendar",
+        "Long-form and social production",
+        "Review and learning loop"
+      ],
+      "outcome": "A body of work that compounds: fewer pieces, each one earning its place.",
+      "short": "Strategy · Editorial"
+    },
+    {
+      "id": "social",
+      "number": "05",
+      "title": "Omnichannel social",
+      "summary": "One voice, coordinated across every platform that matters to you.",
+      "problem": "Separate accounts, separate tones, separate promises. The audience notices before the brand does.",
+      "work": "We define the message once, then adapt it to each channel's grammar — feed, stories, short video, long text — without changing what it means.",
+      "deliverables": [
+        "Channel strategy and roles",
+        "Message adaptation per format",
+        "Calendar and production",
+        "Reporting and iteration"
+      ],
+      "outcome": "A presence that feels like one brand wherever it appears.",
+      "short": "One voice, every channel"
+    }
+  ],
+  "strategy": {
+    "title": "Strategy, across every channel",
+    "body": "Strategy is not a sixth service. It is the layer under all five: the audience, the position, the message and the measurement. We apply the same thinking to a website, a campaign, a social channel or a sales conversation."
+  },
+  "process": [
+    {
+      "number": "01",
+      "title": "Discovery",
+      "body": "Business, market, audience and the honest starting point."
+    },
+    {
+      "number": "02",
+      "title": "Strategy",
+      "body": "Positioning, priorities and the decisions that constrain the work."
+    },
+    {
+      "number": "03",
+      "title": "Execution",
+      "body": "Design, build and publish against agreed scope and deliverables."
+    },
+    {
+      "number": "04",
+      "title": "Refinement",
+      "body": "Measure, review and improve what the work is actually doing."
+    }
+  ],
+  "engagements": [
+    {
+      "number": "01",
+      "title": "Brand intelligence & audit",
+      "body": "A structured review of how the brand is perceived and where the gaps are."
+    },
+    {
+      "number": "02",
+      "title": "Brand strategy development",
+      "body": "Positioning, messaging and direction, documented for use."
+    },
+    {
+      "number": "03",
+      "title": "Complete brand transformation",
+      "body": "Strategy through identity, content and launch, as one programme."
+    }
+  ],
+  "stack": {
+    "strategy": "Research, positioning, messaging, editorial planning and measurement.",
+    "growth": "Search, analytics, publishing and channel management chosen per engagement.",
+    "architecture": "Fast, standards-based sites built to be maintained by the people who own them."
+  }
+}

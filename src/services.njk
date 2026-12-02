@@ -1,0 +1,189 @@
+---
+layout: layouts/base.njk
+pageIndex: "03 / Services"
+title: "Services — Branding, SEO, AEO & GEO, Content, Social | Advegen"
+description: "Branding, SEO, AEO and GEO, content and omnichannel social — with strategy across every channel. See the problem, the work, the deliverables and the outcome for each."
+ogType: website
+---
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Branding, search and content",
+  "provider": { "@id": "{{ site.url }}/#organization" },
+  "areaServed": "Worldwide",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Advegen services",
+    "itemListElement": [
+      {% for p in services.pillars %}
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "{{ p.title }}",
+          "description": "{{ p.summary }}",
+          "url": "{{ site.url }}/services/#{{ p.id }}"
+        }
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+{% endblock %}
+
+<section class="page-intro">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Services</li>
+      </ol>
+    </nav>
+    <p class="label">Services</p>
+    <h1>Brand, search and content — with strategy underneath.</h1>
+    <p class="lede">{{ services.intro }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="visually-hidden">Services at a glance</h2>
+    <div class="grid-3">
+      {% for p in services.pillars %}
+        <article class="card">
+          <span class="num">{{ p.number }}</span>
+          <h3><a href="#{{ p.id }}">{{ p.title }}</a></h3>
+          <p>{{ p.summary }}</p>
+        </article>
+      {% endfor %}
+      <article class="card">
+        <span class="num">+</span>
+        <h3><a href="#strategy">Strategy</a></h3>
+        <p>The layer under all five: audience, position, message and measurement, applied to every channel.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% for p in services.pillars %}
+<section class="section" id="{{ p.id }}">
+  <div class="container">
+    <div class="pillar">
+      <div class="pillar-head">
+        <span class="num">{{ p.number }}</span>
+        <h2>{{ p.title }}</h2>
+        <p class="lede">{{ p.summary }}</p>
+      </div>
+      <div class="pillar-body">
+        <div>
+          <h3>The problem</h3>
+          <p>{{ p.problem }}</p>
+        </div>
+        <div>
+          <h3>What we do</h3>
+          <p>{{ p.work }}</p>
+        </div>
+        <div>
+          <h3>Deliverables</h3>
+          <ul class="deliverables">
+            {% for d in p.deliverables %}
+              <li>{{ d }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3>Outcome</h3>
+          <p>{{ p.outcome }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="section section--mist" id="strategy">
+  <div class="container">
+    <div class="split split--wide">
+      <div>
+        <p class="label">Strategy</p>
+        <h2>{{ services.strategy.title }}</h2>
+      </div>
+      <div>
+        <p class="lede">{{ services.strategy.body }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">Process</p>
+        <h2>Four stages. No mystery.</h2>
+      </div>
+      <p class="lede">Every project starts with an agreed scope, deliverables, responsibilities and timeline. These are the stages we work through.</p>
+    </div>
+    <div class="grid-4">
+      {% for step in services.process %}
+        <article class="process-step">
+          <span class="num">{{ step.number }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.body }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--wash">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">Engagement models</p>
+        <h2>Three ways to work together.</h2>
+      </div>
+      <p class="lede">The model follows the problem. A diagnostic, a strategy engagement, or a full transformation.</p>
+    </div>
+    <ul class="row-list">
+      {% for e in services.engagements %}
+        <li>
+          <span class="num">{{ e.number }}</span>
+          <span class="term">{{ e.title }}</span>
+          <p class="desc">{{ e.body }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">How we work</p>
+        <h2>Plain tools, chosen per engagement.</h2>
+      </div>
+      <p class="lede">No locked-in platform for its own sake. We use what the work needs, and we document it so you can own it.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Strategy</h3>
+        <p>{{ services.stack.strategy }}</p>
+      </article>
+      <article class="card">
+        <h3>Growth</h3>
+        <p>{{ services.stack.growth }}</p>
+      </article>
+      <article class="card">
+        <h3>Architecture</h3>
+        <p>{{ services.stack.architecture }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.njk" %}

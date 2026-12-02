@@ -1,0 +1,31 @@
+<dialog class="index-drawer" id="index-drawer" aria-labelledby="index-drawer-title">
+  <div class="index-drawer-inner">
+    <div class="index-drawer-head">
+      <p class="label" id="index-drawer-title">Index / 2026</p>
+      <button class="index-close" type="button" data-index-close>Close</button>
+    </div>
+
+    <nav class="index-drawer-nav" aria-label="Site index">
+      <ol class="stairs stairs--drawer">
+        {% for item in site.stairs %}
+          <li>
+            <a class="stair" href="{{ item.url }}"{% if page.url == item.url or (item.url != "/" and page.url | startsWith(item.url)) %} aria-current="page"{% endif %}>
+              <span class="num">{{ item.num }}</span>
+              <span class="stair-label">{{ item.label }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <div class="index-drawer-foot">
+      <p class="drawer-more">
+        <a href="/ali-nisar/">Ali Nisar</a>
+        <a href="/abdul-hadi/">Abdul Hadi</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></p>
+    </div>
+  </div>
+</dialog>

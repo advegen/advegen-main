@@ -1,0 +1,64 @@
+{
+  "name": "Advegen",
+  "tagline": "Branding built on strategy.",
+  "philosophy": "Understand people. Shape perception. Build brands.",
+  "description": "Advegen is a strategy-led branding and consulting studio. We work across branding, SEO, AEO and GEO, content, and omnichannel social — with strategy across every channel.",
+  "url": "https://advegen.com",
+  "locale": "en",
+  "email": "hello@advegen.com",
+  "emailIsPlaceholder": true,
+  "phone": "+92 316 2821983",
+  "phoneHref": "+923162821983",
+  "whatsapp": "https://wa.me/923162821983",
+  "country": "Pakistan",
+  "founder": {
+    "name": "Ali Nisar",
+    "title": "Founder",
+    "linkedin": "https://www.linkedin.com/in/muhammadali-brandstrategy"
+  },
+  "socials": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/company/advegen" }
+  ],
+  "nav": [
+    { "label": "About", "url": "/about/" },
+    { "label": "Services", "url": "/services/" },
+    { "label": "Work", "url": "/work/" }
+  ],
+  "stairs": [
+    { "num": "01", "label": "Home", "url": "/" },
+    { "num": "02", "label": "About", "url": "/about/" },
+    { "num": "03", "label": "Services", "url": "/services/" },
+    { "num": "04", "label": "Work", "url": "/work/" },
+    { "num": "05", "label": "Contact", "url": "/contact/" }
+  ],
+  "footer": [
+    { "label": "Work", "url": "/work/" },
+    { "label": "On-going projects", "url": "/work/#projects" },
+    { "label": "Partner agencies", "url": "/work/#partners" },
+    { "label": "Services", "url": "/services/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "Contact", "url": "/contact/" },
+    { "label": "Privacy", "url": "/privacy/" },
+    { "label": "Terms", "url": "/terms/" }
+  ],
+  "form": {
+    "provider": "web3forms",
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "REPLACE_WITH_WEB3FORMS_ACCESS_KEY",
+    "enabled": true
+  },
+  "analytics": {
+    "provider": "goatcounter",
+    "enabled": false,
+    "src": ""
+  },
+  "booking": {
+    "enabled": false,
+    "url": ""
+  },
+  "editorial": {
+    "enabled": false,
+    "name": "",
+    "route": "/resources/"
+  }
+}

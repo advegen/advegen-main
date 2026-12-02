@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+---
+<section class="page-intro">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">{{ title }}</li>
+      </ol>
+    </nav>
+    <p class="label">Legal</p>
+    <h1>{{ title }}</h1>
+    {% if updated %}<p class="updated">Last updated: {{ updated }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="legal">
+  <div class="container">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+  </div>
+</section>
