@@ -108,6 +108,8 @@ scripts/                   asset pipeline and brand guard
 - [UI specification integration map](docs/design/ui-spec-integration.md) — how each section of the UI spec is implemented, including deliberate deviations.
 - [Interaction and motion analysis](docs/design/interaction-and-motion-analysis.md) — why the site read as static, the Index/Start model, the services tree and orb spec, native ports, performance budgets and a phased roadmap.
 - [Navigation audit](docs/design/navigation-audit.md) — every link, hash, focus path and fallback, with the defects fixed and the open content decisions.
+- [Enhancement plan](docs/design/enhancement-plan-2026-12.md) — launch readiness, proof, service pages, the orb, 3D and documentation, with acceptance criteria and open decisions.
+- [Repository map](docs/operations/repositories.md) — every Advegen repository, its role, visibility and the deploy/backup flow.
 - [Improvement audit](docs/design/improvement-audit.md) — what was fixed in the latest pass and the prioritised open roadmap.
 - [ADR-0008: Start-screen UI](docs/adr/0008-start-screen-ui.md) — architecture decision and alternatives.
 - [ADR-0009: Editorial cover home](docs/adr/0009-editorial-cover-home.md) — on-demand index and the current home layout.

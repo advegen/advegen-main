@@ -15,7 +15,7 @@ Per-page documentation for the built site. Every page has a UX spec (`docs/ux/`)
 | 09 | Legal | `/privacy/`, `/terms/` | [ux](ux/09-legal.md) | [page](pages/09-legal.md) |
 | 10 | System surfaces | `/admin/`, `/404`, `/thanks`, `/ali-nisar/`, sitemap, robots, llms | [ux](ux/10-system-pages.md) | [page](pages/10-system-pages.md) |
 
-Architecture decisions are recorded in [`adr/`](adr/). The UI system is documented in [`design/ui-spec-integration.md`](design/ui-spec-integration.md); the Start Screen decision is [ADR-0008](adr/0008-start-screen-ui.md), amended for the editorial cover by [ADR-0009](adr/0009-editorial-cover-home.md). The prioritised gap analysis lives in [`design/improvement-audit.md`](design/improvement-audit.md), the link and focus audit in [`design/navigation-audit.md`](design/navigation-audit.md), and the interaction/motion roadmap — Index vs Start, the services tree, the orb and 3D — in [`design/interaction-and-motion-analysis.md`](design/interaction-and-motion-analysis.md).
+Architecture decisions are recorded in [`adr/`](adr/). The UI system is documented in [`design/ui-spec-integration.md`](design/ui-spec-integration.md); the Start Screen decision is [ADR-0008](adr/0008-start-screen-ui.md), amended for the editorial cover by [ADR-0009](adr/0009-editorial-cover-home.md). The prioritised gap analysis lives in [`design/improvement-audit.md`](design/improvement-audit.md), the link and focus audit in [`design/navigation-audit.md`](design/navigation-audit.md), the delivery plan in [`design/enhancement-plan-2026-12.md`](design/enhancement-plan-2026-12.md), and the interaction/motion roadmap — Index vs Start, the services tree, the orb and 3D — in [`design/interaction-and-motion-analysis.md`](design/interaction-and-motion-analysis.md).
 
 ## Visual reference
 
@@ -59,6 +59,7 @@ Two dialogs, one shared controller:
 
 - [UI specification integration map](design/ui-spec-integration.md) — how every section of UI spec v1.0 is implemented.
 - [Navigation audit](design/navigation-audit.md) — every internal link, hash, focus path and fallback, with the defects fixed and the open content decisions.
+- [Enhancement plan](design/enhancement-plan-2026-12.md) — launch readiness, proof, service pages, orb, 3D, quality and documentation, with acceptance criteria and decisions needed.
 - [Improvement audit](design/improvement-audit.md) — what was fixed in this pass and the prioritised open roadmap.
 - [ADR-0008](adr/0008-start-screen-ui.md) — start-screen architecture and flat structural UI.
 - [ADR-0009](adr/0009-editorial-cover-home.md) — editorial cover home and the on-demand index.
@@ -67,6 +68,7 @@ Two dialogs, one shared controller:
 
 ## Operations
 
+- [Repositories](operations/repositories.md) — every Advegen repository, its role and which copy is authoritative.
 - [Backup, restore and deployment](operations/backup.md) — release snapshots, private mirrors, workflow scope and the Pages checklist.
 
 ## Rules that apply to every page
