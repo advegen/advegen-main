@@ -33,6 +33,10 @@ Architecture decisions are recorded in [`adr/`](adr/). The UI system is document
 - [ADR-0008](adr/0008-start-screen-ui.md) — start-screen architecture and flat structural UI.
 - Home uses `layouts/start.njk`; every other route uses `layouts/base.njk` with the 56px top bar and shared index drawer.
 
+## Operations
+
+- [Backup, restore and deployment](operations/backup.md) — release snapshots, private mirrors, workflow scope and the Pages checklist.
+
 ## Rules that apply to every page
 
 - Brand values come only from the Brand Kit; `npm run check:brand` fails the build on a banned value.

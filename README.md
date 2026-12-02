@@ -83,13 +83,22 @@ scripts/                   asset pipeline and brand guard
 - [Documentation index](docs/README.md) — all UX specs and page docs.
 - [UI specification integration map](docs/design/ui-spec-integration.md) — how each section of the UI spec is implemented, including deliberate deviations.
 - [ADR-0008: Start-screen UI](docs/adr/0008-start-screen-ui.md) — architecture decision and alternatives.
+- [Backup, restore and deployment](docs/operations/backup.md) — private mirrors, release snapshots and Pages setup.
 - [Home UX](docs/ux/01-home.md) · [Home page doc](docs/pages/01-home.md)
 
 ## Deployment
 
-Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds the site and publishes `_site` to GitHub Pages. Pull requests run `.github/workflows/ci.yml` (brand guard, type check, build, HTML validation).
+The site publishes through GitHub Actions: `.github/workflows/deploy.yml` builds `_site` and deploys it to Pages, while `ci.yml` runs the brand guard, type check, build and HTML validation on pull requests.
 
-To enable Pages: **Settings → Pages → Source: GitHub Actions**, then add the custom domain and enable **Enforce HTTPS**.
+The workflows are held on the `deploy-workflows` branch until a GitHub token with the `workflow` scope publishes them. See [backup and deployment](docs/operations/backup.md) for the exact commands and the Pages checklist.
+
+All internal URLs are root-relative, so the site must be served from the root of `advegen.com`. A project URL such as `https://advegen.github.io/Advegen-Website-Main/` will not load its assets without a path-prefixed build.
+
+## Backups
+
+- Private mirrors: `advegen/advegen-main-backup` and `advegen/advegen-main-shadow`.
+- Release snapshots: a full-ref Git bundle plus source and build zips with SHA-256 checksums.
+- Restore and mirroring commands: [docs/operations/backup.md](docs/operations/backup.md).
 
 ## Before going live
 
