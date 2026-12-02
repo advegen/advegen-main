@@ -97,6 +97,7 @@ All internal URLs are root-relative, so the site must be served from the root of
 ## Backups
 
 - Private mirrors: `advegen/advegen-main-backup` and `advegen/advegen-main-shadow`.
+- Public mirrors: `advegen/advegen-main` (site) and `advegen/advegen-documentation` (docs).
 - Release snapshots: a full-ref Git bundle plus source and build zips with SHA-256 checksums.
 - Restore and mirroring commands: [docs/operations/backup.md](docs/operations/backup.md).
 

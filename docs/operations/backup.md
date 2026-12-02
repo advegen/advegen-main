@@ -7,8 +7,10 @@ Operational notes for the Advegen website. The public repository is the source o
 | Role | Repository | Visibility |
 |---|---|---|
 | Source of truth | `advegen/Advegen-Website-Main` | Public |
-| Primary mirror | `advegen/advegen-main-backup` | Private |
-| Secondary mirror | `advegen/advegen-main-shadow` | Private |
+| Public site mirror | `advegen/advegen-main` | Public |
+| Public documentation mirror | `advegen/advegen-documentation` | Public |
+| Primary backup | `advegen/advegen-main-backup` | Private |
+| Secondary backup | `advegen/advegen-main-shadow` | Private |
 
 ## Release snapshot
 
@@ -36,7 +38,7 @@ Keep the bundle. It is the lossless archive: it carries the SHA-256 object IDs a
 
 ## Mirroring to the private repositories
 
-The public repository uses Git's SHA-256 object format. The private mirrors were created with SHA-1, so a direct `git push` fails with `mismatched algorithms: client sha1; server sha256`. Convert a content mirror first:
+The source repository uses Git's SHA-256 object format. The public mirrors and private backups were created with SHA-1, so a direct `git push` fails with `mismatched algorithms: client sha1; server sha256`. Convert a content mirror first:
 
 ```bash
 rm -rf /tmp/source-sha1
@@ -57,6 +59,30 @@ done
 ```
 
 The mirror has the same trees and file contents, but different commit hashes. Only the bundle preserves the original SHA-256 history.
+
+### Public mirrors
+
+`advegen-main` carries the same converted site history:
+
+```bash
+git -C /tmp/source-sha1 push https://github.com/advegen/advegen-main.git main:main
+```
+
+`advegen-documentation` carries only the contents of `docs/`, with `docs/README.md` at its root. Split the subtree and convert it the same way:
+
+```bash
+cd /data/Advegen-Website-Main
+git subtree split --prefix=docs -b docs-export
+
+rm -rf /tmp/docs-sha1
+mkdir /tmp/docs-sha1
+git -C /tmp/docs-sha1 init -q
+git fast-export docs-export --signed-tags=strip \
+  | git -C /tmp/docs-sha1 fast-import --quiet
+
+git -C /tmp/docs-sha1 push \
+  https://github.com/advegen/advegen-documentation.git docs-export:main
+```
 
 ## Restore
 
