@@ -1,0 +1,58 @@
+<dialog class="start-menu" id="start-menu" aria-labelledby="start-menu-title">
+  <div class="start-menu-inner">
+    <div class="start-menu-head">
+      <p class="label" id="start-menu-title">Start / Advegen ecosystem</p>
+      <button class="start-close" type="button" data-start-close>Close</button>
+    </div>
+
+    <div class="start-menu-body">
+      <div class="start-menu-brand">
+        <img src="/assets/img/brand/logo-reverse-512.png" alt="" width="512" height="459">
+        <div class="start-menu-statement">
+          <p class="label">Strategy across every channel</p>
+          <p class="start-menu-philosophy">Understand people.<br>Shape perception.<br>Build brands.</p>
+        </div>
+        <p class="start-menu-note">Seven places. The index stays for the site; start opens the wider ecosystem.</p>
+      </div>
+
+      <nav class="start-menu-nav" aria-label="Advegen ecosystem">
+        <ol class="start-list">
+          {% for item in site.startMenu %}
+            <li>
+              {% if item.url %}
+                <a class="start-item" href="{{ item.url }}" data-cursor-label="Open">
+                  <span class="start-item-num">{{ item.num }}</span>
+                  <span class="start-item-main">
+                    <span class="start-item-label">{{ item.label }}</span>
+                    <span class="start-item-desc">{{ item.desc }}</span>
+                  </span>
+                  <span class="start-item-status">{{ item.status }}</span>
+                  <span class="start-item-arrow" aria-hidden="true">↗</span>
+                </a>
+              {% else %}
+                <div class="start-item is-pending">
+                  <span class="start-item-num">{{ item.num }}</span>
+                  <span class="start-item-main">
+                    <span class="start-item-label">{{ item.label }}</span>
+                    <span class="start-item-desc">{{ item.desc }}</span>
+                  </span>
+                  <span class="start-item-status">{{ item.status }}</span>
+                  <span class="start-item-arrow" aria-hidden="true">·</span>
+                </div>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </nav>
+    </div>
+
+    <div class="start-menu-foot">
+      <p class="start-menu-links">
+        <button class="start-link" type="button" data-switch="index">Index / site navigation</button>
+        <a href="/contact/">Start a project</a>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </p>
+      <p class="label">07 places / 2026</p>
+    </div>
+  </div>
+</dialog>

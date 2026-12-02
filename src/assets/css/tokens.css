@@ -61,6 +61,14 @@
     --dur: 240ms;
     --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
 
+    /* Motion — same curves in every layer */
+    --dur-1: 120ms;
+    --dur-2: 220ms;
+    --dur-3: 420ms;
+    --dur-4: 720ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
     /* Frame — UI specification v1.0 */
     --start-rail: 64px;
     --tape-top: 48px;

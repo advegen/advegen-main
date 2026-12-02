@@ -3,7 +3,8 @@ import { build } from "esbuild";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-const prod = process.env.NODE_ENV === "production";
+// Minify unless explicitly developing, so CI and local builds match production.
+const prod = process.env.NODE_ENV !== "development";
 
 async function css() {
   const { code } = await bundleAsync({

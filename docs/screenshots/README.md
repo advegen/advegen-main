@@ -22,6 +22,16 @@ The captures use the real templates, fonts and CSS — no mockups. The Start Scr
 
 ![Index drawer at 390px](drawer-mobile.png)
 
+## Start menu
+
+![Start menu at 1440px](start-menu.png)
+
+![Start menu in dark theme at 1440px](start-menu-dark.png)
+
+![Start menu at 390px](start-menu-mobile.png)
+
+![Start menu in dark theme at 390px](start-menu-mobile-dark.png)
+
 ## Inner pages
 
 ### Services

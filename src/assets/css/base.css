@@ -9,6 +9,7 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
@@ -63,6 +64,11 @@
     color: inherit;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.22em;
+    touch-action: manipulation;
+  }
+
+  button {
+    touch-action: manipulation;
   }
 
   a:hover {

@@ -1,0 +1,333 @@
+# Interaction & motion analysis — 2 December 2026
+
+A deep pass on why the site reads as static, how the requested two navigation layers fit together, and what it takes to make the surface feel premium without turning a fast editorial site into an animation demo.
+
+This document is an analysis and a build plan. It is not a claim that everything described is already shipped. Phase 1 is implemented and verified; later phases have acceptance criteria and dependencies.
+
+---
+
+## 1. Verdict
+
+The site is not static because it lacks decoration. It is static because it has almost no **state**, no **continuity** and no **pointer expression**:
+
+- Every navigation is a full document load with an instant cut.
+- Hover changes colour; almost nothing responds to where the pointer actually is.
+- The only authored motion is a one-off intro and a looping ticker.
+- Every page uses the same vertical rhythm, so moving between routes feels like replacing text inside one template.
+- The service model is a flat list of five anchors. There is no hierarchy to explore and no spatial model to remember.
+- The Index drawer is the only progressive disclosure, and it is a list of links, not a place.
+
+The fix is a system, not a pile of effects: two navigation layers with different jobs, a small motion vocabulary, a pointer that communicates state, and later a spatial model for services (the orb). The constraints stay: no gradients, no shadows, no glass, no stock imagery, no motion that blocks reading.
+
+---
+
+## 2. Current-state evidence (before this pass)
+
+| Area | Measured before this pass | Consequence |
+|---|---|---|
+| Delivery | 15 static HTML routes, server-rendered, no hydration | Excellent speed and SEO; no client state between pages |
+| Initial JS | ~6.6 KB minified (~2.5 KB gzip) | Form, dialogs, theme, intro; almost nothing interactive per page |
+| CSS | ~53.6 KB minified / ~10 KB gzip | One stylesheet, six cascade layers |
+| Authored motion | Intro 1.4 s once per session; ticker 42 s loop; hover 140–240 ms | Motion exists as an entrance and a loop, not as feedback |
+| Page transition | Hard cut, no shared-element continuity | Every click reads as “new document”, not “same place” |
+| Scroll | No reveal, no progress, no parallax, no sticky narrative | Long pages feel like a document dump |
+| Pointer | `:hover` colour changes only | No cursor state, no magnetic pull, no press depth |
+| Navigation | One Index drawer with five site links | No distinction between “where am I in the site” and “what else exists” |
+| Services | Five flat anchors on `/services/` | Branding does not visibly contain search, content or channels |
+| Touch | Responsive layout, 40–48 px targets | Behaves correctly, but no app-like port (no manifest, no safe-area compensation) |
+
+Screenshots at 1440, 1200, 1024, 768, 390 and 320 confirm the layout is stable. The problem is perceptual, not structural.
+
+**Phase 1 addresses five rows below the fold of this table:** page transitions, scroll reveals, the pointer, two-tier navigation and installability. The payload figures and the flat services list are unchanged — the services tree is Phase 2, and the orb and 3D are Phase 3–4.
+
+---
+
+## 3. Root causes of the static feeling
+
+1. **No continuity.** The browser replaces the whole document. The top bar and footer are re-rendered identically, so the eye gets no anchor that survives the click.
+2. **No pointer expression.** On a premium site the pointer is part of the identity. Here it is the operating-system arrow with a colour swap on links.
+3. **One rhythm.** `page-intro → section → section → CTA` repeats everywhere. Without a change in pace, scroll position stops meaning anything.
+4. **No hierarchy to explore.** Branding, SEO, AEO/GEO, Content and Omnichannel sit side by side, although the studio’s own description makes Branding the purview and the rest the work inside it.
+5. **No app surface.** The site is a set of documents. There is no launcher, no persistent “places”, no sense of an ecosystem around the studio.
+
+---
+
+## 4. Two navigation layers
+
+The two layers answer different questions. They must not become two copies of the same menu.
+
+| Layer | Question it answers | Trigger | Contents | Surface |
+|---|---|---|---|---|
+| **Index** | “Where am I in this site?” | `INDEX` in the top tape / top bar, brand mark in the home rail | Home, About, Services, Work, Contact | Deep-purple stepped drawer, numbered 01–05 |
+| **Start** | “What else exists around Advegen?” | `START` in the top tape / top bar, brand mark on the home rail, `Start / ecosystem` in the Index foot | Projects, Muhammad Ali, Advegen playbook, Partners, Brands we want to work with, Brands enhanced by Advegen, Brandvegen | Full-screen launcher, seven numbered places, status per place |
+
+Both are native `<dialog>` elements. Only one is open at a time; each footer has a switch to the other. Escape, focus trapping, backdrop click, scroll lock and focus return are native. Without JavaScript the text buttons are hidden and the `<noscript>` navigation remains.
+
+### 4.1 Start menu entries as shipped
+
+| # | Place | Destination | Status | Note |
+|---|---|---|---|---|
+| 01 | Projects | `/work/` | Live | The public work index |
+| 02 | Muhammad Ali | `/muhammad-ali/` | Live | Founder page and portfolio |
+| 03 | Advegen playbook | `/work/advegen-method/` | Live | The method page |
+| 04 | Partners | `/work/#partners` | Live | Partner categories, not a logo wall |
+| 05 | Brands we want to work with | `/work/#fit` | Live | The fit profile; deliberately not a target list |
+| 06 | Brands enhanced by Advegen | `/work/#projects` | Live | Advegen’s own brands |
+| 07 | Brandvegen | — | **In build** | Public repo exists but is empty; no route or live site yet |
+
+Entry 07 is rendered as a non-link with an `In build` status. This is deliberate: a launcher that lies about a destination is worse than one that admits the work is not ready.
+
+### 4.2 Decisions still needed
+
+- **Brandvegen** needs either a route on this site, a separate live site, or a decision to remove it from Start until it exists.
+- **Brands we want to work with** currently resolves to the fit profile. If it should become a named target list, it needs its own page, content model and editorial policy.
+- **Brands enhanced by Advegen** currently resolves to Advegen’s own projects. If it should include client brands, it needs permissioned case studies first.
+- **Advegen playbook** currently points at the method page. If the playbook is a larger body of work (principles, templates, standards), it needs its own route and index.
+
+---
+
+## 5. Motion system
+
+### 5.1 Vocabulary
+
+| Token | Value | Use |
+|---|---|---|
+| `--dur-1` | 120 ms | Press, tap, caret |
+| `--dur-2` | 220 ms | Hover, cursor state, small UI |
+| `--dur-3` | 420 ms | Panels, menu rows, page enter |
+| `--dur-4` | 720 ms | Deliberate reveals only |
+| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entering, settling |
+| `--ease` | `cubic-bezier(0.2, 0.6, 0.2, 1)` | Existing default |
+
+Rules: animate `opacity`, `transform`/`translate`, `clip-path` and colour. Never animate layout dimensions in a loop. Never hide content that search engines or no-JS users need. Nothing moves for longer than 420 ms except the ticker and a deliberate orb orbit.
+
+### 5.2 Page transitions
+
+Cross-document View Transitions (`@view-transition { navigation: auto; }`) fade the old root and rise the new one by 8 px over 220–420 ms. Chromium supports it today; recent Safari does; Firefox falls back to an instant navigation. The site remains a multi-page document, so history, caching and printing still work.
+
+### 5.3 Scroll
+
+Sections use CSS scroll-driven animation (`animation-timeline: view()`) with a short `cover 0% → cover 14%` range: content starts fully visible, then rises 16 px as it enters. There is no JavaScript observer, no hidden content before support, and no reveal on the first viewport. Browsers without scroll timelines show the static layout.
+
+### 5.4 Feedback
+
+- Buttons translate down 1 px on press.
+- Arrows move on hover.
+- Start menu rows stagger in at 40 ms intervals when opened.
+- The ticker keeps its pause control and still stops under reduced motion.
+- Reduced motion collapses every duration to `0.01ms` and disables view transitions.
+
+---
+
+## 6. Pointer system
+
+The pointer is a state machine, not a decoration.
+
+| State | Trigger | Visual | Why |
+|---|---|---|---|
+| Default | Pointer over the page | 30 px hairline ring + 4 px dot | Reads as a precise tool, not a blob |
+| Target | `a`, `button`, `summary`, `label`, `[data-cursor]` | 46 px ring, 8% tint, label `Open` / `Select` / `Start` / `Index` | Confirms the element is actionable before the click |
+| Press | `pointerdown` | 20 px filled ring, dot hidden | Physical feedback |
+| Navigate | Click on `a[href]` | 88 px ring fades over 320 ms | Converts the pointer into the transition |
+| Field | `input`, `textarea`, `select` | Custom pointer hides, native text cursor returns | Typing must feel native |
+| Menu | Dialog open | Cursor is moved inside the `<dialog>` | Native top layer would otherwise cover it |
+
+The cursor is built only when a mouse or pen is present, is `aria-hidden`, and never appears on touch. The ring uses brand ink with a white outer hairline so it stays visible on white, on the dark surface and on the deep-purple panels. `prefers-reduced-motion` removes the trailing interpolation, not the cursor.
+
+This is Phase 1. Magnetic links, a 3D tilt and a “drag” state are later, and only if they test well.
+
+---
+
+## 7. Services hierarchy and the orb
+
+### 7.1 The model
+
+Branding is the purview, not a sibling. The tree the site should express:
+
+```
+Branding (purview)
+├── Brand strategy
+├── Positioning & messaging
+├── Brand voice
+├── Visual identity
+├── Search
+│   ├── SEO
+│   ├── AEO
+│   └── GEO
+├── Content
+│   ├── Content strategy
+│   ├── Editorial & long-form
+│   ├── Social & short-form
+│   └── Review & learning loop
+└── Omnichannel marketing
+    ├── Channel roles
+    ├── Message adaptation
+    └── Calendar & reporting
+```
+
+This does not discard the five public pillars. It explains them: SEO, AEO, GEO, Content and Omnichannel are the work inside the Branding purview, and Content has its own subtree.
+
+Proposed data shape (replacing the flat `pillars` array, with the existing anchors preserved):
+
+```json
+{
+  "id": "branding",
+  "label": "Branding",
+  "role": "purview",
+  "children": [
+    { "id": "brand-strategy", "label": "Brand strategy" },
+    { "id": "seo", "label": "SEO", "href": "/services/#seo" },
+    {
+      "id": "content",
+      "label": "Content",
+      "children": [
+        { "id": "content-strategy", "label": "Content strategy" },
+        { "id": "editorial", "label": "Editorial & long-form" }
+      ]
+    }
+  ]
+}
+```
+
+Every node needs a plain-HTML equivalent. The orb is an additional view, never the only place the words exist.
+
+### 7.2 The orb
+
+- **Centre:** the Advegen monogram, reverse on the deep ground.
+- **Outer ring:** Branding, labelled at four points: strategy, positioning, voice, identity.
+- **Inner orbit:** SEO, AEO, GEO, Content, Omnichannel at 72° intervals.
+- **Content sub-orbit:** opens on hover, focus or tap; four children on a smaller radius.
+- **Motion:** one slow orbit (90–120 s), labels counter-rotated to stay upright, paused on hover/focus and under reduced motion.
+- **Interaction:** hover/focus highlights the path to the centre and swaps a side panel; click goes to the matching service anchor; keyboard users tab through the nodes.
+- **Mobile:** do not shrink the orb. Swap it for a vertical nested tree with the orb only as a decorative header.
+
+### 7.3 Rendering options
+
+| Option | Weight | Pros | Cons | Verdict |
+|---|---|---|---|---|
+| SVG + CSS transforms | ~0 KB JS | Crisp, accessible, brand-exact, static fallback | No true depth or shader effects | **Recommended first** |
+| Canvas 2D | ~8–15 KB | Cheap orbits, particles | Text becomes manual; accessibility fallback needed | Possible for accents |
+| WebGL / OGL | ~25–120 KB | True depth, pointer-reactive field | Budget, battery, fallback, CSP care | Optional phase, one canvas only |
+
+The orb should be **SVG + CSS 3D** first. A shader is only justified if the static orb tests as “nice but flat”, and then only on the home route, lazy-loaded after idle, with a hard 120 KB gzip budget and a static fallback.
+
+### 7.4 Accessibility and SEO guardrails
+
+- All node labels exist as HTML text, in headings or a visually hidden nested list.
+- The orb container is not a focus trap; nodes are ordinary links/buttons.
+- Decorative rings and moving parts are `aria-hidden`.
+- `prefers-reduced-motion` freezes the orbit and removes the tilt.
+- No content is revealed only on hover; focus and tap do the same thing.
+- The flat `/services/#seo` anchors keep working, so existing links and search results do not break.
+
+---
+
+## 8. Native ports
+
+| Capability | Desktop (fine pointer) | Mobile (coarse pointer) | Fallback |
+|---|---|---|---|
+| Navigation | Index + Start dialogs, hover preview | Same dialogs, full-screen, 44 px+ rows | `<noscript>` site nav, hidden text buttons |
+| Pointer | Custom ring, labels, press, navigation | None | Native touch |
+| Motion | View transitions, scroll rise, tilt | Same but shorter distances; no tilt | Reduced motion freezes |
+| Page frame | 100dvh, internal stage scroll | `100dvh`, safe-area inset top/bottom | Auto height |
+| Install | — | Web app manifest, standalone display, 192/512 icons | Browser tab |
+| Haptics | — | Optional `navigator.vibrate(8)` on menu open | Silent |
+
+The manifest is present and path-aware (`start_url` follows `PATH_PREFIX`). It makes the site installable/standalone where the browser supports it. There is no service worker, so there is no offline mode; adding one is a separate decision because it introduces cache invalidation and a new failure surface.
+
+---
+
+## 9. Performance and accessibility budgets
+
+| Budget | Limit | Current |
+|---|---|---|
+| Initial JS (gzip) | ≤ 12 KB | ~2.5 KB |
+| CSS (gzip) | ≤ 20 KB | ~10 KB |
+| LCP (4G, mid mobile) | < 2.0 s | Fonts preloaded, no hero image dependency |
+| CLS | < 0.02 | No dimension-less media; safe-area padding uses fixed rows |
+| Long tasks | None on load | No framework, no hydration |
+| Cursor frame | 60 fps, transform only | One rAF loop, stops when idle |
+| 3D addition | ≤ 120 KB gzip, lazy | Not shipped |
+| Contrast | AA for all text | Dark tokens already 5:1+; menu uses white on deep |
+
+Non-negotiables: no scroll hijacking, no autoplay video, no custom cursor on touch, no essential text inside canvas/WebGL, no motion without a reduced-motion branch.
+
+---
+
+## 10. Roadmap
+
+| Phase | Scope | Status |
+|---|---|---|
+| **0. Analysis** | This document; measured audit; IA and orb spec | **Done** |
+| **1. Navigation + interaction foundation** | Start menu, Index/Start split, view transitions, scroll rise, press states, custom pointer, manifest, safe areas | **Done** (this pass) |
+| **2. Services tree** | `services.tree` data, accessible nested tree on `/services/`, anchors and `Service` schema | Next |
+| **3. Orb** | SVG/CSS 3D orb on the home or services page, side panel, keyboard, mobile tree | After Phase 2 |
+| **4. 3D accents** | Pointer tilt on the orb/cover mark; optional single WebGL field with a lazy import and budget gate | Optional |
+| **5. Native refinements** | Haptics, install prompt, gesture audit, offline decision, interaction analytics | After Phase 3 |
+| **6. Content for Start** | Partners, target brands, enhanced brands, Brandvegen, playbook expansion | Blocked on decisions in §4.2 |
+
+### Acceptance criteria for Phase 2
+
+- A user can see that Branding contains search, content and channels without hovering.
+- Every node is reachable by keyboard and available as text with JavaScript disabled.
+- Existing `/services/#seo`, `#aeo-geo`, `#content`, `#omnichannel` links still resolve.
+- The page still passes `html-validate`, the brand guard and the TypeScript check.
+- No new runtime dependency is added for the tree view.
+
+### Acceptance criteria for Phase 3
+
+- 60 fps on a 2019-class Android device with the orbit running (or the orbit pauses off-screen).
+- The orb is fully understandable as a nested list with CSS and JS disabled.
+- Reduced motion produces a still, legible diagram.
+- The orb does not become the LCP element; the H1 stays first.
+- A static screenshot is indistinguishable in structure from the live version.
+
+---
+
+## 11. What was deliberately not done
+
+- No animation library. The whole interaction layer is ~6.6 KB minified.
+- No scroll hijacking or pinned sections.
+- No loading overlay or page-transition curtain.
+- No custom cursor on touch devices.
+- No WebGL before the hierarchy is readable.
+- No new content pages for Start destinations that have no verified content.
+- No gradients, shadows, glass or glow, per the Brand Kit and brand guard.
+
+---
+
+## 12. Verification log (Phase 1)
+
+- `npx tsc --noEmit` — pass.
+- `npm run check:brand` — pass, no banned values.
+- `npm run build` — 15 HTML routes, manifest and assets written.
+- `npx html-validate "_site/**/*.html"` — pass.
+- Start menu: open, close, switch to Index and back, Escape, focus trap, scroll lock, cursor re-parenting — verified in headless Chrome.
+- Mouse: default, target label, press and navigation states captured at 1440; ring visible on white, dark and deep-purple surfaces.
+- Widths: 1440, 1200, 1024, 768, 390 and 320; no horizontal overflow; top bar CTA hides below 900 px.
+- No JS: Start/Index buttons hidden, `<noscript>` site nav and home links present.
+- Reduced motion: menu stagger, view transition and scroll rise disabled; ticker stops.
+- Dark theme: menu, top bar and cursor verified.
+- Path prefix: `PATH_PREFIX=/advegen-main/` produces `/advegen-main/` in `manifest.webmanifest`, the manifest link and internal URLs.
+
+---
+
+## 13. Files changed in Phase 1
+
+| File | Change |
+|---|---|
+| `src/_includes/partials/start-menu.njk` | New seven-place launcher |
+| `src/_includes/partials/index-drawer.njk` | Renamed to “Index / Site”, switch to Start |
+| `src/_includes/partials/header.njk` | Start trigger in the top bar |
+| `src/_includes/layouts/start.njk` | Start in the tape, mobile bar and rail; safe-area rows |
+| `src/_includes/layouts/base.njk` | Includes the Start menu |
+| `src/_data/site.json` | `startMenu` entries with status |
+| `src/_data/pathPrefix.js` | Normalised path prefix for the manifest |
+| `src/manifest.njk` | Path-aware web app manifest |
+| `src/assets/ts/main.ts` | Dialog controller, switches, custom pointer |
+| `src/assets/css/frame.css` | Start menu, triggers, safe areas, dialog lock |
+| `src/assets/css/components.css` | Motion tokens use, page transitions, scroll rise, pointer, press |
+| `src/assets/css/tokens.css` | Motion tokens |
+| `src/assets/css/base.css` | Tap highlight, touch-action |
+| `src/_includes/partials/head.njk` | Manifest link, `viewport-fit=cover` |
+| `src/work.njk` | `#fit` anchor |

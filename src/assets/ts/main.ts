@@ -19,46 +19,194 @@ if (servicesTape && tickerToggle) {
 }
 
 // ---------------------------------------------------------------------------
-// Index drawer
+// Custom pointer — constructed only for fine pointers, moved into dialogs so
+// it stays above the top layer while a menu is open.
 // ---------------------------------------------------------------------------
-const drawer = document.querySelector<HTMLDialogElement>("#index-drawer");
+const cursor = document.createElement("div");
+cursor.className = "cursor";
+cursor.setAttribute("aria-hidden", "true");
+cursor.innerHTML =
+  '<span class="cursor-ring"></span><span class="cursor-dot"></span><span class="cursor-label"></span>';
+document.body.appendChild(cursor);
 
-if (drawer) {
-  const openers = document.querySelectorAll<HTMLButtonElement>("[data-index-open]");
-  const closers = drawer.querySelectorAll<HTMLButtonElement>("[data-index-close]");
+const cursorLabel = cursor.querySelector<HTMLElement>(".cursor-label");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const openDrawer = () => {
-    if (drawer.open) return;
-    drawer.showModal();
-    document.body.classList.add("drawer-open");
+const placeCursor = (host?: HTMLElement) => {
+  (host ?? document.body).appendChild(cursor);
+};
+
+{
+  let x = window.innerWidth / 2;
+  let y = window.innerHeight / 2;
+  let renderedX = x;
+  let renderedY = y;
+  let visible = false;
+  let frame = 0;
+
+  const render = () => {
+    const ease = reducedMotion.matches ? 1 : 0.22;
+    renderedX += (x - renderedX) * ease;
+    renderedY += (y - renderedY) * ease;
+    cursor.style.transform = `translate3d(${renderedX}px, ${renderedY}px, 0)`;
+
+    if (Math.abs(x - renderedX) > 0.15 || Math.abs(y - renderedY) > 0.15) {
+      frame = window.requestAnimationFrame(render);
+    } else {
+      frame = 0;
+    }
   };
 
-  const closeDrawer = () => {
-    if (!drawer.open) return;
-    drawer.close();
-    document.body.classList.remove("drawer-open");
+  const schedule = () => {
+    if (!frame) frame = window.requestAnimationFrame(render);
   };
 
-  openers.forEach((button) => {
-    button.addEventListener("click", openDrawer);
+  const show = (event: PointerEvent) => {
+    if (!visible) {
+      renderedX = event.clientX;
+      renderedY = event.clientY;
+      visible = true;
+      cursor.classList.add("is-visible");
+      document.documentElement.classList.add("has-custom-cursor");
+    }
+    x = event.clientX;
+    y = event.clientY;
+    schedule();
+  };
+
+  const hide = () => {
+    visible = false;
+    cursor.classList.remove("is-visible", "is-target", "is-press", "is-nav");
+    document.documentElement.classList.remove("has-custom-cursor");
+  };
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "mouse" || event.pointerType === "pen") show(event);
   });
 
-  closers.forEach((button) => {
-    button.addEventListener("click", closeDrawer);
+  document.addEventListener("pointerout", (event) => {
+    if (!event.relatedTarget) hide();
   });
 
-  drawer.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeDrawer);
+  document.addEventListener("pointerover", (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+
+    const field = target.closest("input, textarea, select");
+    cursor.classList.toggle("is-field", Boolean(field));
+
+    if (field) {
+      cursor.classList.remove("is-target");
+      if (cursorLabel) cursorLabel.textContent = "";
+      return;
+    }
+
+    const hit = target.closest<HTMLElement>("a, button, summary, label, [data-cursor]");
+    if (!hit) {
+      cursor.classList.remove("is-target");
+      if (cursorLabel) cursorLabel.textContent = "";
+      return;
+    }
+
+    if (cursorLabel) {
+      cursorLabel.textContent =
+        hit.dataset.cursorLabel || (hit.tagName === "BUTTON" ? "Select" : "Open");
+    }
+    cursor.classList.add("is-target");
   });
 
-  drawer.addEventListener("close", () => {
-    document.body.classList.remove("drawer-open");
+  document.addEventListener("pointerdown", () => {
+    if (visible) cursor.classList.add("is-press");
   });
 
-  drawer.addEventListener("click", (event) => {
-    if (event.target === drawer) closeDrawer();
+  const releasePress = () => {
+    window.setTimeout(() => cursor.classList.remove("is-press"), 140);
+  };
+
+  document.addEventListener("pointerup", releasePress);
+  document.addEventListener("pointercancel", releasePress);
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target?.closest("a[href]")) return;
+    cursor.classList.add("is-nav");
+    window.setTimeout(() => cursor.classList.remove("is-nav"), 360);
   });
+
+  window.addEventListener("blur", hide);
 }
+
+// ---------------------------------------------------------------------------
+// Dialogs — the index (site) and start menu (ecosystem)
+// ---------------------------------------------------------------------------
+type DialogController = {
+  dialog: HTMLDialogElement;
+  open: () => void;
+  close: () => void;
+};
+
+const bindDialog = (
+  dialog: HTMLDialogElement | null,
+  openSelector: string,
+  closeSelector: string
+): DialogController | undefined => {
+  if (!dialog) return undefined;
+
+  const open = () => {
+    if (dialog.open) return;
+    dialog.showModal();
+    document.body.classList.add("dialog-open");
+    placeCursor(dialog);
+  };
+
+  const close = () => {
+    if (!dialog.open) return;
+    dialog.close();
+  };
+
+  document.querySelectorAll<HTMLButtonElement>(openSelector).forEach((button) => {
+    button.addEventListener("click", open);
+  });
+
+  dialog.querySelectorAll<HTMLButtonElement>(closeSelector).forEach((button) => {
+    button.addEventListener("click", close);
+  });
+
+  dialog.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", close);
+  });
+
+  dialog.addEventListener("close", () => {
+    document.body.classList.remove("dialog-open");
+    placeCursor();
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) close();
+  });
+
+  return { dialog, open, close };
+};
+
+const indexDialog = bindDialog(
+  document.querySelector<HTMLDialogElement>("#index-drawer"),
+  "[data-index-open]",
+  "[data-index-close]"
+);
+
+const startDialog = bindDialog(
+  document.querySelector<HTMLDialogElement>("#start-menu"),
+  "[data-start-open]",
+  "[data-start-close]"
+);
+
+document.querySelectorAll<HTMLButtonElement>("[data-switch]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.switch === "start" ? startDialog : indexDialog;
+    button.closest("dialog")?.close();
+    window.requestAnimationFrame(() => target?.open());
+  });
+});
 
 // ---------------------------------------------------------------------------
 // Start-screen intro — plays once per session, skipped on reduced motion

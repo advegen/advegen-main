@@ -31,6 +31,57 @@
     { "num": "04", "label": "Work", "url": "/work/" },
     { "num": "05", "label": "Contact", "url": "/contact/" }
   ],
+  "startMenu": [
+    {
+      "num": "01",
+      "label": "Projects",
+      "desc": "What we are building now.",
+      "url": "/work/",
+      "status": "Live"
+    },
+    {
+      "num": "02",
+      "label": "Muhammad Ali",
+      "desc": "Founder page and portfolio.",
+      "url": "/muhammad-ali/",
+      "status": "Live"
+    },
+    {
+      "num": "03",
+      "label": "Advegen playbook",
+      "desc": "The method, process and standard.",
+      "url": "/work/advegen-method/",
+      "status": "Live"
+    },
+    {
+      "num": "04",
+      "label": "Partners",
+      "desc": "The specialists we build with.",
+      "url": "/work/#partners",
+      "status": "Live"
+    },
+    {
+      "num": "05",
+      "label": "Brands we want to work with",
+      "desc": "The fit profile we look for.",
+      "url": "/work/#fit",
+      "status": "Live"
+    },
+    {
+      "num": "06",
+      "label": "Brands enhanced by Advegen",
+      "desc": "Our own brands, built and rebuilt.",
+      "url": "/work/#projects",
+      "status": "Live"
+    },
+    {
+      "num": "07",
+      "label": "Brandvegen",
+      "desc": "A sister brand, in preparation.",
+      "url": "",
+      "status": "In build"
+    }
+  ],
   "footer": [
     { "label": "Work", "url": "/work/" },
     { "label": "On-going projects", "url": "/work/#projects" },

@@ -1,0 +1,32 @@
+---
+permalink: /manifest.webmanifest
+eleventyExcludeFromCollections: true
+---
+{
+  "name": "Advegen — Branding built on strategy",
+  "short_name": "Advegen",
+  "description": "A strategy-led branding and consulting studio. Branding, search, content and social — with strategy across every channel.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "{{ pathPrefix }}",
+  "scope": "{{ pathPrefix }}",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#43225e",
+  "categories": ["business", "design", "marketing"],
+  "icons": [
+    {
+      "src": "{{ pathPrefix }}assets/img/brand/logo-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "{{ pathPrefix }}assets/img/brand/logo-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

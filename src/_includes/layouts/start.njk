@@ -14,12 +14,13 @@
       </a>
       <div class="start-mobile-actions">
         {% set themeToggleClass = "" %}{% include "partials/theme-toggle.njk" %}
+        <button class="index-button start-button" type="button" data-start-open aria-haspopup="dialog">Start</button>
         <button class="index-button" type="button" data-index-open aria-haspopup="dialog">Index</button>
       </div>
     </div>
 
     <aside class="start-rail" aria-label="Start">
-      <button class="start-trigger" type="button" data-index-open aria-haspopup="dialog" aria-label="Open the index">
+      <button class="start-trigger" type="button" data-start-open aria-haspopup="dialog" aria-label="Open the start menu">
         {% include "partials/brand-mark.njk" %}
       </button>
       <p class="start-axis">Advegen // Strategy-led branding</p>
@@ -31,6 +32,9 @@
         <span>Understand people. Shape perception. Build brands.</span>
       </div>
       {% set themeToggleClass = "theme-toggle--bar" %}{% include "partials/theme-toggle.njk" %}
+      <button class="start-index start-index--start" type="button" data-start-open aria-haspopup="dialog">
+        Start <span>07</span>
+      </button>
       <button class="start-index" type="button" data-index-open aria-haspopup="dialog">
         Index <span>05</span>
       </button>
@@ -120,6 +124,7 @@
   </div>
 
   {% include "partials/index-drawer.njk" %}
+  {% include "partials/start-menu.njk" %}
   <script type="module" src="/assets/js/main.js"></script>
 </body>
 </html>

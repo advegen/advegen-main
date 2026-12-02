@@ -35,6 +35,7 @@
 | Service index | `nav` + `.cover-services` + `.cover-service` | Five linked pillars generated from `services.json` |
 | Bottom tape 48px | `.services-tape` + duplicated `.ticker-group` | Linear marquee, pause on hover/focus |
 | Index | shared `<dialog>` | Closed by default; opens from the top tape, mobile bar or rail trigger |
+| Start menu | shared `<dialog>` | Rail logo, top tape `START 07` and the mobile bar open the ecosystem menu; separate from the site Index |
 | Intro | `.start-screen.is-intro` | 1.4s max, session-once, skippable |
 
 The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-page trigger; the always-open 280px rail has been removed.
@@ -44,17 +45,18 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 - `.topbar` — sticky 56px, hairline bottom, white.
 - `.topbar-brand` — 26px icon, home link; swaps to the reverse mark in dark.
 - `.topbar-page` — `pageIndex` front matter: `02 / About`, `03 / Services`, `04 / Work`, `05 / Contact`, `People / …`, `Legal / …`, `404 / Not found`, `Enquiry / Received`.
-- `.theme-toggle` + `.index-button` + `.topbar-cta` — right actions; CTA hidden below 768px.
+- `.theme-toggle` + `.start-button` + `.index-button` + `.topbar-cta` — right actions; CTA hidden below 900px, menus remain.
 - Every inner page still ends with the deep-purple `.cta-band` and the dark footer.
 - `<noscript>` adds a plain site nav below the top bar so inner pages stay navigable without the dialog.
 
-## 4. Index drawer
+## 4. Index drawer and Start menu
 
-- One `<dialog id="index-drawer">` in `partials/index-drawer.njk`, included by both layouts.
-- Deep purple `#2D133D`, lilac numbers, white labels, 24px desktop / 16px mobile steps.
-- Opens from `[data-index-open]`; closes on Close, Escape (native), backdrop click, or link activation.
-- `body.drawer-open` blocks background scroll.
-- Secondary links: Muhammad Ali, Abdul Hadi, Privacy, Terms, email, phone.
+- One `<dialog id="index-drawer">` and one `<dialog id="start-menu">`, included by both layouts.
+- **Division of labour.** Index maps the site's own routes; Start maps the wider Advegen ecosystem. A footer link in each switches to the other without a round trip to the page.
+- Index: deep purple `#2D133D`, lilac numbers, white labels, 24px desktop / 16px mobile steps. Start: full-screen deep dialog, two columns `0.82fr / 1.18fr`, reverse mark and philosophy on the left, the ecosystem list on the right.
+- Start rows come from `site.startMenu`: Projects (`/work/`), Muhammad Ali (`/muhammad-ali/`), Advegen playbook (`/work/advegen-method/`), Partners (`/work/#partners`), Brands we want to work with (`/work/#fit`), Brands enhanced by Advegen (`/work/#projects`), Brandvegen (pending). Status chips read `Live`, `Anchor` or `In build`; pending rows are `<div class="start-item is-pending">`, not links.
+- Opens from `[data-index-open]` / `[data-start-open]`; closes on Close, Escape (native), backdrop click, or link activation.
+- `body.dialog-open` blocks background scroll; focus returns to the trigger; the custom cursor is re-parented into whichever dialog is open so it renders above the top layer.
 
 ## 5. Components
 
@@ -68,12 +70,22 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 
 - `≥ 1200px`: two-column cover body; five service columns with a wider final column so “Omnichannel Marketing” stays on one line.
 - `768–1199px`: cover body stacks; the brand panel becomes a horizontal lockup; service index becomes two columns with the fifth spanning the row.
-- `≤ 767px`: left rail and top-tape index hide; 56px mobile bar with theme toggle and `INDEX`, auto-height top tape that wraps, single-column service list at 18px titles / 12px descriptors, 48px bottom tape; drawer becomes full viewport with 24px steps and 44px controls.
+- `≤ 767px`: left rail and top-tape index hide; 56px mobile bar with theme toggle, `START` and `INDEX`, auto-height top tape that wraps, single-column service list at 18px titles / 12px descriptors, 48px bottom tape; drawer becomes full viewport with 24px steps and 44px controls; the Start menu stacks to one column with a compact brand head.
 - `≤ 380px`: brand panel tightens to a 64px logomark and 1.05rem channel line so “Branding / Search” stays on one line.
 - `≤ 640px` height on desktop: headline and spacing compress, service index hides.
-- Reduced motion: intro and ticker animation stop; the ticker becomes a thin-scrollbar overflow region.
+- Reduced motion: intro and ticker animation stop; the ticker becomes a thin-scrollbar overflow region; page transitions, reveals and pointer interpolation are disabled.
 
-## 7. Deliberate deviations
+## 7. Motion, pointer and installability
+
+- **Page transitions.** `@view-transition { navigation: auto }` in `components.css`; old root fades out, new root rises in. `prefers-reduced-motion: reduce` sets both animations to `none !important`.
+- **Scroll reveals.** `main > .section > .container` uses `animation-timeline: view()` with `animation-range: cover 0% cover 14%`, inside `@supports (animation-timeline: view())`. Content is visible without support.
+- **Pointer.** `assets/ts/main.ts` builds a single `.cursor` (ring, dot, label) after `DOMContentLoaded`. It only reacts to mouse and pen events, follows with a transform-only rAF lerp, grows and tints over `[data-cursor-label]`, fills on `pointerdown`, expands on navigation, and is skipped entirely for coarse pointers and reduced motion. CSS gates display on `pointer: fine` / `any-pointer: fine` / not-coarse.
+- **Press states.** One-pixel depression on `:active` inside `(hover: hover)`.
+- **Safe areas.** `viewport-fit=cover`, `env(safe-area-inset-*)` on the top bar, start screen rows and bottom tapes.
+- **Manifest.** `src/manifest.njk` emits `/manifest.webmanifest` with `start_url` and `scope` from `pathPrefix`, `theme_color #43225e`, `display: standalone` and 192/512 icons.
+- **Budgets.** ~6.6KB minified JS and ~53.6KB minified CSS for the whole site, fonts self-hosted.
+
+## 8. Deliberate deviations
 
 1. **Raster logomark.** The kit has no SVG; the brand panel uses `logo-reverse-512.png` with `fetchpriority="high"`. ADR-0006 stands.
 2. **Home carries no footer.** The desktop frame is `100dvh`; on mobile the cover scrolls. The visible service index, drawer and `<noscript>` links cover the footer's navigation role.
@@ -81,14 +93,16 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 4. **The old home sections moved, not deleted.** Services, method, projects and standards remain on `/services`, `/work`, `/about` and project pages.
 5. **No-JS fallback.** `<noscript>` home links and the visible service index cover the home route; inner pages get a plain `<noscript>` site nav below the top bar. The theme follows the system preference and the toggle stays hidden.
 6. **Index on demand.** The 280px stairs rail is gone; `INDEX 05` in the top tape (and `INDEX` in the mobile bar) opens the shared drawer. See [ADR-0009](../adr/0009-editorial-cover-home.md).
+7. **Two menus, deliberately.** Index is the site map; Start is the ecosystem map. Keeping them separate stops the drawer from turning into an unbounded list of destinations that are not pages yet. Pending Start rows are visible but inert, so the design stays honest until those surfaces ship.
 
-## 8. Visual verification
+## 9. Visual verification
 
 Captured from the production build on 2 December 2026, after the session intro settled, with reduced motion emulated so the ticker rests at its first frame. Mobile captures are full-page. Dark captures use `prefers-color-scheme: dark`.
 
 | Surface | Light 1440px | Dark 1440px | Mobile 390px |
 |---|---|---|---|
 | Start Screen | [desktop](../screenshots/home.png) | [dark](../screenshots/home-dark.png) | [mobile](../screenshots/home-mobile.png) · [dark](../screenshots/home-mobile-dark.png) |
+| Start menu | [desktop](../screenshots/start-menu.png) | [dark](../screenshots/start-menu-dark.png) | [mobile](../screenshots/start-menu-mobile.png) · [dark](../screenshots/start-menu-mobile-dark.png) |
 | Index drawer | [desktop](../screenshots/drawer.png) | [dark](../screenshots/drawer-dark.png) | [mobile](../screenshots/drawer-mobile.png) |
 | Services | [desktop](../screenshots/services.png) | — | [mobile](../screenshots/services-mobile.png) |
 | Contact | [desktop](../screenshots/contact.png) | [dark](../screenshots/contact-dark.png) | — |

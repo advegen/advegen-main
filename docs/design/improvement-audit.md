@@ -17,6 +17,22 @@ A full pass over the built site: code, tokens, copy, responsive behaviour, themi
 
 “Resolved” counts every fix verified in this pass, including the correctness and accessibility items below. The four P0 items were already documented as launch prerequisites and remain open.
 
+## 1a. Follow-up pass — navigation and interaction
+
+A second pass answered a direct brief: the site read as static, and the ecosystem needed a menu of its own. These are additive and verified; the totals above describe the theme/mobile pass and are unchanged.
+
+| ID | Area | Finding | Change | Priority |
+|---|---|---|---|---|
+| N-01 | Navigation | One drawer tried to hold both the site map and the ecosystem | Split into **Index** (site routes) and **Start** (projects, Muhammad Ali, playbook, partners, target/delivered brands, Brandvegen), each a native `<dialog>` with a footer switch to the other. | P1 |
+| N-02 | Honesty | Ecosystem destinations that do not exist would become dead links | `site.startMenu` carries a status per row; Brandvegen renders as a non-interactive `In build` row. Partners and target/delivered brands deep-link to real `/work/` anchors (`#partners`, `#fit`, `#projects`). | P1 |
+| N-03 | Motion | Everything below the fold appeared at once, so scrolling felt inert | CSS scroll-driven section rise (`animation-timeline: view()`), cross-document View Transitions and 1px press states — no library, no observers. | P1 |
+| N-04 | Pointer | Desktop had only the native pointer | Custom ring/dot/label cursor on fine pointers, with target, press and navigation states; re-parented into open dialogs; skipped for coarse pointers and reduced motion. | P2 |
+| N-05 | Mobile | Notched devices and short frames were not handled | `viewport-fit=cover` + safe-area insets on bars, start screen rows and tapes; `.topbar-cta` hides below 900px so the 768px bar no longer wraps. | P2 |
+| N-06 | Install | No manifest or maskable icon | `src/manifest.njk` with path-aware `start_url`/`scope`, `#43225e` theme colour and a generated 192px icon; 512 already existed. | P2 |
+| N-07 | No-JS | New triggers would have been visible but inert without scripts | `.has-js` gates the menu buttons and Start tape; the `<noscript>` nav remains the fallback. | P2 |
+
+The forward plan for the services hierarchy tree, the centered orb and 3D is in [interaction-and-motion-analysis.md](interaction-and-motion-analysis.md); it is scoped, not yet built.
+
 ## 1. Resolved in this pass
 
 | ID | Area | Finding | Change | Priority |

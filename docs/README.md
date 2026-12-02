@@ -15,7 +15,7 @@ Per-page documentation for the built site. Every page has a UX spec (`docs/ux/`)
 | 09 | Legal | `/privacy/`, `/terms/` | [ux](ux/09-legal.md) | [page](pages/09-legal.md) |
 | 10 | System surfaces | `/admin/`, `/404`, `/thanks`, `/ali-nisar/`, sitemap, robots, llms | [ux](ux/10-system-pages.md) | [page](pages/10-system-pages.md) |
 
-Architecture decisions are recorded in [`adr/`](adr/). The UI system is documented in [`design/ui-spec-integration.md`](design/ui-spec-integration.md); the Start Screen decision is [ADR-0008](adr/0008-start-screen-ui.md), amended for the editorial cover by [ADR-0009](adr/0009-editorial-cover-home.md). The prioritised gap analysis lives in [`design/improvement-audit.md`](design/improvement-audit.md).
+Architecture decisions are recorded in [`adr/`](adr/). The UI system is documented in [`design/ui-spec-integration.md`](design/ui-spec-integration.md); the Start Screen decision is [ADR-0008](adr/0008-start-screen-ui.md), amended for the editorial cover by [ADR-0009](adr/0009-editorial-cover-home.md). The prioritised gap analysis lives in [`design/improvement-audit.md`](design/improvement-audit.md), and the interaction/motion roadmap — Index vs Start, the services tree, the orb and 3D — in [`design/interaction-and-motion-analysis.md`](design/interaction-and-motion-analysis.md).
 
 ## Visual reference
 
@@ -24,9 +24,18 @@ Architecture decisions are recorded in [`adr/`](adr/). The UI system is document
 | Surface | Light | Dark | Mobile |
 |---|---|---|---|
 | Start Screen | [home.png](screenshots/home.png) | [home-dark.png](screenshots/home-dark.png) | [home-mobile.png](screenshots/home-mobile.png) · [dark](screenshots/home-mobile-dark.png) |
+| Start menu | [start-menu.png](screenshots/start-menu.png) | [start-menu-dark.png](screenshots/start-menu-dark.png) | [start-menu-mobile.png](screenshots/start-menu-mobile.png) · [dark](screenshots/start-menu-mobile-dark.png) |
 | Index drawer | [drawer.png](screenshots/drawer.png) | [drawer-dark.png](screenshots/drawer-dark.png) | [drawer-mobile.png](screenshots/drawer-mobile.png) |
 | Services | [services.png](screenshots/services.png) | — | [services-mobile.png](screenshots/services-mobile.png) |
 | Contact | [contact.png](screenshots/contact.png) | [contact-dark.png](screenshots/contact-dark.png) | — |
+
+## Navigation model
+
+Two dialogs, one shared controller:
+
+- **Index** (`partials/index-drawer.njk`) — the site's own routes, stepped `01`–`05`, with the current page marked. This is the map of the site.
+- **Start** (`partials/start-menu.njk`) — the Advegen ecosystem beyond the site: Projects, Muhammad Ali's portfolio, the Advegen playbook, Partners, Brands we want to work with, Brands enhanced by Advegen, and Brandvegen. Rows carry a status chip; destinations that do not exist yet are rendered as non-interactive `In build` rows rather than dead links.
+- Both are native `<dialog>` elements opened by `data-index-open` / `data-start-open`, closed by `data-index-close` / `data-start-close`, Escape or a backdrop click. A footer link in each switches to the other. The controller in `assets/ts/main.ts` keeps the scroll lock, focus return and custom cursor placement consistent. Without JavaScript both triggers are hidden and the no-JS in-flow nav takes over.
 
 ## Theming
 
@@ -36,13 +45,21 @@ Architecture decisions are recorded in [`adr/`](adr/). The UI system is document
 - The brand mark swaps to the reverse (white) logo in dark. Semantic tokens (`--surface`, `--text`, `--heading`, `--accent-ink`, `--btn-*`) keep every component theme-neutral.
 - Without JavaScript the site honours the system preference and hides the toggle.
 
+## Interaction layer
+
+- **Page transitions.** `@view-transition { navigation: auto }` cross-fades the document at the MPA boundary, with a short directional rise. Disabled under reduced motion.
+- **Scroll reveals.** `main > .section > .container` rises in as it enters the viewport using CSS scroll-driven animations (`animation-timeline: view()`, `cover 0% → cover 14%`), inside `@supports`. No observer, no layout thrash.
+- **Press states.** Buttons, index triggers, the theme toggle and the ticker toggle depress by 1px on `:active` on hover-capable devices.
+- **Custom pointer.** Fine-pointer only. A 30px hairline ring, a 4px dot and a contextual label follow the pointer with a rAF lerp on `transform` only. It grows and tints over targets that carry `data-cursor-label`, fills on press, and expands during navigation. It is re-parented into an open dialog so it renders above the top layer. `pointer: coarse` devices never load it; reduced motion snaps it to the pointer with no interpolation.
+- **No-JS gates.** `.has-js` and `data-*` hooks hide menu triggers and the pointer when scripts are absent; the noscript nav and system theme remain.
+
 ## UI system
 
 - [UI specification integration map](design/ui-spec-integration.md) — how every section of UI spec v1.0 is implemented.
 - [Improvement audit](design/improvement-audit.md) — what was fixed in this pass and the prioritised open roadmap.
 - [ADR-0008](adr/0008-start-screen-ui.md) — start-screen architecture and flat structural UI.
 - [ADR-0009](adr/0009-editorial-cover-home.md) — editorial cover home and the on-demand index.
-- Home uses `layouts/start.njk` with the cover and closed-by-default index; every other route uses `layouts/base.njk` with the 56px top bar and shared index drawer.
+- Home uses `layouts/start.njk` with the cover and closed-by-default index; every other route uses `layouts/base.njk` with the 56px top bar. Both layouts mount the shared Index drawer and Start menu, so the navigation model is identical on every route.
 - Absolute URLs come from `SITE_URL` (`src/_data/siteUrl.js`). The Pages workflow sets it to the project URL; production sets it to `https://advegen.com`.
 
 ## Operations

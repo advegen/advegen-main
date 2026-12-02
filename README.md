@@ -2,25 +2,29 @@
 
 The Advegen studio site: a strategy-led branding and consulting practice. Static HTML generated with Eleventy, styled with hand-written CSS from the Brand Kit, deployed to GitHub Pages.
 
-The interface follows **Advegen — Master UI Specification v1.0**: a full-viewport Start Screen on the home route, a flat editorial grid of 1px hairlines and `0px` radii, and a shared stepped index drawer. The home route leads with an editorial cover and an index that opens on demand. Light and dark themes are both first-class, with a persistent toggle that follows the system preference by default. There are no gradients, shadows, glow effects, stock imagery or decorative motion.
+The interface follows **Advegen — Master UI Specification v1.0**: a full-viewport Start Screen on the home route, a flat editorial grid of 1px hairlines and `0px` radii, and a two-tier navigation model. **Index** navigates the site's own routes; **Start** opens the wider Advegen ecosystem — projects, Muhammad Ali's portfolio, the playbook, partners, target and delivered brands, and Brandvegen. The home route leads with an editorial cover and an index that opens on demand. Light and dark themes are both first-class, with a persistent toggle that follows the system preference by default.
+
+The visual language stays flat — no gradients, shadows, glow or stock imagery. Motion is structural rather than decorative: cross-document page transitions, scroll-driven section reveals, a custom pointer state machine on fine-pointer devices, and native `<dialog>` menus that share a focus trap and deep-link to each other. Everything degrades to a still, keyboard-operable page under `prefers-reduced-motion` and without JavaScript.
 
 ## Screenshots
 
-| Start Screen | Dark theme | Index drawer | Contact |
+| Start Screen | Dark theme | Start menu | Index drawer |
 |:--:|:--:|:--:|:--:|
-| <img src="docs/screenshots/home.png" width="260" alt="Advegen Start Screen"> | <img src="docs/screenshots/home-dark.png" width="260" alt="Advegen Start Screen in dark theme"> | <img src="docs/screenshots/drawer.png" width="260" alt="Advegen index drawer"> | <img src="docs/screenshots/contact.png" width="260" alt="Advegen contact page"> |
+| <img src="docs/screenshots/home.png" width="260" alt="Advegen Start Screen"> | <img src="docs/screenshots/home-dark.png" width="260" alt="Advegen Start Screen in dark theme"> | <img src="docs/screenshots/start-menu.png" width="260" alt="Advegen Start menu"> | <img src="docs/screenshots/drawer.png" width="260" alt="Advegen index drawer"> |
 
-[Full screenshot gallery](docs/screenshots/README.md) — every page at 1440px, dark variants, and 390px mobile captures of the Start Screen, drawer, services and home.
+[Full screenshot gallery](docs/screenshots/README.md) — every page at 1440px, dark variants, and 390px mobile captures of the Start Screen, Start menu, drawer, services and home.
 
 ## Highlights
 
 - **Light and dark themes.** System-aware on first visit, persistent after a deliberate toggle, with an adaptive light/reverse brand mark. No flash, no inline scripts.
+- **Two-tier navigation.** `Index` steps through the site's own routes; `Start` opens the Advegen ecosystem (projects, Muhammad Ali, the playbook, partners, target/delivered brands, Brandvegen). Both are native dialogs with a shared focus trap and a switch link, and both fall back to a plain in-flow nav without JavaScript.
 - **Editorial cover home.** Real-text headline, a deep-purple brand panel, a five-pillar service index, and a stepped index drawer that stays closed until asked for.
 - **Omnichannel, named properly.** Branding, SEO, AEO & GEO, Content and Omnichannel Marketing, with strategy as the layer underneath.
-- **Built for small screens.** 18px service titles, 16px body copy, 48px tapes and 40px touch targets at 390px; the layout holds at 320px without horizontal scroll.
+- **A structural motion layer.** Cross-document View Transitions, scroll-driven section reveals, and a two-state custom pointer (ring + dot + label) that reacts to hover, press and navigation — fine-pointer only, instant under reduced motion.
+- **Built for small screens.** 18px service titles, 16px body copy, 48px tapes and 40px touch targets at 390px; the layout holds at 320px without horizontal scroll. Safe-area insets respect notched devices; a web app manifest makes the site installable.
 - **Founder and contributor pages.** `/muhammad-ali/` is a standalone portfolio; `/abdul-hadi/` is a deliberately short contributor page. The old `/ali-nisar/` route redirects with `noindex`.
-- **Accessible by construction.** Skip links, visible focus, reduced-motion handling, keyboard-operable drawer, live form validation, and a no-JS navigation fallback.
-- **A real gap analysis.** See [docs/design/improvement-audit.md](docs/design/improvement-audit.md) for what is fixed and what remains before launch.
+- **Accessible by construction.** Skip links, visible focus, reduced-motion handling, keyboard-operable dialogs, live form validation, and a no-JS navigation fallback.
+- **A real gap analysis.** See [docs/design/improvement-audit.md](docs/design/improvement-audit.md) for what is fixed and what remains before launch, and [docs/design/interaction-and-motion-analysis.md](docs/design/interaction-and-motion-analysis.md) for the motion roadmap (services tree, orb, 3D).
 
 ## Stack
 
@@ -35,7 +39,7 @@ The interface follows **Advegen — Master UI Specification v1.0**: a full-viewp
 | Forms | Web3Forms (free tier), behind a data-driven adapter |
 | CMS | Decap CMS at `/admin` (needs an OAuth proxy — see below) |
 
-No client framework. No Tailwind. No animation library. That is deliberate.
+No client framework. No Tailwind. No animation library. The motion layer is hand-written CSS plus roughly 7KB of TypeScript, so first paint stays cheap and nothing ships that the browser cannot already do.
 
 ## Local development
 
@@ -63,17 +67,19 @@ Node 20+ required (CI uses 22).
 
 ```
 src/
-  _data/site.json          studio facts, navigation, stairs, form config
+  _data/site.json          studio facts, navigation, stairs, form config, Start entries
   _data/siteUrl.js         absolute URL for canonicals, sitemap and schema (SITE_URL)
+  _data/pathPrefix.js      path-aware prefix for the manifest and asset links
   _data/services.json      the five service pillars + process
   _includes/layouts/       start (home), base (inner pages), legal
-  _includes/partials/      head, top bar, footer, CTA, index drawer, theme toggle, brand mark
+  _includes/partials/      head, top bar, footer, CTA, index drawer, Start menu, theme toggle, brand mark
   assets/css/              tokens, fonts, base, layout, components, frame, pages
   assets/ts/               main, contact form, theme bootstrapper
   assets/fonts/            League Spartan + Manrope (OFL 1.1)
-  assets/img/              logo, favicons, OG image
+  assets/img/              logo, favicons, OG image, 192px manifest icon
   content/                 projects, partners, resources, brands
   admin/                   Decap CMS
+  manifest.njk             processed web app manifest (path-aware start_url/scope)
   robots.njk               processed robots.txt
 docs/
   README.md                documentation index
@@ -86,16 +92,19 @@ scripts/                   asset pipeline and brand guard
 
 ### Layout system
 
-- **Start Screen** (`layouts/start.njk`, home only): `100dvh` grid with a 64px left rail, 48px top and bottom tapes and an editorial cover — kicker/place rule, real-text headline, one lede, two actions, a deep-purple reverse-logo panel and a five-pillar service index. `INDEX 05` in the top tape opens the shared drawer. Collapses to a scrolling 56px mobile bar, auto-height top tape and 48px bottom tape below 768px; the service index becomes a single column.
-- **Top bar** (`layouts/base.njk`, all inner routes): 56px bar with brand mark, centred page index label (`pageIndex` front matter), theme toggle, `Index` button and CTA.
-- **Index drawer** (`partials/index-drawer.njk`): native `<dialog>`, shared by every route, deep-purple ground, stepped numbering, focus trap, Escape and scroll lock.
+- **Start Screen** (`layouts/start.njk`, home only): `100dvh` grid with a 64px left rail, 48px top and bottom tapes and an editorial cover — kicker/place rule, real-text headline, one lede, two actions, a deep-purple reverse-logo panel and a five-pillar service index. The top tape carries `START 07` and `INDEX 05`, and the rail logo doubles as a Start trigger. Collapses to a scrolling 56px mobile bar, auto-height top tape and 48px bottom tape below 768px; the service index becomes a single column.
+- **Top bar** (`layouts/base.njk`, all inner routes): 56px bar with brand mark, centred page index label (`pageIndex` front matter), theme toggle, `Start`, `Index` and CTA.
+- **Index drawer** (`partials/index-drawer.njk`): native `<dialog>`, shared by every route, deep-purple ground, stepped numbering of the site's own routes, focus trap, Escape and scroll lock. A footer link switches to Start.
+- **Start menu** (`partials/start-menu.njk`): native `<dialog>`, full-screen two-column panel. The left column carries the reverse mark, philosophy and note; the right lists the Advegen ecosystem from `site.startMenu` — Projects, Muhammad Ali, the playbook, Partners, Brands we want to work with, Brands enhanced by Advegen and Brandvegen — each with a status chip (`Live`, `Anchor`, `In build`) and the pending rows rendered non-interactive so the menu stays honest. A footer link switches back to Index.
 - **Theming** (`assets/ts/theme.ts`, `tokens.css`): semantic tokens, `:root[data-theme="dark"]`, system preference fallback, `color-scheme`, and a head-loaded external script so the CSP stays inline-free.
-- **Cascade layers**: `reset, base, layout, components, frame, pages`. `frame.css` owns the start screen, top bar, tapes, ticker, stairs and drawer.
+- **Motion and pointer** (`assets/css/components.css`, `assets/ts/main.ts`): View Transitions at the document boundary, scroll-driven `.section > .container` reveals via `animation-timeline: view()`, press states, and a custom cursor (ring, dot, contextual label) that lives on fine pointers and re-parents into an open dialog so it stays above the top layer. All of it is gated behind `prefers-reduced-motion` and pointer capability; without JavaScript the cursor never appears and menus fall back to the noscript nav.
+- **Cascade layers**: `reset, base, layout, components, frame, pages`. `frame.css` owns the start screen, top bar, tapes, ticker, stairs, drawer and Start menu.
 
 ## Documentation
 
 - [Documentation index](docs/README.md) — all UX specs and page docs.
 - [UI specification integration map](docs/design/ui-spec-integration.md) — how each section of the UI spec is implemented, including deliberate deviations.
+- [Interaction and motion analysis](docs/design/interaction-and-motion-analysis.md) — why the site read as static, the Index/Start model, the services tree and orb spec, native ports, performance budgets and a phased roadmap.
 - [Improvement audit](docs/design/improvement-audit.md) — what was fixed in the latest pass and the prioritised open roadmap.
 - [ADR-0008: Start-screen UI](docs/adr/0008-start-screen-ui.md) — architecture decision and alternatives.
 - [ADR-0009: Editorial cover home](docs/adr/0009-editorial-cover-home.md) — on-demand index and the current home layout.
