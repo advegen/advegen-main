@@ -2,6 +2,7 @@
 
 **Page index:** 07 · **Template:** `src/ali-nisar.njk`
 **Last verified:** 2026-12-02
+**Screenshot:** [desktop](../screenshots/ali-nisar.png)
 
 ## 1. Purpose
 A standalone founder portfolio in the Advegen theme: who Ali Nisar is, what he works on, a line of belief, and the public work — with a direct path back to the studio.

@@ -2,6 +2,7 @@
 
 **Page index:** 01 · **Template:** `src/index.njk` · **Layout:** `layouts/start.njk`
 **Last verified:** 2026-12-02
+**Screenshots:** [desktop](../screenshots/home.png) · [mobile](../screenshots/home-mobile.png)
 
 ## 1. Purpose
 The front door. It presents the identity as a full-viewport start screen, routes to the five main pages, and drives the single primary action: start a project.

@@ -2,6 +2,7 @@
 
 **Page index:** 03 · **Template:** `src/work.njk` · **Collection:** `src/content/projects/*.md`
 **Last verified:** 2026-12-02
+**Screenshot:** [desktop](../screenshots/work.png)
 
 ## 1. Purpose
 Show the work that can be shown publicly, explain the case-study standard, describe the partner model, and filter enquiries by fit.

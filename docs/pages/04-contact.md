@@ -2,6 +2,7 @@
 
 **Page index:** 04 · **Template:** `src/contact.njk` · **Behaviour:** `src/assets/ts/contact.ts`
 **Last verified:** 2026-12-02
+**Screenshot:** [desktop](../screenshots/contact.png)
 
 ## 1. Purpose
 Convert a specific brief into an enquiry, set response expectations, and collect consent — without a sales funnel.

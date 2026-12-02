@@ -2,6 +2,7 @@
 
 **Page index:** 05 · **Template:** `src/about.njk`
 **Last verified:** 2026-12-02
+**Screenshot:** [desktop](../screenshots/about.png)
 
 ## 1. Purpose
 Explain the studio: what it is, the philosophy and its order, vision and mission, and the operating standards that constrain the work. Route interested readers to the founder portfolio.

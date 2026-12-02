@@ -4,6 +4,14 @@ The Advegen studio site: a strategy-led branding and consulting practice. Static
 
 The interface follows **Advegen — Master UI Specification v1.0**: a full-viewport Start Screen on the home route, a flat editorial grid of 1px hairlines and `0px` radii, and a shared stepped index drawer. There are no gradients, shadows, glow effects, stock imagery or decorative motion.
 
+## Screenshots
+
+| Start Screen | Index drawer | Contact |
+|:--:|:--:|:--:|
+| <img src="docs/screenshots/home.png" width="300" alt="Advegen Start Screen"> | <img src="docs/screenshots/drawer.png" width="300" alt="Advegen index drawer"> | <img src="docs/screenshots/contact.png" width="300" alt="Advegen contact page"> |
+
+[Full screenshot gallery](docs/screenshots/README.md) — every page at 1440px, plus 390px mobile captures of the Start Screen, drawer, services and home.
+
 ## Stack
 
 | Layer | Choice |

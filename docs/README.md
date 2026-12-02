@@ -17,12 +17,21 @@ Per-page documentation for the built site. Every page has a UX spec (`docs/ux/`)
 
 Architecture decisions are recorded in [`adr/`](adr/). The UI system is documented in [`design/ui-spec-integration.md`](design/ui-spec-integration.md); the Start Screen decision is [ADR-0008](adr/0008-start-screen-ui.md).
 
+## Visual reference
+
+[Full screenshot gallery](screenshots/README.md) — every page captured from the production build at 1440px, plus 390px mobile captures.
+
+| Surface | Desktop | Mobile |
+|---|---|---|
+| Start Screen | [home.png](screenshots/home.png) | [home-mobile.png](screenshots/home-mobile.png) |
+| Index drawer | [drawer.png](screenshots/drawer.png) | [drawer-mobile.png](screenshots/drawer-mobile.png) |
+| Services | [services.png](screenshots/services.png) | [services-mobile.png](screenshots/services-mobile.png) |
+
 ## UI system
 
 - [UI specification integration map](design/ui-spec-integration.md) — how every section of UI spec v1.0 is implemented.
 - [ADR-0008](adr/0008-start-screen-ui.md) — start-screen architecture and flat structural UI.
 - Home uses `layouts/start.njk`; every other route uses `layouts/base.njk` with the 56px top bar and shared index drawer.
-
 
 ## Rules that apply to every page
 

@@ -2,6 +2,7 @@
 
 **Page index:** 02 · **Template:** `src/services.njk` · **Data:** `src/_data/services.json`
 **Last verified:** 2026-12-02
+**Screenshots:** [desktop](../screenshots/services.png) · [mobile](../screenshots/services-mobile.png)
 
 ## 1. Purpose
 Explain what Advegen sells, how each service works, and what a client receives — without inventing proof or promising rankings.

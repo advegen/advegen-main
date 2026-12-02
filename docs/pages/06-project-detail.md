@@ -2,6 +2,7 @@
 
 **Page index:** 06 · **Template:** `src/work/project.njk` · **Content:** `src/content/projects/*.md`
 **Last verified:** 2026-12-02
+**Screenshot:** [desktop](../screenshots/project.png)
 
 ## 1. Purpose
 Give each public project its own URL and a readable decision record, and provide structured data for search and answer engines.

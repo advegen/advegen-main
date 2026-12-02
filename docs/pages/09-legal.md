@@ -2,6 +2,7 @@
 
 **Page index:** 09 · **Templates:** `src/privacy.md`, `src/terms.md` · **Layout:** `src/_includes/layouts/legal.njk`
 **Last verified:** 2026-12-02
+**Screenshot:** [privacy](../screenshots/privacy.png)
 
 ## 1. Purpose
 Publish the data-handling policy and the site terms in plain language, matching exactly what the built site does.

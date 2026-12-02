@@ -70,3 +70,16 @@
 3. **Duplicate tagline removed.** The lockup image already contains "Branding built on strategy"; the centre shows the lockup plus one lede, not a repeated line.
 4. **The old home sections moved, not deleted.** Services, method, projects and standards remain on `/services`, `/work`, `/about` and project pages.
 5. **No-JS fallback.** `<noscript>` home links plus the inner-page footer cover navigation without the dialog.
+
+## 8. Visual verification
+
+Captured from the production build on 2 December 2026, after the session intro settled.
+
+| Surface | 1440px | 390px |
+|---|---|---|
+| Start Screen | [desktop](../screenshots/home.png) | [mobile](../screenshots/home-mobile.png) |
+| Index drawer | [desktop](../screenshots/drawer.png) | [mobile](../screenshots/drawer-mobile.png) |
+| Services | [desktop](../screenshots/services.png) | [mobile](../screenshots/services-mobile.png) |
+| Contact | [desktop](../screenshots/contact.png) | — |
+
+The full set, including Work, project detail, About, Ali Nisar, Abdul Hadi and the system pages, is in the [screenshot gallery](../screenshots/README.md).

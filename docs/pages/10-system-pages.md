@@ -2,6 +2,7 @@
 
 **Page index:** 10 · **Templates:** `src/admin/index.html`, `src/admin/config.yml`, `src/404.njk`, `src/thanks.njk`, `src/sitemap.njk`, `src/robots.txt`, `src/llms.njk`
 **Last verified:** 2026-12-02
+**Screenshots:** [404](../screenshots/404.png) · [thanks](../screenshots/thanks.png)
 
 ## 1. Purpose
 Cover everything that is not a marketing page but is required for the site to function: content editing, error recovery, confirmation, and crawler/agent instructions.

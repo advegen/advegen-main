@@ -2,6 +2,7 @@
 
 **Page index:** 08 · **Template:** `src/abdul-hadi.njk`
 **Last verified:** 2026-12-02
+**Screenshot:** [desktop](../screenshots/abdul-hadi.png)
 
 ## 1. Purpose
 A single, honest page that establishes Abdul Hadi's relationship to Advegen (contract contributor) and routes any interest back to the studio.
