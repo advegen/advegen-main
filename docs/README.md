@@ -15,7 +15,7 @@ Per-page documentation for the built site. Every page has a UX spec (`docs/ux/`)
 | 09 | Legal | `/privacy/`, `/terms/` | [ux](ux/09-legal.md) | [page](pages/09-legal.md) |
 | 10 | System surfaces | `/admin/`, `/404`, `/thanks`, sitemap, robots, llms | [ux](ux/10-system-pages.md) | [page](pages/10-system-pages.md) |
 
-Architecture decisions are recorded in [`adr/`](adr/). The UI system is documented in [`design/ui-spec-integration.md`](design/ui-spec-integration.md); the Start Screen decision is [ADR-0008](adr/0008-start-screen-ui.md).
+Architecture decisions are recorded in [`adr/`](adr/). The UI system is documented in [`design/ui-spec-integration.md`](design/ui-spec-integration.md); the Start Screen decision is [ADR-0008](adr/0008-start-screen-ui.md), amended for the editorial cover by [ADR-0009](adr/0009-editorial-cover-home.md).
 
 ## Visual reference
 
@@ -31,7 +31,8 @@ Architecture decisions are recorded in [`adr/`](adr/). The UI system is document
 
 - [UI specification integration map](design/ui-spec-integration.md) — how every section of UI spec v1.0 is implemented.
 - [ADR-0008](adr/0008-start-screen-ui.md) — start-screen architecture and flat structural UI.
-- Home uses `layouts/start.njk`; every other route uses `layouts/base.njk` with the 56px top bar and shared index drawer.
+- [ADR-0009](adr/0009-editorial-cover-home.md) — editorial cover home and the on-demand index.
+- Home uses `layouts/start.njk` with the cover and closed-by-default index; every other route uses `layouts/base.njk` with the 56px top bar and shared index drawer.
 
 ## Operations
 

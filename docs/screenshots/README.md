@@ -1,8 +1,8 @@
 # Screenshots
 
-Captured from the production build on 2 December 2026. Desktop frames are 1440px wide; mobile frames are 390px wide (iPhone 12/13/14 class).
+Captured from the production build on 2 December 2026. Desktop frames are 1440px wide; mobile frames are 390px wide (iPhone 12/13/14 class). Mobile Start Screen is a full-page capture; the drawer uses the viewport.
 
-The captures use the real templates, fonts and CSS — no mockups. The Start Screen and index drawer were captured after the session intro settled.
+The captures use the real templates, fonts and CSS — no mockups. The Start Screen and index drawer were captured after the session intro settled, with reduced motion emulated so the ticker rests at its first frame.
 
 ## Start Screen
 

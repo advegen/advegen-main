@@ -27,31 +27,64 @@
       <div class="tidbit-set">
         <span>Understand people. Shape perception. Build brands.</span>
       </div>
+      <button class="start-index" type="button" data-index-open aria-haspopup="dialog">
+        Index <span>05</span>
+      </button>
     </div>
 
     <main id="main" class="start-stage">
-      <div class="start-core">
-        <h1 class="visually-hidden">Advegen — branding built on strategy</h1>
-
-        <picture class="start-lockup">
-          <source srcset="/assets/img/brand/logo-primary-1006.webp" type="image/webp">
-          <img src="/assets/img/brand/logo-primary-1006.png" alt="Advegen" width="1006" height="634" fetchpriority="high">
-        </picture>
-
-        <p class="start-lede">A strategy-led branding and consulting studio. Branding, search, content and social — with strategy across every channel.</p>
-
-        <div class="start-actions">
-          <a class="btn" href="/contact/">Start a project</a>
-          <a class="link-arrow" href="/services/">See the services</a>
+      <div class="cover">
+        <div class="cover-meta">
+          <p class="cover-kicker">Independent branding &amp; consulting studio</p>
+          <p class="cover-place">Pakistan · Remote / 2026</p>
         </div>
 
-        <noscript>
-          <nav class="start-actions" aria-label="Site">
-            <a class="link-arrow" href="/about/">About</a>
-            <a class="link-arrow" href="/work/">Work</a>
-            <a class="link-arrow" href="/contact/">Contact</a>
-          </nav>
-        </noscript>
+        <div class="cover-body">
+          <div class="cover-copy">
+            <h1 class="cover-title">
+              <span class="visually-hidden">Advegen — </span>Branding built
+              <span>on strategy.</span>
+            </h1>
+
+            <p class="start-lede">A strategy-led branding and consulting studio. Branding, search, content and social — with strategy across every channel.</p>
+
+            <div class="start-actions">
+              <a class="btn" href="/contact/">Start a project</a>
+              <a class="link-arrow" href="/services/">See the services</a>
+            </div>
+
+            <noscript>
+              <nav class="start-actions" aria-label="Site">
+                <a class="link-arrow" href="/about/">About</a>
+                <a class="link-arrow" href="/work/">Work</a>
+                <a class="link-arrow" href="/contact/">Contact</a>
+              </nav>
+            </noscript>
+          </div>
+
+          <aside class="cover-mark" aria-label="Advegen">
+            <img src="/assets/img/brand/logo-reverse-512.png" alt="Advegen" width="512" height="459" fetchpriority="high">
+            <div class="cover-mark-foot">
+              <p class="label">Strategy across every channel</p>
+              <p class="cover-mark-line">Branding / Search<br>Content / Social</p>
+            </div>
+          </aside>
+        </div>
+
+        <nav aria-label="Services">
+          <ol class="cover-services">
+            {% for pillar in services.pillars %}
+              <li>
+                <a class="cover-service" href="/services/#{{ pillar.id }}">
+                  <span class="cover-service-num">{{ pillar.number }}</span>
+                  <span class="cover-service-title">{{ pillar.title }}</span>
+                  <span class="cover-service-short">{{ pillar.short }}</span>
+                  <span class="cover-service-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ol>
+        </nav>
       </div>
     </main>
 
@@ -80,26 +113,6 @@
       </div>
       <button class="ticker-toggle" type="button" data-ticker-toggle aria-pressed="false" hidden>Pause</button>
     </div>
-
-    <aside class="stairs-rail" aria-label="Index">
-      <div class="stairs-head">
-        <p class="label">Index</p>
-        <span class="stairs-count">05</span>
-      </div>
-      <nav aria-label="Pages">
-        <ol class="stairs">
-          {% for item in site.stairs %}
-            <li>
-              <a class="stair" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>
-                <span class="num">{{ item.num }}</span>
-                <span class="stair-label">{{ item.label }}</span>
-              </a>
-            </li>
-          {% endfor %}
-        </ol>
-      </nav>
-      <p class="stairs-status">Status / 2026<br>Pakistan · Remote</p>
-    </aside>
   </div>
 
   {% include "partials/index-drawer.njk" %}

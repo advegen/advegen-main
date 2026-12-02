@@ -25,13 +25,16 @@
 | Start trigger | `.start-trigger[data-index-open]` | 64×64, hairline bottom |
 | Vertical axis label | `.start-axis` | `writing-mode: vertical-rl`, rotated |
 | Direct action | `.start-contact` | Bottom, purple |
-| Top tape 48px | `.tidbit-tape` + 3 `.tidbit-set span` | Mist, cycles every 6s, 18s total |
-| Centre canvas | `.start-stage` with `.start-lockup` | White, centred, `clamp(200px, 27vw, 360px)` |
+| Top tape 48px | `.tidbit-tape` + `.tidbit-set span` + `.start-index` | Mist, philosophy line and a closed `INDEX 05` control |
+| Editorial cover | `.cover`, `.cover-meta`, `.cover-body`, `.cover-copy` | Kicker/place rule, fluid headline block |
+| Headline | `.cover-title` | League Spartan 800, `clamp(3rem, 7.2vw, 7.5rem)`, plum with a purple second line |
+| Brand panel | `.cover-mark` | Deep purple `#2D133D`, reverse logomark, four-channel line |
+| Service index | `nav` + `.cover-services` + `.cover-service` | Five linked pillars generated from `services.json` |
 | Bottom tape 48px | `.services-tape` + duplicated `.ticker-group` | Linear marquee, pause on hover/focus |
-| Right stairs 280px | `.stairs-rail`, `.stairs`, `.stair` | Step offsets 16/40/64/88/112px |
-| Active/hover | `.stair[aria-current="page"]`, `.stair:hover` | 4px purple bar via `::before` |
-| Status | `.stairs-status` | `Status / 2026` + location |
+| Index | shared `<dialog>` | Closed by default; opens from the top tape, mobile bar or rail trigger |
 | Intro | `.start-screen.is-intro` | 1.4s max, session-once, skippable |
+
+The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-page trigger; the always-open 280px rail has been removed.
 
 ## 3. Inner-page frame
 
@@ -59,21 +62,23 @@
 
 ## 6. Responsive
 
-- `≤ 1023px`: right rail narrows to 240px, final step offset reduced to 96px.
-- `≤ 767px`: left/right rails hide; 56px mobile bar, 40px top tape, flexible stage, 44px bottom tape; drawer becomes full viewport with 16px steps.
-- `≤ 640px` height on desktop: lockup and spacing compress.
+- `≥ 1024px`: two-column cover body; five service columns.
+- `768–1023px`: cover body stacks; the brand panel becomes a horizontal lockup; service index becomes two columns with the fifth spanning the row.
+- `≤ 767px`: left rail and top-tape index hide; 56px mobile bar with `INDEX`, 40px top tape, scrolling cover, 44px bottom tape; drawer becomes full viewport with 16px steps.
+- `≤ 640px` height on desktop: headline and spacing compress, service index hides.
 
 ## 7. Deliberate deviations
 
-1. **Raster lockup.** The kit has no SVG; the centre uses `logo-primary-1006.webp/png` in a `<picture>`. ADR-0006 stands.
-2. **Home carries no footer.** A `100dvh` frame has no scroll; the index rail and drawer cover the footer's navigation role.
-3. **Duplicate tagline removed.** The lockup image already contains "Branding built on strategy"; the centre shows the lockup plus one lede, not a repeated line.
+1. **Raster logomark.** The kit has no SVG; the brand panel uses `logo-reverse-512.png` with `fetchpriority="high"`. ADR-0006 stands.
+2. **Home carries no footer.** The desktop frame is `100dvh`; on mobile the cover scrolls. The visible service index, drawer and `<noscript>` links cover the footer's navigation role.
+3. **The headline is real text.** `Branding built on strategy.` is the H1, styled as a display headline rather than baked into the lockup image.
 4. **The old home sections moved, not deleted.** Services, method, projects and standards remain on `/services`, `/work`, `/about` and project pages.
-5. **No-JS fallback.** `<noscript>` home links plus the inner-page footer cover navigation without the dialog.
+5. **No-JS fallback.** `<noscript>` home links, the visible service index and the inner-page footer cover navigation without the dialog.
+6. **Index on demand.** The 280px stairs rail is gone; `INDEX 05` in the top tape (and `INDEX` in the mobile bar) opens the shared drawer. See [ADR-0009](../adr/0009-editorial-cover-home.md).
 
 ## 8. Visual verification
 
-Captured from the production build on 2 December 2026, after the session intro settled.
+Captured from the production build on 2 December 2026, after the session intro settled, with reduced motion emulated so the ticker rests at its first frame. Mobile captures are full-page.
 
 | Surface | 1440px | 390px |
 |---|---|---|

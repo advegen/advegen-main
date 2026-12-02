@@ -2,7 +2,7 @@
 
 The Advegen studio site: a strategy-led branding and consulting practice. Static HTML generated with Eleventy, styled with hand-written CSS from the Brand Kit, deployed to GitHub Pages.
 
-The interface follows **Advegen — Master UI Specification v1.0**: a full-viewport Start Screen on the home route, a flat editorial grid of 1px hairlines and `0px` radii, and a shared stepped index drawer. There are no gradients, shadows, glow effects, stock imagery or decorative motion.
+The interface follows **Advegen — Master UI Specification v1.0**: a full-viewport Start Screen on the home route, a flat editorial grid of 1px hairlines and `0px` radii, and a shared stepped index drawer. The home route leads with an editorial cover and an index that opens on demand. There are no gradients, shadows, glow effects, stock imagery or decorative motion.
 
 ## Screenshots
 
@@ -73,7 +73,7 @@ scripts/                   asset pipeline and brand guard
 
 ### Layout system
 
-- **Start Screen** (`layouts/start.njk`, home only): `100dvh` grid with a 64px left rail, 48px top and bottom tapes, fluid centre stage and a 280px stairs rail. Collapses to a 56px mobile bar, 40px top tape and 44px bottom tape below 768px.
+- **Start Screen** (`layouts/start.njk`, home only): `100dvh` grid with a 64px left rail, 48px top and bottom tapes and an editorial cover — kicker/place rule, real-text headline, one lede, two actions, a deep-purple reverse-logo panel and a five-pillar service index. `INDEX 05` in the top tape opens the shared drawer. Collapses to a scrolling 56px mobile bar, 40px top tape and 44px bottom tape below 768px.
 - **Top bar** (`layouts/base.njk`, all inner routes): 56px bar with brand mark, centred page index label (`pageIndex` front matter), `Index` button and CTA.
 - **Index drawer** (`partials/index-drawer.njk`): native `<dialog>`, shared by every route, deep-purple ground, stepped numbering, focus trap, Escape and scroll lock.
 - **Cascade layers**: `reset, base, layout, components, frame, pages`. `frame.css` owns the start screen, top bar, tapes, ticker, stairs and drawer.
@@ -83,6 +83,7 @@ scripts/                   asset pipeline and brand guard
 - [Documentation index](docs/README.md) — all UX specs and page docs.
 - [UI specification integration map](docs/design/ui-spec-integration.md) — how each section of the UI spec is implemented, including deliberate deviations.
 - [ADR-0008: Start-screen UI](docs/adr/0008-start-screen-ui.md) — architecture decision and alternatives.
+- [ADR-0009: Editorial cover home](docs/adr/0009-editorial-cover-home.md) — on-demand index and the current home layout.
 - [Backup, restore and deployment](docs/operations/backup.md) — private mirrors, release snapshots and Pages setup.
 - [Home UX](docs/ux/01-home.md) · [Home page doc](docs/pages/01-home.md)
 

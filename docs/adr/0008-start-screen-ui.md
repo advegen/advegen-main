@@ -1,6 +1,6 @@
 # ADR-0008: Start-screen architecture and flat structural UI
 
-Status: accepted (2026-12-02)
+Status: accepted (2026-12-02) · Updated in part by [ADR-0009](0009-editorial-cover-home.md)
 
 Context:
 A master UI specification (v1.0) was supplied that changes the visual system from a conventional scrolling marketing homepage to a full-viewport "Start Screen" with a four-sided frame, and tightens the inner-page chrome to a 56px persistent bar with a stepped index drawer. It also mandates pure flat geometry: `0px` radius, 1px hairline structure, no gradients, no shadows, uppercase segmented form tabs, and no stock imagery. The existing build already banned gradients and shadows and used the Brand Kit palette, but the home page was a long editorial scroll and the header was a conventional logo + nav + CTA bar.
