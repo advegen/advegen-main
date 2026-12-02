@@ -54,7 +54,7 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 - One `<dialog id="index-drawer">` and one `<dialog id="start-menu">`, included by both layouts.
 - **Division of labour.** Index maps the site's own routes; Start maps the wider Advegen ecosystem. A footer link in each switches to the other without a round trip to the page.
 - Index: deep purple `#2D133D`, lilac numbers, white labels, 24px desktop / 16px mobile steps. Start: full-screen deep dialog, two columns `0.82fr / 1.18fr`, reverse mark and philosophy on the left, the ecosystem list on the right.
-- Start rows come from `site.startMenu`: Projects (`/work/`), Muhammad Ali (`/muhammad-ali/`), Advegen playbook (`/work/advegen-method/`), Partners (`/work/#partners`), Brands we want to work with (`/work/#fit`), Brands enhanced by Advegen (`/work/#projects`), Brandvegen (pending). Status chips read `Live`, `Anchor` or `In build`; pending rows are `<div class="start-item is-pending">`, not links.
+- Start rows come from `site.startMenu`: Projects (`/work/`), Muhammad Ali (`/muhammad-ali/`), Advegen playbook (`/work/advegen-method/`), Partners (`/work/#partners`), Brands we want to work with (`/work/#fit`), Brands enhanced by Advegen (`/work/#projects`), Brandvegen (pending). Status chips read `Live` or `In build`; pending rows are `<div class="start-item is-pending">`, not links.
 - Opens from `[data-index-open]` / `[data-start-open]`; closes on Close, Escape (native), backdrop click, or link activation.
 - `body.dialog-open` blocks background scroll; focus returns to the trigger; the custom cursor is re-parented into whichever dialog is open so it renders above the top layer.
 
