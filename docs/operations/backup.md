@@ -31,7 +31,7 @@ zip -qr "/data/backups/advegen-website-$SNAPSHOT-source.zip" . \
   -x "node_modules/*" "_site/*" ".git/*"
 (cd _site && zip -qr "/data/backups/advegen-website-$SNAPSHOT-build.zip" .)
 
-sha256sum /data/backups/advegen-website-$SNAPSHOT.*
+sha256sum /data/backups/advegen-website-$SNAPSHOT* > /data/backups/SHA256SUMS
 ```
 
 Keep the bundle. It is the lossless archive: it carries the SHA-256 object IDs and every local branch. The zips are for inspection and quick restore, not for recreating commit history.
