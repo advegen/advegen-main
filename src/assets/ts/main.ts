@@ -145,10 +145,17 @@ type DialogController = {
   close: () => void;
 };
 
+// Older browsers (and some in-app webviews) have <dialog> but no showModal.
+// When that happens the triggers must keep working as ordinary links.
+const canModal =
+  typeof HTMLDialogElement !== "undefined" &&
+  typeof HTMLDialogElement.prototype.showModal === "function";
+
 const bindDialog = (
   dialog: HTMLDialogElement | null,
   openSelector: string,
-  closeSelector: string
+  closeSelector: string,
+  fallbackHref?: string
 ): DialogController | undefined => {
   if (!dialog) return undefined;
 
@@ -164,9 +171,27 @@ const bindDialog = (
     dialog.close();
   };
 
-  document.querySelectorAll<HTMLButtonElement>(openSelector).forEach((button) => {
-    button.addEventListener("click", open);
-  });
+  document
+    .querySelectorAll<HTMLElement>(openSelector)
+    .forEach((trigger) => {
+      trigger.addEventListener("click", (event) => {
+        // Let modified clicks open a new tab or window normally.
+        if (
+          event instanceof MouseEvent &&
+          (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+        ) {
+          return;
+        }
+
+        if (!canModal) {
+          if (fallbackHref) window.location.href = fallbackHref;
+          return;
+        }
+
+        event.preventDefault();
+        open();
+      });
+    });
 
   dialog.querySelectorAll<HTMLButtonElement>(closeSelector).forEach((button) => {
     button.addEventListener("click", close);
@@ -197,7 +222,8 @@ const indexDialog = bindDialog(
 const startDialog = bindDialog(
   document.querySelector<HTMLDialogElement>("#start-menu"),
   "[data-start-open]",
-  "[data-start-close]"
+  "[data-start-close]",
+  "/index/#ecosystem"
 );
 
 document.querySelectorAll<HTMLButtonElement>("[data-switch]").forEach((button) => {

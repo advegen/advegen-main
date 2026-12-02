@@ -14,7 +14,7 @@
 1. Desktop frame — 64px left rail, 48px top tape, fluid stage, 48px bottom tape
    - Left rail: logomark Start trigger, vertical `ADVEGEN // STRATEGY-LED BRANDING`, Contact
    - Top tape: philosophy line, then `START 07` and a closed `INDEX 05` control at the right edge
-   - Stage: editorial cover — kicker/place rule, large `Branding built on strategy.` headline, one lede, Start a project + See the services, a deep-purple brand panel with the reverse logomark, and a five-pillar service index
+   - Stage: editorial cover — kicker/place rule, large `Branding built on strategy.` headline, one lede, Start a project + See the services, a visible About / Work / Contact / All pages row, a deep-purple brand panel with the reverse logomark, and a five-pillar service index
    - Bottom tape: services ticker with Pause / Play
 2. Mobile — 56px bar (logo, theme toggle, `START` and `INDEX` buttons), auto-height philosophy tape that wraps, stacked cover, single-column service index, 48px ticker; the page scrolls
 3. Index drawer — deep purple full viewport, five stepped site links, secondary links, contact; closed until the visitor asks for it, with a footer switch to Start
@@ -33,7 +33,7 @@
 
 ## 6. States
 - Intro: first visit of a session reveals the headline, brand panel, service index, lede and actions in sequence; repeat visits are settled; pointer down skips; reduced motion never plays.
-- Index: closed by default on every breakpoint; the top-tape control (desktop) or mobile bar button opens the shared dialog.
+- Index: closed by default on every breakpoint; the top-tape control (desktop) or mobile bar button opens the shared dialog. The control is a real link to `/index/`, upgraded to the dialog only when JavaScript and `showModal` are available.
 - Start: closed by default; the rail logo, top-tape `START 07` or the mobile bar button opens the ecosystem menu. Pending rows are inert, not dead links.
 - Ticker: animates only when JS is present; Pause/Play toggles `aria-pressed`; hover also pauses; reduced motion leaves a scrollable static list.
 - Dialogs: open modally; close on Close, Escape, backdrop, or link; only one open at a time; the switch link swaps between them.

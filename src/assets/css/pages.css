@@ -102,6 +102,51 @@
     margin: 0;
   }
 
+  /* ---------- All pages / index ---------- */
+  .all-pages-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 0 3rem;
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .all-pages-list li {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: 1rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .all-pages-list a,
+  .all-pages-pending {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    text-decoration: none;
+    color: var(--heading);
+  }
+
+  .all-pages-list a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .all-pages-pending {
+    color: var(--ink-40);
+  }
+
+  .all-pages-list li > span:last-child {
+    display: block;
+    color: var(--ink-60);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
   /* ---------- Services tree ---------- */
   .section--tree {
     border-block-start: 1px solid var(--line);

@@ -17,7 +17,7 @@ The visual language stays flat — no gradients, shadows, glow or stock imagery.
 ## Highlights
 
 - **Light and dark themes.** System-aware on first visit, persistent after a deliberate toggle, with an adaptive light/reverse brand mark. No flash, no inline scripts.
-- **Two-tier navigation.** `Index` steps through the site's own routes; `Start` opens the Advegen ecosystem (projects, Muhammad Ali, the playbook, partners, target/delivered brands, Brandvegen). Both are native dialogs with a shared focus trap and a switch link, and both fall back to a plain in-flow nav without JavaScript.
+- **Two-tier navigation.** `Index` steps through the site's own routes; `Start` opens the Advegen ecosystem (projects, Muhammad Ali, the playbook, partners, target/delivered brands, Brandvegen). Both are native dialogs with a shared focus trap and a switch link. Index is a real link to `/index/` first and a dialog second, so it still works without JavaScript or `<dialog>` support; the home cover also carries a visible About / Work / Contact / All pages row.
 - **Editorial cover home.** Real-text headline, a deep-purple brand panel, a five-pillar service index, and a stepped index drawer that stays closed until asked for.
 - **A services hierarchy, not a flat list.** `/services/` draws Branding as the purview with brand strategy, brand voice, SEO, AEO & GEO and content strategy as its branches, then gives Content and Omnichannel their own rooted trees. Native `<details open>` keeps it crawlable and keyboard-operable.
 - **Omnichannel, named properly.** Branding, SEO, AEO & GEO, Content and Omnichannel Marketing, with strategy as the layer underneath.
@@ -80,6 +80,7 @@ src/
   assets/img/              logo, favicons, OG image, 192px manifest icon
   content/                 projects, partners, resources, brands
   admin/                   Decap CMS
+  all-pages.njk            the /index/ page: every route in one list
   manifest.njk             processed web app manifest (path-aware start_url/scope)
   robots.njk               processed robots.txt
 docs/

@@ -14,6 +14,12 @@ The captures use the real templates, fonts and CSS — no mockups. The Start Scr
 
 ![Advegen Start Screen in dark theme at 390px](home-mobile-dark.png)
 
+## All pages (`/index/`)
+
+![All pages index at 1440px](all-pages.png)
+
+![All pages index at 390px](all-pages-mobile.png)
+
 ## Index drawer
 
 ![Index drawer at 1440px](drawer.png)

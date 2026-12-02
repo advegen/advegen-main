@@ -15,7 +15,7 @@
       <div class="start-mobile-actions">
         {% set themeToggleClass = "" %}{% include "partials/theme-toggle.njk" %}
         <button class="index-button start-button" type="button" data-start-open aria-haspopup="dialog">Start</button>
-        <button class="index-button" type="button" data-index-open aria-haspopup="dialog">Index</button>
+        <a class="index-button" href="/index/" data-index-open aria-haspopup="dialog">Index</a>
       </div>
     </div>
 
@@ -35,9 +35,9 @@
       <button class="start-index start-index--start" type="button" data-start-open aria-haspopup="dialog">
         Start <span>07</span>
       </button>
-      <button class="start-index" type="button" data-index-open aria-haspopup="dialog">
+      <a class="start-index" href="/index/" data-index-open aria-haspopup="dialog">
         Index <span>05</span>
-      </button>
+      </a>
     </div>
 
     <main id="main" class="start-stage">
@@ -60,6 +60,13 @@
               <a class="btn" href="/contact/">Start a project</a>
               <a class="link-arrow" href="/services/">See the services</a>
             </div>
+
+            <nav class="cover-nav" aria-label="Primary">
+              <a href="/about/">About</a>
+              <a href="/work/">Work</a>
+              <a href="/contact/">Contact</a>
+              <a href="/index/">All pages</a>
+            </nav>
 
             <noscript>
               <nav class="start-actions" aria-label="Site">

@@ -24,6 +24,7 @@ Architecture decisions are recorded in [`adr/`](adr/). The UI system is document
 | Surface | Light | Dark | Mobile |
 |---|---|---|---|
 | Start Screen | [home.png](screenshots/home.png) | [home-dark.png](screenshots/home-dark.png) | [home-mobile.png](screenshots/home-mobile.png) · [dark](screenshots/home-mobile-dark.png) |
+| All pages | [all-pages.png](screenshots/all-pages.png) | — | [all-pages-mobile.png](screenshots/all-pages-mobile.png) |
 | Start menu | [start-menu.png](screenshots/start-menu.png) | [start-menu-dark.png](screenshots/start-menu-dark.png) | [start-menu-mobile.png](screenshots/start-menu-mobile.png) · [dark](screenshots/start-menu-mobile-dark.png) |
 | Index drawer | [drawer.png](screenshots/drawer.png) | [drawer-dark.png](screenshots/drawer-dark.png) | [drawer-mobile.png](screenshots/drawer-mobile.png) |
 | Services | [services.png](screenshots/services.png) | — | [services-mobile.png](screenshots/services-mobile.png) |
@@ -34,7 +35,7 @@ Architecture decisions are recorded in [`adr/`](adr/). The UI system is document
 
 Two dialogs, one shared controller:
 
-- **Index** (`partials/index-drawer.njk`) — the site's own routes, stepped `01`–`05`, with the current page marked. This is the map of the site.
+- **Index** (`partials/index-drawer.njk`, fallback `/index/`) — the site's own routes, stepped `01`–`05`, with the current page marked. The top-bar and tape controls are real links to `/index/`; JavaScript upgrades them to the dialog, so navigation survives a missing script or a browser without `showModal`.
 - **Start** (`partials/start-menu.njk`) — the Advegen ecosystem beyond the site: Projects, Muhammad Ali's portfolio, the Advegen playbook, Partners, Brands we want to work with, Brands enhanced by Advegen, and Brandvegen. Rows carry a status chip; destinations that do not exist yet are rendered as non-interactive `In build` rows rather than dead links.
 - Both are native `<dialog>` elements opened by `data-index-open` / `data-start-open`, closed by `data-index-close` / `data-start-close`, Escape or a backdrop click. A footer link in each switches to the other. The controller in `assets/ts/main.ts` keeps the scroll lock, focus return and custom cursor placement consistent. Without JavaScript both triggers are hidden and the no-JS in-flow nav takes over.
 

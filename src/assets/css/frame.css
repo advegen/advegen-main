@@ -69,13 +69,12 @@
     border-radius: 0;
   }
 
-  /* Menus need JavaScript; without it the noscript nav takes over. */
-  .index-button[data-index-open],
+  /* The Start menu needs JavaScript; Index is a real link to /index/ that the
+     script upgrades to a dialog, so it stays visible either way. */
   .index-button[data-start-open] {
     display: none;
   }
 
-  .has-js .index-button[data-index-open],
   .has-js .index-button[data-start-open] {
     display: inline-flex;
   }
@@ -286,7 +285,9 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .has-js .start-index {
+  /* Index is always visible: it is a link first, a dialog second. */
+  .start-index[data-index-open],
+  .has-js .start-index[data-start-open] {
     display: inline-flex;
   }
 
@@ -397,6 +398,32 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--s-3);
+  }
+
+  /* Always-visible site links on the home cover: navigation must never
+     depend on a dialog opening. */
+  .cover-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-block-start: clamp(1.75rem, 3vw, 2.5rem);
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
+    max-width: 34rem;
+  }
+
+  .cover-nav a {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .cover-nav a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
   }
 
   .start-stage .btn {
@@ -1498,11 +1525,9 @@
       text-wrap: pretty;
     }
 
-    .start-index {
-      display: none;
-    }
-
-    .has-js .start-index {
+    .start-index,
+    .start-index[data-index-open],
+    .has-js .start-index[data-start-open] {
       display: none;
     }
 
