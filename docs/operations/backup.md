@@ -7,7 +7,7 @@ Operational notes for the Advegen website. The public repository is the source o
 | Role | Repository | Visibility |
 |---|---|---|
 | Source of truth | `advegen/Advegen-Website-Main` | Public |
-| Public site mirror | `advegen/advegen-main` | Public |
+| Public site mirror / deploy target | `advegen/advegen-main` | Public |
 | Public documentation mirror | `advegen/advegen-documentation` | Public |
 | Primary backup | `advegen/advegen-main-backup` | Private |
 | Secondary backup | `advegen/advegen-main-shadow` | Private |
@@ -111,30 +111,39 @@ git clone https://github.com/advegen/advegen-main-backup.git
 
 ## Deployment
 
-The site is built by Eleventy and published to GitHub Pages.
+**Live preview:** <https://advegen.github.io/advegen-main/>
 
-- `ci.yml` runs the brand guard, type check, build and HTML validation on pull requests.
-- `deploy.yml` builds `_site` and publishes it through `actions/deploy-pages` on pushes to `main`.
+The site is deployed from `advegen/advegen-main`, not from the SHA-256 source repository. The GitHub Actions runner cannot check out SHA-256 objects, so both workflows carry `if: github.repository == 'advegen/advegen-main'` and skip on the source repository.
 
-Both workflow files are committed on the local `deploy-workflows` branch. GitHub rejects pushes of `.github/workflows/` unless the authenticated token has the `workflow` scope:
+- `ci.yml` runs the brand guard, type check, build and HTML validation.
+- `deploy.yml` builds `_site` and publishes it through `actions/deploy-pages`.
+- Pages is configured with **Source: GitHub Actions**.
+
+### Path prefix
+
+The workflow sets:
+
+```yaml
+PATH_PREFIX: ${{ vars.PATH_PREFIX || format('/{0}/', github.event.repository.name) }}
+```
+
+Eleventy's `pathPrefix` and `HtmlBasePlugin` rewrite internal URLs to `/advegen-main/…`; font URLs in `fonts.css` are relative to the stylesheet. This keeps the project Pages preview working without a custom domain.
+
+When `advegen.com` is live, set the repository variable `PATH_PREFIX` to `/` so the build returns to root-relative URLs.
+
+### Custom domain
+
+1. Point `advegen.com` at GitHub Pages (A/AAAA records or `www` CNAME).
+2. Set the `PATH_PREFIX` repository variable to `/`.
+3. Add a `CNAME` file containing `advegen.com`.
+4. Enable **Enforce HTTPS** after the certificate is issued.
+
+### Workflow scope
+
+GitHub rejects pushes of `.github/workflows/` unless the authenticated token has the `workflow` scope. Refresh it once:
 
 ```bash
 gh auth refresh -h github.com -s workflow
-
-git checkout main
-git checkout deploy-workflows -- .github/workflows
-git commit -m "Add CI and GitHub Pages deployment workflows"
-git push origin main
 ```
 
-Then set **Settings → Pages → Source: GitHub Actions**.
-
-### Domain requirement
-
-Every internal URL is root-relative (`/assets/…`, `/services/…`). The site must be served from the root of `advegen.com`. A project Pages URL such as `https://advegen.github.io/Advegen-Website-Main/` will not load assets unless the build is made with a path prefix.
-
-Before the first public deploy:
-
-1. Point `advegen.com` at GitHub Pages (A/AAAA records or `www` CNAME).
-2. Add a `CNAME` file containing `advegen.com`.
-3. Enable **Enforce HTTPS** after the certificate is issued.
+Then push and sync the SHA-1 site mirror as described above.

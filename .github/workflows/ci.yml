@@ -9,6 +9,9 @@ permissions:
 
 jobs:
   build:
+    # The source repository uses SHA-256 objects, which the Actions runner
+    # cannot check out. CI runs on the SHA-1 mirror.
+    if: github.repository == 'advegen/advegen-main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

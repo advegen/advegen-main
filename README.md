@@ -88,11 +88,13 @@ scripts/                   asset pipeline and brand guard
 
 ## Deployment
 
-The site publishes through GitHub Actions: `.github/workflows/deploy.yml` builds `_site` and deploys it to Pages, while `ci.yml` runs the brand guard, type check, build and HTML validation on pull requests.
+**Live preview:** <https://advegen.github.io/advegen-main/>
 
-The workflows are held on the `deploy-workflows` branch until a GitHub token with the `workflow` scope publishes them. See [backup and deployment](docs/operations/backup.md) for the exact commands and the Pages checklist.
+The site deploys from the SHA-1 mirror `advegen/advegen-main`; the GitHub Actions runner cannot check out the SHA-256 source repository. `deploy.yml` builds `_site` and publishes it to Pages, while `ci.yml` runs the brand guard, type check, build and HTML validation in the same mirror.
 
-All internal URLs are root-relative, so the site must be served from the root of `advegen.com`. A project URL such as `https://advegen.github.io/Advegen-Website-Main/` will not load its assets without a path-prefixed build.
+The build uses a path prefix while the site is on the project URL. Set the `PATH_PREFIX` repository variable to `/` when `advegen.com` is live, then add `CNAME` and enable **Enforce HTTPS**.
+
+See [backup and deployment](docs/operations/backup.md) for the full procedure.
 
 ## Backups
 

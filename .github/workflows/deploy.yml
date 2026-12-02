@@ -16,6 +16,9 @@ concurrency:
 
 jobs:
   build:
+    # The source repository uses SHA-256 objects, which the Actions runner
+    # cannot check out. Deploy from the SHA-1 mirror instead.
+    if: github.repository == 'advegen/advegen-main'
     runs-on: ubuntu-latest
     env:
       # Project Pages live under /<repo>/. Set the repository variable
