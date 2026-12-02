@@ -61,7 +61,7 @@ The two layers answer different questions. They must not become two copies of th
 | **Index** | “Where am I in this site?” | `INDEX` in the top tape / top bar, brand mark in the home rail | Home, About, Services, Work, Contact | Deep-purple stepped drawer, numbered 01–05 |
 | **Start** | “What else exists around Advegen?” | `START` in the top tape / top bar, brand mark on the home rail, `Start / ecosystem` in the Index foot | Projects, Muhammad Ali, Advegen playbook, Partners, Brands we want to work with, Brands enhanced by Advegen, Brandvegen | Full-screen launcher, seven numbered places, status per place |
 
-Both are native `<dialog>` elements. Only one is open at a time; each footer has a switch to the other. Escape, focus trapping, backdrop click, scroll lock and focus return are native.
+Both are native `<dialog>` elements. Only one is open at a time; each footer has a switch to the other. Escape, backdrop click and scroll lock are native. The controller adds the Tab wrap, opener-aware focus return and back/forward-cache cleanup, because a native modal makes the page inert but does not cycle Tab inside the dialog.
 
 **Link first, dialog second.** Index is an `<a href="/index/">` that the script upgrades to a dialog by intercepting the click only when `showModal` exists. If JavaScript fails, is blocked, or the browser lacks modal support, the same control navigates to `/index/` — a plain page listing every route. Start has no page of its own yet, so without modal support its button falls back to `/index/#ecosystem`. Modified clicks (⌘/Ctrl/Shift/Alt or middle) are never intercepted, so opening a new tab still works. The home cover also carries a visible About / Work / Contact / All pages row, so the first page is never a dead end.
 

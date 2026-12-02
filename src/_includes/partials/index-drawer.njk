@@ -9,7 +9,7 @@
       <ol class="stairs stairs--drawer">
         {% for item in site.stairs %}
           <li>
-            <a class="stair" href="{{ item.url }}"{% if page.url == item.url or (item.url != "/" and page.url | startsWith(item.url)) %} aria-current="page"{% endif %}>
+            <a class="stair" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif item.url != "/" and page.url | startsWith(item.url) %} aria-current="true"{% endif %}>
               <span class="num">{{ item.num }}</span>
               <span class="stair-label">{{ item.label }}</span>
             </a>
@@ -20,10 +20,11 @@
 
     <div class="index-drawer-foot">
       <p class="drawer-more">
-        <a href="/muhammad-ali/">Muhammad Ali</a>
-        <a href="/abdul-hadi/">Abdul Hadi</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
+        <a href="/index/"{% if page.url == "/index/" %} aria-current="page"{% endif %}>All pages</a>
+        <a href="/muhammad-ali/"{% if page.url == "/muhammad-ali/" %} aria-current="page"{% endif %}>Muhammad Ali</a>
+        <a href="/abdul-hadi/"{% if page.url == "/abdul-hadi/" %} aria-current="page"{% endif %}>Abdul Hadi</a>
+        <a href="/privacy/"{% if page.url == "/privacy/" %} aria-current="page"{% endif %}>Privacy</a>
+        <a href="/terms/"{% if page.url == "/terms/" %} aria-current="page"{% endif %}>Terms</a>
       </p>
       <p class="drawer-switch"><button class="start-link" type="button" data-switch="start">Start / ecosystem</button></p>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></p>

@@ -14,13 +14,13 @@
       </a>
       <div class="start-mobile-actions">
         {% set themeToggleClass = "" %}{% include "partials/theme-toggle.njk" %}
-        <button class="index-button start-button" type="button" data-start-open aria-haspopup="dialog">Start</button>
-        <a class="index-button" href="/index/" data-index-open aria-haspopup="dialog">Index</a>
+        <button class="index-button start-button" type="button" data-start-open>Start</button>
+        <a class="index-button" href="/index/" data-index-open>Index</a>
       </div>
     </div>
 
     <aside class="start-rail" aria-label="Start">
-      <button class="start-trigger" type="button" data-start-open aria-haspopup="dialog" aria-label="Open the start menu">
+      <button class="start-trigger" type="button" data-start-open aria-label="Open the start menu">
         {% include "partials/brand-mark.njk" %}
       </button>
       <p class="start-axis">Advegen // Strategy-led branding</p>
@@ -32,15 +32,15 @@
         <span>Understand people. Shape perception. Build brands.</span>
       </div>
       {% set themeToggleClass = "theme-toggle--bar" %}{% include "partials/theme-toggle.njk" %}
-      <button class="start-index start-index--start" type="button" data-start-open aria-haspopup="dialog">
+      <button class="start-index start-index--start" type="button" data-start-open>
         Start <span>07</span>
       </button>
-      <a class="start-index" href="/index/" data-index-open aria-haspopup="dialog">
+      <a class="start-index" href="/index/" data-index-open>
         Index <span>05</span>
       </a>
     </div>
 
-    <main id="main" class="start-stage">
+    <main id="main" class="start-stage" tabindex="-1">
       <div class="cover">
         <div class="cover-meta">
           <p class="cover-kicker">Independent branding &amp; consulting studio</p>
@@ -68,13 +68,6 @@
               <a href="/index/">All pages</a>
             </nav>
 
-            <noscript>
-              <nav class="start-actions" aria-label="Site">
-                <a class="link-arrow" href="/about/">About</a>
-                <a class="link-arrow" href="/work/">Work</a>
-                <a class="link-arrow" href="/contact/">Contact</a>
-              </nav>
-            </noscript>
           </div>
 
           <aside class="cover-mark" aria-label="Advegen">

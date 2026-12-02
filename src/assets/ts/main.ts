@@ -141,8 +141,9 @@ const placeCursor = (host?: HTMLElement) => {
 // ---------------------------------------------------------------------------
 type DialogController = {
   dialog: HTMLDialogElement;
-  open: () => void;
-  close: () => void;
+  open: (returnFocus?: HTMLElement) => void;
+  close: (restoreFocus?: boolean) => void;
+  origin: () => HTMLElement | null;
 };
 
 // Older browsers (and some in-app webviews) have <dialog> but no showModal.
@@ -150,6 +151,16 @@ type DialogController = {
 const canModal =
   typeof HTMLDialogElement !== "undefined" &&
   typeof HTMLDialogElement.prototype.showModal === "function";
+
+const focusableSelector = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled]):not([type='hidden'])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "summary",
+  "[tabindex]:not([tabindex='-1'])",
+].join(",");
 
 const bindDialog = (
   dialog: HTMLDialogElement | null,
@@ -159,17 +170,48 @@ const bindDialog = (
 ): DialogController | undefined => {
   if (!dialog) return undefined;
 
-  const open = () => {
+  let returnFocus: HTMLElement | null = null;
+  let suppressReturn = false;
+
+  const focusable = () =>
+    Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+      (element) =>
+        element.getClientRects().length > 0 &&
+        element.getAttribute("aria-hidden") !== "true"
+    );
+
+  const open = (origin?: HTMLElement) => {
     if (dialog.open) return;
+
+    if (origin) {
+      returnFocus = origin;
+    } else {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active !== document.body) {
+        returnFocus = active;
+      }
+    }
+
     dialog.showModal();
     document.body.classList.add("dialog-open");
     placeCursor(dialog);
   };
 
-  const close = () => {
+  const close = (restoreFocus = true) => {
     if (!dialog.open) return;
+    suppressReturn = !restoreFocus;
     dialog.close();
   };
+
+  // Advertise a popup only when a modal can actually open. Without JavaScript,
+  // or without showModal, these controls are ordinary links and a dialog
+  // affordance would be misleading.
+  if (canModal) {
+    document.querySelectorAll<HTMLElement>(openSelector).forEach((trigger) => {
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-controls", dialog.id);
+    });
+  }
 
   document
     .querySelectorAll<HTMLElement>(openSelector)
@@ -189,28 +231,58 @@ const bindDialog = (
         }
 
         event.preventDefault();
-        open();
+        open(trigger);
       });
     });
 
   dialog.querySelectorAll<HTMLButtonElement>(closeSelector).forEach((button) => {
-    button.addEventListener("click", close);
+    button.addEventListener("click", () => close());
   });
 
   dialog.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", close);
+    link.addEventListener("click", () => close());
+  });
+
+  // Native modal dialogs make the page inert, but Tab still leaves the
+  // document at the last control. Wrap focus inside the dialog explicitly.
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+
+    const elements = focusable();
+    if (!elements.length) return;
+
+    const first = elements[0];
+    const last = elements[elements.length - 1];
+    if (!first || !last) return;
+
+    if (event.shiftKey) {
+      if (document.activeElement === first || !dialog.contains(document.activeElement)) {
+        event.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !dialog.contains(document.activeElement)) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 
   dialog.addEventListener("close", () => {
     document.body.classList.remove("dialog-open");
     placeCursor();
+
+    const target = returnFocus;
+    const restore = !suppressReturn;
+    returnFocus = null;
+    suppressReturn = false;
+
+    if (restore && target?.isConnected) target.focus();
   });
 
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) close();
   });
 
-  return { dialog, open, close };
+  return { dialog, open, close, origin: () => returnFocus };
 };
 
 const indexDialog = bindDialog(
@@ -226,12 +298,35 @@ const startDialog = bindDialog(
   "/index/#ecosystem"
 );
 
+const visibleTrigger = (selector: string) =>
+  Array.from(document.querySelectorAll<HTMLElement>(selector)).find(
+    (element) => element.getClientRects().length > 0
+  );
+
 document.querySelectorAll<HTMLButtonElement>("[data-switch]").forEach((button) => {
   button.addEventListener("click", () => {
+    const from = button.closest("dialog");
+    const source = from === indexDialog?.dialog ? indexDialog : startDialog;
     const target = button.dataset.switch === "start" ? startDialog : indexDialog;
-    button.closest("dialog")?.close();
-    window.requestAnimationFrame(() => target?.open());
+    const origin =
+      source?.origin() ??
+      visibleTrigger(button.dataset.switch === "start" ? "[data-start-open]" : "[data-index-open]");
+
+    source?.close(false);
+    window.requestAnimationFrame(() => target?.open(origin ?? undefined));
   });
+});
+
+// A page restored from the back/forward cache keeps its DOM, including an open
+// dialog and the scroll lock class. Close anything that was left open so Back
+// always returns to a usable page.
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) return;
+  document.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach((dialog) => {
+    dialog.close();
+  });
+  document.body.classList.remove("dialog-open");
+  placeCursor();
 });
 
 // ---------------------------------------------------------------------------

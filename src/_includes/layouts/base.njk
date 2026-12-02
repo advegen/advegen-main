@@ -8,7 +8,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   {% include "partials/header.njk" %}
   <noscript>{% include "partials/noscript-nav.njk" %}</noscript>
-  <main id="main">{{ content | safe }}</main>
+  <main id="main" tabindex="-1">{{ content | safe }}</main>
   {% include "partials/footer.njk" %}
   {% include "partials/index-drawer.njk" %}
   {% include "partials/start-menu.njk" %}

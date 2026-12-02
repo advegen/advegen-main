@@ -20,6 +20,8 @@ The captures use the real templates, fonts and CSS — no mockups. The Start Scr
 
 ![All pages index at 390px](all-pages-mobile.png)
 
+![Projects section on the all-pages index](all-pages-projects.png)
+
 ## Index drawer
 
 ![Index drawer at 1440px](drawer.png)
@@ -27,6 +29,10 @@ The captures use the real templates, fonts and CSS — no mockups. The Start Scr
 ![Index drawer in dark theme at 1440px](drawer-dark.png)
 
 ![Index drawer at 390px](drawer-mobile.png)
+
+![Index drawer with the parent Work section marked on a project page](index-drawer-section.png)
+
+![Index drawer on /index/ with All pages marked current](index-drawer-current.png)
 
 ## Start menu
 

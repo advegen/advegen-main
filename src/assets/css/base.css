@@ -103,6 +103,11 @@
     outline-offset: 3px;
   }
 
+  /* The skip link focuses <main>; do not draw a 2px frame around the page. */
+  main:focus {
+    outline: none;
+  }
+
   ::selection {
     background: var(--lilac);
     color: var(--deep);

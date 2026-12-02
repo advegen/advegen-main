@@ -38,7 +38,7 @@ ogType: website
     <h2>Ecosystem</h2>
     <p class="lede">The wider Advegen world, beyond this site's own pages.</p>
     <ul class="all-pages-list">
-      <li><a href="/work/#projects">Projects</a><span>What is being built now.</span></li>
+      <li><a href="/work/">Projects</a><span>What is being built now, plus the partners and fit profile.</span></li>
       <li><a href="/muhammad-ali/">Muhammad Ali</a><span>The founder's portfolio, in the Advegen theme.</span></li>
       <li><a href="/work/advegen-method/">Advegen playbook</a><span>The method, process and standard.</span></li>
       <li><a href="/work/#partners">Partners</a><span>The specialists Advegen builds with.</span></li>
@@ -49,7 +49,22 @@ ogType: website
   </div>
 </section>
 
-<section class="section" id="people">
+<section class="section" id="projects">
+  <div class="container">
+    <h2>Projects</h2>
+    <p class="lede">The public project pages behind the Work overview.</p>
+    <ul class="all-pages-list">
+      {% for project in collections.projects %}
+        <li>
+          <a href="/work/{{ project.data.slug }}/">{{ project.data.title }}</a>
+          <span>{{ project.data.summary }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--mist" id="people">
   <div class="container">
     <h2>People</h2>
     <ul class="all-pages-list">
@@ -59,7 +74,7 @@ ogType: website
   </div>
 </section>
 
-<section class="section section--mist" id="legal">
+<section class="section" id="legal">
   <div class="container">
     <h2>Legal</h2>
     <ul class="all-pages-list">

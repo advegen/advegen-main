@@ -413,6 +413,9 @@
   }
 
   .cover-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -690,12 +693,12 @@
   }
 
   .stair:hover,
-  .stair[aria-current="page"] {
+  .stair[aria-current] {
     color: var(--accent-ink);
   }
 
   .stair:hover::before,
-  .stair[aria-current="page"]::before {
+  .stair[aria-current]::before {
     opacity: 1;
   }
 
@@ -708,7 +711,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .stair[aria-current="page"] .num {
+  .stair[aria-current] .num {
     color: var(--accent-ink);
   }
 
@@ -865,8 +868,12 @@
   }
 
   .stairs--drawer .stair:hover,
-  .stairs--drawer .stair[aria-current="page"] {
+  .stairs--drawer .stair[aria-current] {
     color: var(--white);
+  }
+
+  .stairs--drawer .stair[aria-current] {
+    background: rgb(255 255 255 / 0.06);
   }
 
   .stairs--drawer .stair .num {
@@ -911,12 +918,16 @@
   }
 
   .index-drawer-foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
     color: var(--white);
     text-decoration: none;
     border-block-end: 1px solid rgb(255 255 255 / 0.35);
   }
 
-  .index-drawer-foot a:hover {
+  .index-drawer-foot a:hover,
+  .index-drawer-foot a[aria-current="page"] {
     color: var(--lilac);
     border-block-end-color: var(--lilac);
   }
@@ -1194,6 +1205,9 @@
 
   .start-menu-links a,
   .start-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
     padding: 0;
     background: none;
     color: var(--white);

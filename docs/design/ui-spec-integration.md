@@ -55,8 +55,9 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 - **Division of labour.** Index maps the site's own routes; Start maps the wider Advegen ecosystem. A footer link in each switches to the other without a round trip to the page.
 - Index: deep purple `#2D133D`, lilac numbers, white labels, 24px desktop / 16px mobile steps. Start: full-screen deep dialog, two columns `0.82fr / 1.18fr`, reverse mark and philosophy on the left, the ecosystem list on the right.
 - Start rows come from `site.startMenu`: Projects (`/work/`), Muhammad Ali (`/muhammad-ali/`), Advegen playbook (`/work/advegen-method/`), Partners (`/work/#partners`), Brands we want to work with (`/work/#fit`), Brands enhanced by Advegen (`/work/#projects`), Brandvegen (pending). Status chips read `Live` or `In build`; pending rows are `<div class="start-item is-pending">`, not links.
-- Opens from `[data-index-open]` / `[data-start-open]`; closes on Close, Escape (native), backdrop click, or link activation.
-- `body.dialog-open` blocks background scroll; focus returns to the trigger; the custom cursor is re-parented into whichever dialog is open so it renders above the top layer.
+- Opens from `[data-index-open]` / `[data-start-open]`; closes on Close, Escape (native), backdrop click, or link activation. `aria-haspopup` and `aria-controls` are added by the controller only when a modal can open, so the no-JS Index link is announced as a link.
+- The controller wraps Tab and Shift+Tab inside the open dialog, returns focus to the opener (including across an Index/Start switch), and closes any dialog restored by the back/forward cache. `body.dialog-open` blocks background scroll; the custom cursor is re-parented into whichever dialog is open so it renders above the top layer.
+- The Index drawer marks the exact route with `aria-current="page"` and a parent section on a detail route with `aria-current="true"`; its footer links to `/index/` with the same current marking.
 
 ## 5. Components
 

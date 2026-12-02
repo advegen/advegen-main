@@ -20,7 +20,7 @@
           {% for item in site.startMenu %}
             <li>
               {% if item.url %}
-                <a class="start-item" href="{{ item.url }}" data-cursor-label="Open">
+                <a class="start-item" href="{{ item.url }}" data-cursor-label="Open"{% if page.url == item.url %} aria-current="page"{% endif %}>
                   <span class="start-item-num">{{ item.num }}</span>
                   <span class="start-item-main">
                     <span class="start-item-label">{{ item.label }}</span>

@@ -15,7 +15,7 @@ Per-page documentation for the built site. Every page has a UX spec (`docs/ux/`)
 | 09 | Legal | `/privacy/`, `/terms/` | [ux](ux/09-legal.md) | [page](pages/09-legal.md) |
 | 10 | System surfaces | `/admin/`, `/404`, `/thanks`, `/ali-nisar/`, sitemap, robots, llms | [ux](ux/10-system-pages.md) | [page](pages/10-system-pages.md) |
 
-Architecture decisions are recorded in [`adr/`](adr/). The UI system is documented in [`design/ui-spec-integration.md`](design/ui-spec-integration.md); the Start Screen decision is [ADR-0008](adr/0008-start-screen-ui.md), amended for the editorial cover by [ADR-0009](adr/0009-editorial-cover-home.md). The prioritised gap analysis lives in [`design/improvement-audit.md`](design/improvement-audit.md), and the interaction/motion roadmap — Index vs Start, the services tree, the orb and 3D — in [`design/interaction-and-motion-analysis.md`](design/interaction-and-motion-analysis.md).
+Architecture decisions are recorded in [`adr/`](adr/). The UI system is documented in [`design/ui-spec-integration.md`](design/ui-spec-integration.md); the Start Screen decision is [ADR-0008](adr/0008-start-screen-ui.md), amended for the editorial cover by [ADR-0009](adr/0009-editorial-cover-home.md). The prioritised gap analysis lives in [`design/improvement-audit.md`](design/improvement-audit.md), the link and focus audit in [`design/navigation-audit.md`](design/navigation-audit.md), and the interaction/motion roadmap — Index vs Start, the services tree, the orb and 3D — in [`design/interaction-and-motion-analysis.md`](design/interaction-and-motion-analysis.md).
 
 ## Visual reference
 
@@ -35,9 +35,9 @@ Architecture decisions are recorded in [`adr/`](adr/). The UI system is document
 
 Two dialogs, one shared controller:
 
-- **Index** (`partials/index-drawer.njk`, fallback `/index/`) — the site's own routes, stepped `01`–`05`, with the current page marked. The top-bar and tape controls are real links to `/index/`; JavaScript upgrades them to the dialog, so navigation survives a missing script or a browser without `showModal`.
+- **Index** (`partials/index-drawer.njk`, fallback `/index/`) — the site's own routes, stepped `01`–`05`, with the exact current page marked `aria-current="page"` and the parent section on detail routes marked `aria-current="true"`. The drawer footer links to `/index/` (marked when current) and the secondary pages. The top-bar and tape controls are real links to `/index/`; JavaScript upgrades them to the dialog, so navigation survives a missing script or a browser without `showModal`.
 - **Start** (`partials/start-menu.njk`) — the Advegen ecosystem beyond the site: Projects, Muhammad Ali's portfolio, the Advegen playbook, Partners, Brands we want to work with, Brands enhanced by Advegen, and Brandvegen. Rows carry a status chip; destinations that do not exist yet are rendered as non-interactive `In build` rows rather than dead links.
-- Both are native `<dialog>` elements opened by `data-index-open` / `data-start-open`, closed by `data-index-close` / `data-start-close`, Escape or a backdrop click. A footer link in each switches to the other. The controller in `assets/ts/main.ts` keeps the scroll lock, focus return and custom cursor placement consistent. Without JavaScript both triggers are hidden and the no-JS in-flow nav takes over.
+- Both are native `<dialog>` elements opened by `data-index-open` / `data-start-open`, closed by `data-index-close` / `data-start-close`, Escape or a backdrop click. A footer link in each switches to the other. The controller in `assets/ts/main.ts` keeps the scroll lock, Tab wrap, opener-aware focus return and custom cursor placement consistent, and closes restored dialogs after a back/forward-cache visit. Without JavaScript the Start trigger is hidden while the Index link navigates to `/index/`; inner routes also render the no-JS in-flow nav, and the home cover keeps its visible link row.
 
 ## Theming
 
@@ -58,6 +58,7 @@ Two dialogs, one shared controller:
 ## UI system
 
 - [UI specification integration map](design/ui-spec-integration.md) — how every section of UI spec v1.0 is implemented.
+- [Navigation audit](design/navigation-audit.md) — every internal link, hash, focus path and fallback, with the defects fixed and the open content decisions.
 - [Improvement audit](design/improvement-audit.md) — what was fixed in this pass and the prioritised open roadmap.
 - [ADR-0008](adr/0008-start-screen-ui.md) — start-screen architecture and flat structural UI.
 - [ADR-0009](adr/0009-editorial-cover-home.md) — editorial cover home and the on-demand index.
