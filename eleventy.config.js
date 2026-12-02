@@ -40,6 +40,7 @@ export default function (eleventyConfig) {
       includes: "_includes",
       data: "_data"
     },
+    pathPrefix: process.env.PATH_PREFIX || "/",
     templateFormats: ["njk", "md", "html", "txt"],
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
