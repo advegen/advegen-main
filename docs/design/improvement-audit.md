@@ -30,8 +30,9 @@ A second pass answered a direct brief: the site read as static, and the ecosyste
 | N-05 | Mobile | Notched devices and short frames were not handled | `viewport-fit=cover` + safe-area insets on bars, start screen rows and tapes; `.topbar-cta` hides below 900px so the 768px bar no longer wraps. | P2 |
 | N-06 | Install | No manifest or maskable icon | `src/manifest.njk` with path-aware `start_url`/`scope`, `#43225e` theme colour and a generated 192px icon; 512 already existed. | P2 |
 | N-07 | No-JS | New triggers would have been visible but inert without scripts | `.has-js` gates the menu buttons and Start tape; the `<noscript>` nav remains the fallback. | P2 |
+| N-08 | Services | Five flat cards hid the fact that Branding contains search, content and voice | `/services/` now opens with a Branding-rooted hierarchy tree, plus separate Content and Omnichannel trees; native `<details open>` keeps every leaf in the HTML. | P1 |
 
-The forward plan for the services hierarchy tree, the centered orb and 3D is in [interaction-and-motion-analysis.md](interaction-and-motion-analysis.md); it is scoped, not yet built.
+The orb and 3D accents are specified in [interaction-and-motion-analysis.md](interaction-and-motion-analysis.md); the hierarchy tree from that plan has shipped.
 
 ## 1. Resolved in this pass
 

@@ -27,6 +27,7 @@ Architecture decisions are recorded in [`adr/`](adr/). The UI system is document
 | Start menu | [start-menu.png](screenshots/start-menu.png) | [start-menu-dark.png](screenshots/start-menu-dark.png) | [start-menu-mobile.png](screenshots/start-menu-mobile.png) · [dark](screenshots/start-menu-mobile-dark.png) |
 | Index drawer | [drawer.png](screenshots/drawer.png) | [drawer-dark.png](screenshots/drawer-dark.png) | [drawer-mobile.png](screenshots/drawer-mobile.png) |
 | Services | [services.png](screenshots/services.png) | — | [services-mobile.png](screenshots/services-mobile.png) |
+| Services tree | [services-tree.png](screenshots/services-tree.png) | [services-tree-dark.png](screenshots/services-tree-dark.png) | [services-tree-mobile.png](screenshots/services-tree-mobile.png) |
 | Contact | [contact.png](screenshots/contact.png) | [contact-dark.png](screenshots/contact-dark.png) | — |
 
 ## Navigation model

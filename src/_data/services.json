@@ -82,6 +82,151 @@
       "short": "One voice, every channel"
     }
   ],
+  "tree": {
+    "title": "Branding is the purview. Everything else grows from it.",
+    "body": "The services are not five equal columns. Branding sets the position, the voice and the system; search, content and channels are work that happens inside it. Content and omnichannel have their own trees because they branch further, but both are rooted in the same brand.",
+    "root": {
+      "title": "Branding",
+      "summary": "The position, the voice and the system every surface inherits.",
+      "branches": [
+        {
+          "title": "Brand strategy",
+          "summary": "Positioning before identity.",
+          "leaves": [
+            "Positioning and category",
+            "Naming and messaging direction",
+            "Visual identity and guidelines",
+            "Launch and rollout plan"
+          ],
+          "href": "#branding"
+        },
+        {
+          "title": "Brand voice",
+          "summary": "How the brand sounds everywhere.",
+          "leaves": [
+            "Tone principles",
+            "Message architecture",
+            "Verbal guidelines",
+            "Channel phrasing"
+          ],
+          "href": "#branding"
+        },
+        {
+          "title": "SEO",
+          "summary": "Findable for real buying intent.",
+          "leaves": [
+            "Technical audit and fixes",
+            "Keyword and intent map",
+            "On-page and internal linking",
+            "Local and entity foundations"
+          ],
+          "href": "#seo"
+        },
+        {
+          "title": "AEO & GEO",
+          "summary": "Legible to answer and generative engines.",
+          "leaves": [
+            "Entity and fact consistency",
+            "Structured data (schema.org)",
+            "Answer-first content structure",
+            "Crawl and alternate-format access"
+          ],
+          "href": "#aeo-geo"
+        },
+        {
+          "title": "Content strategy",
+          "summary": "What to publish, and why.",
+          "leaves": [
+            "Content pillars",
+            "Editorial calendar",
+            "Review and learning loop"
+          ],
+          "href": "#content"
+        }
+      ]
+    },
+    "trees": [
+      {
+        "title": "Content",
+        "summary": "Strategy, production and review, built on the Advegen Method.",
+        "branches": [
+          {
+            "title": "Strategy and planning",
+            "leaves": [
+              "Content pillars",
+              "Audience and intent map",
+              "Editorial calendar"
+            ]
+          },
+          {
+            "title": "Production",
+            "leaves": [
+              "Long-form articles",
+              "Social and short-form",
+              "Campaign and sales copy"
+            ]
+          },
+          {
+            "title": "Review",
+            "leaves": [
+              "Editorial review",
+              "Fact and claim checks",
+              "Learning loop"
+            ]
+          },
+          {
+            "title": "Distribution",
+            "leaves": [
+              "Owned channels",
+              "Search and answer surfaces",
+              "Partner and earned"
+            ]
+          }
+        ],
+        "href": "#branding"
+      },
+      {
+        "title": "Omnichannel marketing",
+        "summary": "One message, adapted to each channel's grammar.",
+        "branches": [
+          {
+            "title": "Channel strategy",
+            "leaves": [
+              "Channel roles",
+              "Audience mapping",
+              "Cadence"
+            ]
+          },
+          {
+            "title": "Message adaptation",
+            "leaves": [
+              "Feed",
+              "Stories",
+              "Short video",
+              "Long text"
+            ]
+          },
+          {
+            "title": "Production",
+            "leaves": [
+              "Calendar",
+              "Asset production",
+              "Approval"
+            ]
+          },
+          {
+            "title": "Measurement",
+            "leaves": [
+              "Reporting",
+              "Iteration",
+              "Channel retirement"
+            ]
+          }
+        ],
+        "href": "#branding"
+      }
+    ]
+  },
   "strategy": {
     "title": "Strategy, across every channel",
     "body": "Strategy is not a sixth service. It is the layer under all five: the audience, the position, the message and the measurement. We apply the same thinking to a website, a campaign, a social channel or a sales conversation."

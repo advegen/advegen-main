@@ -48,22 +48,68 @@ ogType: website
   </div>
 </section>
 
-<section class="section">
+<section class="section section--tree" id="tree" aria-labelledby="tree-title">
   <div class="container">
-    <h2 class="visually-hidden">Services at a glance</h2>
-    <div class="grid-3">
-      {% for p in services.pillars %}
-        <article class="card">
-          <span class="num">{{ p.number }}</span>
-          <h3><a href="#{{ p.id }}">{{ p.title }}</a></h3>
-          <p>{{ p.summary }}</p>
+    <div class="tree-head">
+      <p class="label">The hierarchy</p>
+      <h2 id="tree-title">{{ services.tree.title }}</h2>
+      <p class="lede">{{ services.tree.body }}</p>
+    </div>
+
+    <div class="service-tree">
+      <article class="tree-root">
+        <p class="tree-root-kicker">Purview</p>
+        <h3><a href="#branding">{{ services.tree.root.title }}</a></h3>
+        <p>{{ services.tree.root.summary }}</p>
+      </article>
+
+      <ul class="tree-branches">
+        {% for b in services.tree.root.branches %}
+          <li class="tree-branch">
+            <details open>
+              <summary>
+                <span class="tree-branch-title"><a href="{{ b.href }}">{{ b.title }}</a></span>
+                <span class="tree-branch-note">{{ b.summary }}</span>
+                <span class="tree-toggle" aria-hidden="true"></span>
+              </summary>
+              <ul class="tree-leaves">
+                {% for leaf in b.leaves %}
+                  <li>{{ leaf }}</li>
+                {% endfor %}
+              </ul>
+            </details>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="tree-forest">
+      {% for t in services.tree.trees %}
+        <article class="tree-standalone">
+          <header>
+            <p class="tree-root-kicker">Rooted in Branding</p>
+            <h3><a href="{{ t.href }}">{{ t.title }}</a></h3>
+            <p>{{ t.summary }}</p>
+          </header>
+          <ul class="tree-branches">
+            {% for b in t.branches %}
+              <li class="tree-branch">
+                <details open>
+                  <summary>
+                    <span class="tree-branch-title">{{ b.title }}</span>
+                    <span class="tree-toggle" aria-hidden="true"></span>
+                  </summary>
+                  <ul class="tree-leaves">
+                    {% for leaf in b.leaves %}
+                      <li>{{ leaf }}</li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              </li>
+            {% endfor %}
+          </ul>
         </article>
       {% endfor %}
-      <article class="card">
-        <span class="num">+</span>
-        <h3><a href="#strategy">Strategy</a></h3>
-        <p>The layer under all five: audience, position, message and measurement, applied to every channel.</p>
-      </article>
     </div>
   </div>
 </section>

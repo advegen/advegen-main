@@ -38,7 +38,7 @@ The fix is a system, not a pile of effects: two navigation layers with different
 
 Screenshots at 1440, 1200, 1024, 768, 390 and 320 confirm the layout is stable. The problem is perceptual, not structural.
 
-**Phase 1 addresses five rows below the fold of this table:** page transitions, scroll reveals, the pointer, two-tier navigation and installability. The payload figures and the flat services list are unchanged — the services tree is Phase 2, and the orb and 3D are Phase 3–4.
+**Phase 1 addresses five rows below the fold of this table:** page transitions, scroll reveals, the pointer, two-tier navigation and installability. Phase 2 then replaced the flat services list with the Branding-rooted tree. The payload figures are unchanged; the orb and 3D are Phase 3–4.
 
 ---
 
@@ -138,7 +138,7 @@ This is Phase 1. Magnetic links, a 3D tilt and a “drag” state are later, and
 
 ---
 
-## 7. Services hierarchy and the orb
+## 7. Services hierarchy (shipped) and the orb (next)
 
 ### 7.1 The model
 
@@ -167,29 +167,28 @@ Branding (purview)
 
 This does not discard the five public pillars. It explains them: SEO, AEO, GEO, Content and Omnichannel are the work inside the Branding purview, and Content has its own subtree.
 
-Proposed data shape (replacing the flat `pillars` array, with the existing anchors preserved):
+Shipped data shape. It is additive: the flat `pillars` array stays because the pillar sections, anchors and `Service` schema still use it, and the tree is a second view over the same offer.
 
 ```json
-{
-  "id": "branding",
-  "label": "Branding",
-  "role": "purview",
-  "children": [
-    { "id": "brand-strategy", "label": "Brand strategy" },
-    { "id": "seo", "label": "SEO", "href": "/services/#seo" },
-    {
-      "id": "content",
-      "label": "Content",
-      "children": [
-        { "id": "content-strategy", "label": "Content strategy" },
-        { "id": "editorial", "label": "Editorial & long-form" }
-      ]
-    }
+"tree": {
+  "title": "Branding is the purview. Everything else grows from it.",
+  "body": "…",
+  "root": {
+    "title": "Branding",
+    "summary": "…",
+    "branches": [
+      { "title": "Brand strategy", "summary": "…", "href": "#branding", "leaves": ["…"] },
+      { "title": "SEO", "summary": "…", "href": "#seo", "leaves": ["…"] }
+    ]
+  },
+  "trees": [
+    { "title": "Content", "summary": "…", "href": "#branding",
+      "branches": [{ "title": "Strategy and planning", "leaves": ["…"] }] }
   ]
 }
 ```
 
-Every node needs a plain-HTML equivalent. The orb is an additional view, never the only place the words exist.
+Every node is plain HTML: `<details open>` disclosures with a nested list of leaves, rendered by `services.njk` and styled with 1px gaps rather than shadows. The root panel stays deep purple with white text in both themes. The orb, when it ships, is an additional view — never the only place the words exist.
 
 ### 7.2 The orb
 
@@ -260,8 +259,8 @@ Non-negotiables: no scroll hijacking, no autoplay video, no custom cursor on tou
 |---|---|---|
 | **0. Analysis** | This document; measured audit; IA and orb spec | **Done** |
 | **1. Navigation + interaction foundation** | Start menu, Index/Start split, view transitions, scroll rise, press states, custom pointer, manifest, safe areas | **Done** (this pass) |
-| **2. Services tree** | `services.tree` data, accessible nested tree on `/services/`, anchors and `Service` schema | Next |
-| **3. Orb** | SVG/CSS 3D orb on the home or services page, side panel, keyboard, mobile tree | After Phase 2 |
+| **2. Services tree** | `services.tree` data, accessible nested tree on `/services/`, anchors and `Service` schema | **Done** (this pass) |
+| **3. Orb** | SVG/CSS 3D orb on the home or services page, side panel, keyboard, mobile tree | Next |
 | **4. 3D accents** | Pointer tilt on the orb/cover mark; optional single WebGL field with a lazy import and budget gate | Optional |
 | **5. Native refinements** | Haptics, install prompt, gesture audit, offline decision, interaction analytics | After Phase 3 |
 | **6. Content for Start** | Partners, target brands, enhanced brands, Brandvegen, playbook expansion | Blocked on decisions in §4.2 |

@@ -65,6 +65,7 @@ The stepped `.stairs` / `.stair` styles now serve only the drawer and the inner-
 - **Inputs** — 1px charcoal border, white, 2px purple focus outline at 2px offset.
 - **Intent selector** — 3-column segmented control sharing one outer border; checked segment filled purple; descriptions hidden visually but kept for assistive technology.
 - **Tags** — square, hairline.
+- **Services tree** — a Branding root panel (deep purple, white text in both themes) above five branch cells; 1px separators come from 1px grid gaps over a line-coloured background, never shadows. Branches are `<details open>` with a plus/minus indicator; leaves sit on a hairline rail. Content and Omnichannel repeat the pattern as standalone rooted trees.
 
 ## 6. Responsive
 
