@@ -89,6 +89,7 @@ Node 20+ required (CI uses 22).
 | `npm run check:brand` | Fails if a banned brand value or an em dash appears in `src/` |
 | `npm run check:html` | `html-validate` over `_site` |
 | `npm run check` | Brand guard, build, HTML validation |
+| `npm run verify:mirror` | Prove a SHA-1 mirror matches the SHA-256 source |
 | `npx tsc --noEmit` | Type check the TypeScript sources |
 
 ## Structure
