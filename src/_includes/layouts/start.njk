@@ -28,7 +28,7 @@
     </aside>
 
     <div class="tidbit-tape">
-      <div class="tidbit-set">
+      <div class="tidbit-set" aria-hidden="true">
         <span>Understand people. Shape perception. Build brands.</span>
       </div>
       {% set themeToggleClass = "theme-toggle--bar" %}{% include "partials/theme-toggle.njk" %}
@@ -69,7 +69,7 @@
           </div>
 
           <aside class="cover-mark" aria-label="Advegen">
-            <img src="/assets/img/brand/logo-reverse-512.png" alt="Advegen" width="512" height="459" fetchpriority="high">
+            <img src="/assets/img/brand/logo-reverse-512.png" alt="Advegen" width="512" height="459" fetchpriority="high" decoding="async">
             <div class="cover-mark-foot">
               <p class="label">Strategy across every channel</p>
               <p class="cover-mark-line">Branding / Search<br>Content / Social</p>
@@ -78,12 +78,13 @@
         </div>
 
         <nav aria-label="Services">
+          <h2 class="visually-hidden">Services</h2>
           <ol class="cover-services">
             {% for pillar in services.pillars %}
               <li>
                 <a class="cover-service" href="/services/#{{ pillar.id }}">
                   <span class="cover-service-num">{{ pillar.number }}</span>
-                  <span class="cover-service-title">{{ pillar.title }}</span>
+                  <h3 class="cover-service-title">{{ pillar.title }}</h3>
                   <span class="cover-service-short">{{ pillar.short }}</span>
                   <span class="cover-service-arrow" aria-hidden="true">↗</span>
                 </a>
@@ -94,8 +95,8 @@
       </div>
     </main>
 
-    <div class="services-tape">
-      <div class="ticker">
+    <section class="services-tape" aria-label="Service themes">
+      <div class="ticker" aria-hidden="true">
         <div class="ticker-track">
           <div class="ticker-group">
             <span class="ticker-item">Brand strategy</span>
@@ -118,7 +119,7 @@
         </div>
       </div>
       <button class="ticker-toggle" type="button" data-ticker-toggle aria-pressed="false" hidden>Pause</button>
-    </div>
+    </section>
   </div>
 
   {% include "partials/start-menu.njk" %}

@@ -1,9 +1,10 @@
 ---
 layout: layouts/legal.njk
 pageIndex: "Legal / Terms"
-title: "Terms of Use"
-description: "The terms that apply to using the Advegen website."
+title: "Terms of use | Advegen"
+description: "The terms of using the Advegen website, including enquiries, intellectual property, liability, third-party links and governing law."
 updated: "2 December 2026"
+breadcrumbs: [{ name: "Home", url: "/" }, { name: "Terms" }]
 ---
 These terms apply to your use of `advegen.com`. By using the site you accept them. They do not replace any signed agreement for client work; where a contract exists, the contract governs.
 
@@ -47,4 +48,4 @@ We may update these terms. The date at the top of the page shows the current ver
 
 ## Contact
 
-Questions about these terms: **hello@advegen.com**.
+Questions about these terms: message us on WhatsApp at **+92 316 2821983**.

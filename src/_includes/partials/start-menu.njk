@@ -19,9 +19,7 @@
           <ul class="start-list">
             {% for item in group.items %}
               <li>
-                <a class="start-item" href="{{ item.url }}"
-                  {% if page.url == item.url %}aria-current="page"{% endif %}
-                  data-cursor-label="Open">
+                <a class="start-item" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>
                   <span class="start-item-icon" aria-hidden="true">{{ item.glyph }}</span>
                   <span class="start-item-text">
                     <span class="start-item-label">{{ item.label }}</span>
@@ -35,10 +33,15 @@
         </div>
       {% endfor %}
 
-      <div class="start-menu-foot">
-        <span class="start-foot-label">Advegen / 2026</span>
+    </div>
+
+    <div class="start-menu-foot">
+      <span class="start-foot-label">Advegen / 2026</span>
+      {% if site.emailIsPlaceholder %}
+        <a href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a>
+      {% else %}
         <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </div>
+      {% endif %}
     </div>
   </div>
 </dialog>

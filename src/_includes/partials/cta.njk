@@ -8,7 +8,11 @@
       <p>Share the business, the constraint and the timeline. We will reply with an honest view of fit and next steps.</p>
       <div class="cta-actions">
         <a class="btn" href="/contact/">Start a conversation</a>
-        <a class="link-arrow link-arrow--light" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {% if site.emailIsPlaceholder %}
+          <a class="link-arrow link-arrow--light" href="{{ site.whatsapp }}" rel="noopener">Message on WhatsApp</a>
+        {% else %}
+          <a class="link-arrow link-arrow--light" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {% endif %}
       </div>
     </div>
   </div>

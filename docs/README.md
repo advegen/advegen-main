@@ -47,9 +47,14 @@ Documentation for the current site. Intent and implementation notes for each pub
 
 ## Interaction layer
 
-- Page transitions, scroll-driven section reveals, press states and a custom pointer on fine-pointer devices.
-- All of it is disabled under `prefers-reduced-motion` and without JavaScript.
-- `.has-js` gates the Start menu and the pointer; the three-line menu and `<noscript>` nav remain.
+- Page transitions, scroll-driven section reveals, press states and short open/close motion on both menus. The pointer is the native one.
+- The scrollbar is styled with the brand hairline and thumb, and `scrollbar-gutter: stable` keeps it from appearing and disappearing between pages.
+- All motion is disabled under `prefers-reduced-motion` and without JavaScript. Browsers without `animation-timeline` get a small IntersectionObserver reveal instead.
+- `.has-js` gates the Start menu and motion; the three-line menu and `<noscript>` nav remain.
+
+## Deep audit
+
+[Deep audit and fix plan](audit/2026-12-03-deep-audit.md): 25 findings across speed, SEO, design, UI/UX, front end and backend, with a P0-P3 plan and the fixes applied.
 
 ## Rules that apply to every page
 

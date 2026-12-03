@@ -106,7 +106,7 @@ if (form) {
       form.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute("aria-invalid"));
     } catch {
       setStatus(
-        "The form could not be sent. Please email hello@advegen.com directly and we will pick it up from there.",
+        "The form could not be sent. Please use the WhatsApp or phone link on this page and we will pick it up from there.",
         "error"
       );
     } finally {

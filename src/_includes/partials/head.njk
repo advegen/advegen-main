@@ -1,6 +1,10 @@
 {% set pageTitle = title or site.name %}
 {% set pageDescription = description or site.description %}
 {% set canonical = siteUrl + page.url %}
+{% set ogSlug = page.url | replace("/", "") | replace(".html", "") %}
+{% if not ogSlug %}{% set ogSlug = "home" %}{% endif %}
+{% if ogSlug == "404" or ogSlug == "thanks" %}{% set ogSlug = "home" %}{% endif %}
+{% set ogImage = siteUrl + "/assets/img/og/" + ogSlug + ".png" %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ pageTitle }}</title>
@@ -14,14 +18,16 @@
 <meta property="og:title" content="{{ pageTitle }}">
 <meta property="og:description" content="{{ pageDescription }}">
 <meta property="og:url" content="{{ canonical }}">
-<meta property="og:image" content="{{ siteUrl }}/assets/img/og/advegen-og.png">
+<meta property="og:image" content="{{ ogImage }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ pageTitle }}">
 <meta property="og:locale" content="en">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ pageTitle }}">
 <meta name="twitter:description" content="{{ pageDescription }}">
-<meta name="twitter:image" content="{{ siteUrl }}/assets/img/og/advegen-og.png">
+<meta name="twitter:image" content="{{ ogImage }}">
+<meta name="twitter:image:alt" content="{{ pageTitle }}">
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; form-action 'self' https://api.web3forms.com; connect-src 'self' https://api.web3forms.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -61,10 +67,10 @@
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
-        "email": "{{ site.email }}",
+        {% if not site.emailIsPlaceholder %}"email": "{{ site.email }}",{% endif %}
         "telephone": "{{ site.phoneHref }}",
         "areaServed": "PK",
-        "availableLanguage": ["en", "ur"]
+        "availableLanguage": ["en"]
       }
     },
     {
@@ -78,3 +84,21 @@
   ]
 }
 </script>
+{% if breadcrumbs %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {% for crumb in breadcrumbs %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "name": "{{ crumb.name }}"{% if crumb.url %},
+      "item": "{{ siteUrl }}{{ crumb.url }}"{% endif %}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}

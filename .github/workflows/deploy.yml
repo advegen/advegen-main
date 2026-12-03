@@ -27,6 +27,9 @@ jobs:
       # Canonicals, sitemap and structured data need the public origin.
       # Set SITE_URL to https://advegen.com once the domain is live.
       SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      # Optional: enables the Web3Forms enquiry form. Without it the contact
+      # page falls back to WhatsApp and phone, so no dead form is published.
+      WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

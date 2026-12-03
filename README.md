@@ -43,8 +43,11 @@ Old routes (`/about/`, `/muhammad-ali/`, `/abdul-hadi/`, `/ali-nisar/`, `/index/
 - **No em dashes.** The brand guard fails the build if an em dash appears in the source.
 - **Research with provenance.** `/meet-advegen/#research` publishes framework counts drawn from Advegen's own Company Profile and Method documents. They are labelled as framework counts, not market statistics.
 - **Honest work page.** Emplowise is described as a product project in progress. No invented client names, metrics or testimonials.
-- **Accessible by construction.** Skip links, visible focus, reduced-motion handling, keyboard-operable menus, live form validation and a no-JS navigation fallback.
-- **Small screens first.** The layout holds at 320px without horizontal scroll, with 40px-plus touch targets and safe-area insets.
+- **Accessible by construction.** Skip links, visible focus, reduced-motion handling, keyboard-operable menus, live form validation and a no-JS navigation fallback. A full axe pass reports no violations on any public route.
+- **Native pointer.** No custom cursor layer: the operating system pointer is never hidden, so pointing stays precise.
+- **Stable scrollbar.** A styled, always-reserved scrollbar keeps the home screen and inner pages at the same content width.
+- **Per-page sharing.** Every public route has its own 1200x630 Open Graph card, plus `og:image:alt`.
+- **Small screens first.** The layout holds at 320px without horizontal scroll, with touch targets at 24px or more and safe-area insets.
 
 ## Stack
 
@@ -57,7 +60,7 @@ Old routes (`/about/`, `/muhammad-ali/`, `/abdul-hadi/`, `/ali-nisar/`, `/index/
 | CSS build | Lightning CSS (bundle + minify) |
 | Hosting | GitHub Pages via Actions |
 | Forms | Web3Forms (free tier) |
-| CMS | Decap CMS at `/admin` (needs an OAuth proxy) |
+| CMS | Decap CMS, local or opt-in via `CMS_ENABLED` (needs an OAuth proxy) |
 
 No client framework, no Tailwind, no animation library.
 
@@ -78,6 +81,7 @@ Node 20+ required (CI uses 22).
 | `npm run build` | Clean, render Eleventy, bundle CSS and TS |
 | `npm run build:site` | Eleventy only |
 | `npm run build:assets` | CSS and TS only |
+| `npm run build:og` | Regenerate the nine Open Graph cards (needs Chrome) |
 | `npm run check:brand` | Fails if a banned brand value or an em dash appears in `src/` |
 | `npm run check:html` | `html-validate` over `_site` |
 | `npm run check` | Brand guard, build, HTML validation |
@@ -133,6 +137,10 @@ scripts/                   asset pipeline and brand guard
 - [Backup, restore and deployment](docs/operations/backup.md): private mirrors, release snapshots and Pages setup.
 - [ADR-0008: Start-screen UI](docs/adr/0008-start-screen-ui.md) · [ADR-0009: Editorial cover home](docs/adr/0009-editorial-cover-home.md)
 
+## Deep audit
+
+The December 2026 deep audit lists every defect found after the first pass, the evidence, and what this build fixed: [docs/audit/2026-12-03-deep-audit.md](docs/audit/2026-12-03-deep-audit.md).
+
 ## Deployment
 
 **Live preview:** <https://advegen.github.io/advegen-main/>
@@ -146,6 +154,8 @@ The build uses a path prefix while the site is on the project URL. `SITE_URL` su
 | `PATH_PREFIX` | `/advegen-main/` | `/` |
 | `SITE_URL` | `https://advegen.github.io/advegen-main` | `https://advegen.com` |
 
+Set `WEB3FORMS_ACCESS_KEY` as a repository secret in the deploy mirror to switch the contact form on. Without it, the contact page shows WhatsApp and phone instead of a form that cannot submit. `/admin` is only published when `CMS_ENABLED=true`; it commits to the source repository while Pages builds from the mirror, so the CMS remains a local editing tool until the mirror is automated.
+
 Then add `CNAME` and enable **Enforce HTTPS**.
 
 ## Backups
@@ -156,8 +166,8 @@ Then add `CNAME` and enable **Enforce HTTPS**.
 
 ## Before going live
 
-1. **Form key.** Replace `REPLACE_WITH_WEB3FORMS_ACCESS_KEY` in `src/_data/site.json` with a real Web3Forms access key.
-2. **Email.** `hello@advegen.com` is used across the site but is not provisioned yet.
+1. **Form key.** Add a `WEB3FORMS_ACCESS_KEY` repository secret, or replace the placeholder in `src/_data/site.json`. Until a key exists, the form is replaced by direct WhatsApp and phone links.
+2. **Email.** `hello@advegen.com` is not provisioned yet. While `site.emailIsPlaceholder` is `true`, no template prints or links it; WhatsApp and phone carry the contact path. Set it to `false` once the mailbox exists.
 3. **Domain.** Add a `CNAME` file containing `advegen.com`, set `PATH_PREFIX=/` and `SITE_URL=https://advegen.com`, then enable Enforce HTTPS.
 4. **CMS.** Deploy a small OAuth proxy and set `base_url` in `src/admin/config.yml`.
 5. **Analytics.** If used, set `analytics.enabled` and `analytics.src`, then add the provider to the CSP.
@@ -165,7 +175,7 @@ Then add `CNAME` and enable **Enforce HTTPS**.
 
 ## Editing content
 
-Projects and research counts are edited through `/admin` once the OAuth proxy is configured, or directly in `src/_data/work.json` and `src/_data/research.json`. Page copy lives in the Nunjucks sources under `src/`.
+Projects and research counts are edited directly in `src/_data/work.json` and `src/_data/research.json`. `/admin` is a local tool by default: it writes to the SHA-256 source repository, while Pages deploys from the SHA-1 mirror. Page copy lives in the Nunjucks sources under `src/`.
 
 ## Fonts
 

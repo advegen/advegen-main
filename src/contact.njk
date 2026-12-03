@@ -2,9 +2,12 @@
 layout: layouts/base.njk
 pageIndex: "07 / Contact"
 title: "Contact: start a project | Advegen"
-description: "Tell Advegen about the business, the constraint and the timeline. Choose an intent: hire the studio, a brand collaboration, the Brandvegen cohort or an agency partnership."
+description: "Tell Advegen about the business, the constraint and the timeline. Choose an intent: hire the studio, a collaboration, the Brandvegen cohort or a partnership."
 ogType: website
+breadcrumbs: [{ name: "Home", url: "/" }, { name: "Contact" }]
 ---
+{% set accessKey = web3forms.accessKey or site.form.accessKey %}
+{% set formReady = accessKey and "REPLACE" not in accessKey %}
 <section class="page-intro">
   <div class="container">
     <nav aria-label="Breadcrumb">
@@ -21,11 +24,13 @@ ogType: website
 
 <section class="section">
   <div class="container contact-layout">
-    <aside class="contact-aside">
+    <div class="contact-aside">
       <p class="label">Direct</p>
       <dl class="contact-list">
-        <dt>Email</dt>
-        <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+        {% if not site.emailIsPlaceholder %}
+          <dt>Email</dt>
+          <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+        {% endif %}
         <dt>Phone / WhatsApp</dt>
         <dd><a href="https://wa.me/923162821983" rel="noopener">{{ site.phone }}</a></dd>
         <dt>LinkedIn</dt>
@@ -56,14 +61,15 @@ ogType: website
           <p class="desc">A conversation about the business, scope and timeline.</p>
         </li>
       </ol>
-    </aside>
+    </div>
 
+{% if formReady %}
     <div class="form-panel">
       <h2>Project enquiry</h2>
       <p>Fields marked required. Your details are sent to our form provider and then to our inbox. See the <a href="/privacy/">privacy policy</a>.</p>
 
-      <form class="form" id="contact-form" method="post" action="{{ site.form.endpoint }}">
-        <input type="hidden" name="access_key" value="{{ site.form.accessKey }}">
+      <form class="form" id="contact-form" method="post" action="{{ web3forms.endpoint }}">
+        <input type="hidden" name="access_key" value="{{ accessKey }}">
         <input type="hidden" name="subject" value="Advegen website enquiry">
         <input type="hidden" name="from_name" value="Advegen website">
         <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" aria-hidden="true">
@@ -163,5 +169,16 @@ ogType: website
         </noscript>
       </form>
     </div>
+{% else %}
+    <div class="form-panel">
+      <h2>Project enquiry</h2>
+      <p>The enquiry form is being connected. Until then, WhatsApp is the fastest route and we reply to fit enquiries within two working days.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ site.whatsapp }}" rel="noopener">Message on WhatsApp</a>
+        <a class="link-arrow" href="tel:{{ site.phoneHref }}">Call {{ site.phone }}</a>
+      </div>
+      <p class="notice mt-4">No details are collected through this page until the form is enabled. The <a href="/privacy/">privacy policy</a> still applies to messages you send directly.</p>
+    </div>
+{% endif %}
   </div>
 </section>

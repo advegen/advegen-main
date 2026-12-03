@@ -6,12 +6,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/img": "assets/img" });
   eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "assets/fonts" });
   eleventyConfig.addPassthroughCopy({ "src/assets/ico": "assets/ico" });
-  eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
+  if (process.env.CMS_ENABLED === "true") {
+    eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
+  }
+
+  eleventyConfig.ignores.add("src/admin/**");
 
   eleventyConfig.addWatchTarget("src/assets/css/");
   eleventyConfig.addWatchTarget("src/assets/ts/");
 
   eleventyConfig.addFilter("dateISO", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("buildDate", () => new Date().toISOString().slice(0, 10));
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
   eleventyConfig.addFilter("absolute", (path, base) =>
     new URL(path, base).toString()

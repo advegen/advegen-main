@@ -27,9 +27,9 @@ The target URL is written with the `url` filter omitted on purpose: `HtmlBasePlu
 
 `/404.html` is a single-page apology with the three-line menu and a way home.
 
-## Admin
+## Admin (opt-in)
 
-Decap CMS at `/admin/`. It edits `src/_data/work.json` and `src/_data/research.json` as file collections. A small OAuth proxy is required before it can write.
+Decap CMS lives in `src/admin/`. It edits `src/_data/work.json` and `src/_data/research.json` as file collections. It is **not built by default**: `eleventy.config.js` ignores `src/admin/**` and only copies it to `/admin/` when `CMS_ENABLED=true`. Even then, a small OAuth proxy is required before it can write, and editing a local file cannot reach the GitHub Pages deploy, which comes from the separate `advegen/advegen-main` mirror. Treat `/admin/` as an authoring convenience for local work, not a live editing surface.
 
 ## Machine surfaces
 

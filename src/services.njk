@@ -1,9 +1,10 @@
 ---
 layout: layouts/base.njk
 pageIndex: "04 / Services"
-title: "Services: branding, SEO, AEO/GEO, content and omnichannel | Advegen"
-description: "Branding, SEO, AEO and GEO, content and omnichannel marketing, with strategy across every channel. See the problem, the work, the deliverables and the outcome for each."
+title: "Services: branding, SEO, AEO/GEO and content | Advegen"
+description: "Branding, SEO, AEO and GEO, content and omnichannel marketing, with strategy across every channel. See the work, deliverables and outcome for each."
 ogType: website
+breadcrumbs: [{ name: "Home", url: "/" }, { name: "Services" }]
 ---
 {% block head %}
 <script type="application/ld+json">
@@ -48,6 +49,17 @@ ogType: website
   </div>
 </section>
 
+<nav class="service-index" aria-label="Services on this page">
+  <div class="container service-index-inner">
+    <span class="service-index-label">On this page</span>
+    <ul>
+      {% for p in services.pillars %}
+        <li><a href="#{{ p.id }}">{{ p.number }} {{ p.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
+
 <section class="section section--tree" id="tree" aria-labelledby="tree-title">
   <div class="container">
     <div class="tree-head">
@@ -66,18 +78,15 @@ ogType: website
       <ul class="tree-branches">
         {% for b in services.tree.root.branches %}
           <li class="tree-branch">
-            <details open>
-              <summary>
-                <span class="tree-branch-title"><a href="{{ b.href }}">{{ b.title }}</a></span>
-                <span class="tree-branch-note">{{ b.summary }}</span>
-                <span class="tree-toggle" aria-hidden="true"></span>
-              </summary>
-              <ul class="tree-leaves">
-                {% for leaf in b.leaves %}
-                  <li>{{ leaf }}</li>
-                {% endfor %}
-              </ul>
-            </details>
+            <div class="tree-branch-head">
+              <h4 class="tree-branch-title"><a href="{{ b.href }}">{{ b.title }}</a></h4>
+              <p class="tree-branch-note">{{ b.summary }}</p>
+            </div>
+            <ul class="tree-leaves">
+              {% for leaf in b.leaves %}
+                <li>{{ leaf }}</li>
+              {% endfor %}
+            </ul>
           </li>
         {% endfor %}
       </ul>
@@ -94,17 +103,14 @@ ogType: website
           <ul class="tree-branches">
             {% for b in t.branches %}
               <li class="tree-branch">
-                <details open>
-                  <summary>
-                    <span class="tree-branch-title">{{ b.title }}</span>
-                    <span class="tree-toggle" aria-hidden="true"></span>
-                  </summary>
-                  <ul class="tree-leaves">
-                    {% for leaf in b.leaves %}
-                      <li>{{ leaf }}</li>
-                    {% endfor %}
-                  </ul>
-                </details>
+                <div class="tree-branch-head">
+                  <h4 class="tree-branch-title">{{ b.title }}</h4>
+                </div>
+                <ul class="tree-leaves">
+                  {% for leaf in b.leaves %}
+                    <li>{{ leaf }}</li>
+                  {% endfor %}
+                </ul>
               </li>
             {% endfor %}
           </ul>

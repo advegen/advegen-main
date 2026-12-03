@@ -140,7 +140,8 @@
      Start screen: full-viewport home frame
      ========================================================================== */
   .start-body {
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: scroll;
   }
 
   body.drawer-open,
@@ -488,6 +489,7 @@
   }
 
   .cover-service-title {
+    margin: 0;
     font-family: var(--font-display);
     font-size: clamp(1rem, 1.05vw, 1.125rem);
     font-weight: 700;
@@ -741,6 +743,7 @@
   }
 
   .site-menu-contact {
+    padding-block: 0.4rem;
     color: var(--white);
     font-size: 0.625rem;
     font-weight: 600;
@@ -774,6 +777,8 @@
     display: grid;
     grid-template-columns: 1.6rem minmax(0, 1fr);
     gap: 0.45rem;
+    min-height: 40px;
+    align-content: center;
     padding: 0.42rem 0.3rem;
     color: var(--text);
     text-decoration: none;
@@ -836,6 +841,7 @@
   }
 
   .site-menu-foot a {
+    padding-block: 0.35rem;
     color: var(--accent-ink);
   }
 
@@ -871,7 +877,19 @@
     border-color: var(--white) var(--ink-40) var(--ink-40) var(--white);
     background: var(--surface);
     color: var(--text);
+    opacity: 0;
+    translate: 0 -6px;
     overflow: hidden;
+    transition:
+      opacity 140ms var(--ease),
+      translate 140ms var(--ease-out),
+      display 140ms allow-discrete,
+      overlay 140ms allow-discrete;
+  }
+
+  .start-menu[open] {
+    opacity: 1;
+    translate: 0 0;
   }
 
   .start-menu:not([open]) {
@@ -885,6 +903,8 @@
     bottom: auto;
     left: auto;
     z-index: 120;
+    display: flex;
+    flex-direction: column;
   }
 
   .start-body .start-menu[open] {
@@ -932,8 +952,8 @@
   .start-close {
     display: grid;
     place-items: center;
-    width: 1.15rem;
-    height: 1rem;
+    width: 1.5rem;
+    height: 1.5rem;
     padding: 0;
     background: var(--surface);
     color: var(--text);
@@ -947,12 +967,15 @@
 
   .start-shell {
     display: grid;
+    flex: 1 1 auto;
     grid-template-columns: 1.65rem minmax(0, 1fr);
-    max-height: calc(100dvh - var(--topbar) - 2.5rem);
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
   }
 
   .start-menu-rail {
     display: flex;
+    grid-row: 1 / -1;
     align-items: flex-end;
     justify-content: center;
     padding-block: 0.6rem;
@@ -971,6 +994,8 @@
   }
 
   .start-menu-main {
+    grid-column: 2;
+    grid-row: 1;
     min-height: 0;
     overflow: auto;
     background: var(--surface);
@@ -1094,6 +1119,8 @@
 
   .start-menu-foot {
     display: flex;
+    grid-column: 2;
+    grid-row: 2;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
@@ -1104,6 +1131,7 @@
   }
 
   .start-menu-foot a {
+    padding-block: 0.35rem;
     color: var(--accent-ink);
   }
 
@@ -1125,10 +1153,6 @@
       max-height: calc(100dvh - var(--topbar) - env(safe-area-inset-top, 0px) - 1rem);
     }
 
-    .start-shell {
-      max-height: calc(100dvh - var(--topbar) - env(safe-area-inset-top, 0px) - 2.5rem);
-    }
-
     .tidbit-tape .site-menu {
       display: none;
     }
@@ -1138,6 +1162,37 @@
      Motion
      ========================================================================== */
   @media (prefers-reduced-motion: no-preference) {
+    .start-menu[open] {
+      animation: dialog-in 140ms var(--ease-out) both;
+    }
+
+    @keyframes dialog-in {
+      from {
+        opacity: 0;
+        translate: 0 -6px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .site-menu[open] .site-menu-panel {
+      transform-origin: top right;
+      animation: menu-drop 140ms var(--ease-out) both;
+    }
+
+    @keyframes menu-drop {
+      from {
+        opacity: 0;
+        translate: 0 -4px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
     .start-screen.is-intro .start-rail {
       animation: rail-in 420ms var(--ease) both;
     }

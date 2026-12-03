@@ -1,9 +1,10 @@
 ---
 layout: layouts/legal.njk
 pageIndex: "Legal / Privacy"
-title: "Privacy Policy"
-description: "How Advegen collects, uses and stores information submitted through this website."
+title: "Privacy policy | Advegen"
+description: "How Advegen handles the information you send through this site, who processes it, how long it is kept and how to ask for a copy or deletion."
 updated: "2 December 2026"
+breadcrumbs: [{ name: "Home", url: "/" }, { name: "Privacy" }]
 ---
 Advegen ("we", "us") operates `advegen.com`. This page explains what we collect, why, and how to ask us to delete it.
 
@@ -29,7 +30,7 @@ Enquiry emails are kept for as long as needed to handle the conversation and any
 
 ## Your choices
 
-You can ask us to access, correct or delete the information you sent by emailing **hello@advegen.com**. Include the email address you used so we can find the enquiry.
+You can ask us to access, correct or delete the information you sent by messaging us on WhatsApp at **+92 316 2821983**. Include the email address you used so we can find the enquiry.
 
 ## Security
 
@@ -45,4 +46,4 @@ If this policy changes materially, the updated date at the top of the page will 
 
 ## Contact
 
-Questions about this policy: **hello@advegen.com**.
+Questions about this policy: message us on WhatsApp at **+92 316 2821983**.

@@ -24,13 +24,13 @@
 
 | Area | Gap | Consequence |
 |---|---|---|
-| Launch | Web3Forms key is a placeholder; `hello@advegen.com` is unprovisioned; custom domain is not connected; Decap CMS has no OAuth proxy. | Forms fail, email is dead, the site lives on a preview URL, `/admin` cannot authenticate. |
+| Launch | Web3Forms key and `hello@advegen.com` are unprovisioned; custom domain is not connected; Decap CMS is opt-in and cannot reach the deploy. | The site now degrades honestly (WhatsApp/phone fallback, no dead email, no `/admin`), but enquiries, email and the real domain still need provisioning. |
 | Proof | No client case studies with permission; Work shows only Advegen's own projects. | A prospect cannot judge delivery quality or outcomes. |
-| Service depth | All five services are anchors on one page. | Weak search-intent matching; no per-service metadata, schema or share image. |
+| Service depth | All five services are anchors on one page, now with a sticky on-page index. | Weak search-intent matching; no per-service metadata, schema or share image. |
 | IA ambiguity | Brandvegen has no route; “Brands enhanced by Advegen” and “On-going projects” share one anchor. | The Start menu promises destinations the site cannot yet prove. |
 | Measurement | GoatCounter is installed but disabled. | No baseline for enquiries, conversion or content decisions. |
 | Editorial | The Brand Breakdown series is referenced but `/resources/` does not exist; `llms.txt` mentions editorial. | A claim without a surface. |
-| Interaction | Phase 3 orb and Phase 4 3D accents are specified, not shipped. | The site reads strong but still mostly static. |
+| Interaction | Phase 3 orb and Phase 4 3D accents are specified, not shipped; the custom pointer was removed in favour of the native one, with short menu motion and scroll reveals kept. | The site reads strong but still mostly static. |
 | Quality gate | CI has no axe/Lighthouse smoke test. | Accessibility and performance regressions are found manually. |
 | Operations | Backups are manual; repository descriptions are empty; four public repos are empty shells. | Recovery and organisation legibility depend on memory. |
 
@@ -42,10 +42,10 @@
 
 | ID | Outcome | Actions | Acceptance |
 |---|---|---|---|
-| L-01 | Working enquiries | Create the Web3Forms key, restrict it to the production domain, replace `site.form.accessKey`, test success, validation failure, provider failure and no-JS submission. | A real submission arrives by email; the fallback path is visible. |
-| L-02 | Live mailbox | Provision `hello@advegen.com` (or change `site.email` everywhere), test send/receive and SPF/DKIM/DMARC. | No placeholder address remains in pages, schema or docs. |
+| L-01 | Working enquiries | Create the Web3Forms key, add it as the `WEB3FORMS_ACCESS_KEY` repository secret, restrict it to the production domain, then test success, validation failure, provider failure and no-JS submission. The form is already gated: without a key, contact shows a WhatsApp and phone panel instead of a dead form. | A real submission arrives by email; the fallback path is visible. |
+| L-02 | Live mailbox | Provision `hello@advegen.com` (or change `site.email` everywhere), test send/receive and SPF/DKIM/DMARC. Until then `emailIsPlaceholder` hides every email link and shows WhatsApp instead. | No placeholder address remains in pages, schema or docs. |
 | L-03 | Custom domain | Add `CNAME`, set `PATH_PREFIX=/`, set `SITE_URL=https://advegen.com`, enable Enforce HTTPS, keep the Pages URL as an alias. | `https://advegen.com` serves the site; canonicals, sitemap and OG URLs match. |
-| L-04 | CMS decision | Either deploy an OAuth proxy and set `base_url`, or remove `/admin` from the public build until it is usable. | `/admin` authenticates or is absent; no half-working surface ships. |
+| L-04 | CMS decision | Keep `/admin` opt-in behind `CMS_ENABLED` (already the default), or deploy an OAuth proxy and a write path that can reach the `advegen-main` mirror. | `/admin` authenticates and can publish, or stays absent by default; no half-working surface ships. |
 | L-05 | Launch checklist | Turn `docs/operations/backup.md` into a checked launch runbook: DNS, TLS, forms, analytics, 404, redirects, sitemap, robots, `llms.txt`. | A second person can execute the launch from the document alone. |
 
 ### C: Content and proof

@@ -5,6 +5,8 @@ A deep pass on why the site reads as static, how the requested two navigation la
 This document is an analysis and a build plan. It is not a claim that everything described is already shipped. Phase 1 is implemented and verified; later phases have acceptance criteria and dependencies.
 
 > **December 2026 update:** The two dialogs described here were replaced. The Index drawer was removed in favour of a three-line `<details>` menu, and Start was rebuilt as a compact Windows 98 popover. References to "Index" below describe the earlier model. The current navigation is documented in [navigation-audit.md](navigation-audit.md) and [ui-spec-integration.md](ui-spec-integration.md). The orb and 3D phases remain unshipped roadmap items.
+>
+> **Superseded: the custom pointer.** The ring/dot/label cursor described in §6 was removed after a direct complaint that it was annoying. The site now uses the native pointer on every device, including fine pointers. Short open/close motion was added to both menus instead (140 ms fade plus 6 px rise on Start, 4 px drop on the three-line panel), and the scrollbar is styled and gutter-stable. Everything else in the motion system (view transitions, scroll-driven reveals, press states, reduced-motion branch) still holds. Later sections that describe the custom pointer are retained as history, not as the shipped state.
 
 ---
 
@@ -123,9 +125,11 @@ Sections use CSS scroll-driven animation (`animation-timeline: view()`) with a s
 
 ---
 
-## 6. Pointer system
+## 6. Pointer system (superseded)
 
-The pointer is a state machine, not a decoration.
+The ring/dot/label pointer described in this section shipped in Phase 1 and was later **removed**. It was reported as annoying, and the native pointer reads better on a document site. The section is kept as a record of what was tried and why the removal was the right call.
+
+The current pointer is the operating system default everywhere. Link targets keep their hover colour and 1 px press state. Nothing hides or re-parents the cursor.
 
 | State | Trigger | Visual | Why |
 |---|---|---|---|
@@ -249,7 +253,7 @@ The manifest is present and path-aware (`start_url` follows `PATH_PREFIX`). It m
 | LCP (4G, mid mobile) | < 2.0 s | Fonts preloaded, no hero image dependency |
 | CLS | < 0.02 | No dimension-less media; safe-area padding uses fixed rows |
 | Long tasks | None on load | No framework, no hydration |
-| Cursor frame | 60 fps, transform only | One rAF loop, stops when idle |
+| Long tasks | None on load | No framework, no hydration; the removed cursor loop no longer runs |
 | 3D addition | ≤ 120 KB gzip, lazy | Not shipped |
 | Contrast | AA for all text | Dark tokens already 5:1+; menu uses white on deep |
 
@@ -292,7 +296,7 @@ Non-negotiables: no scroll hijacking, no autoplay video, no custom cursor on tou
 - No animation library. The whole interaction layer is ~6.6 KB minified.
 - No scroll hijacking or pinned sections.
 - No loading overlay or page-transition curtain.
-- No custom cursor on touch devices.
+- No custom cursor anywhere; the native pointer is used on touch and fine pointers alike.
 - No WebGL before the hierarchy is readable.
 - No new content pages for Start destinations that have no verified content.
 - No gradients, shadows, glass or glow, per the Brand Kit and brand guard.
@@ -305,8 +309,8 @@ Non-negotiables: no scroll hijacking, no autoplay video, no custom cursor on tou
 - `npm run check:brand`: pass, no banned values.
 - `npm run build`: 15 HTML routes, manifest and assets written.
 - `npx html-validate "_site/**/*.html"`: pass.
-- Start menu: open, close, switch to Index and back, Escape, focus trap, scroll lock, cursor re-parenting: verified in headless Chrome.
-- Mouse: default, target label, press and navigation states captured at 1440; ring visible on white, dark and deep-purple surfaces.
+- Start menu: open, close, switch to Index and back, Escape, focus trap, scroll lock, footer visible at 320x568, 360x640 and 390x667: verified in headless Chrome.
+- Pointer: native cursor restored at 1440; the removed ring/dot/label is absent from the DOM.
 - Widths: 1440, 1200, 1024, 768, 390 and 320; no horizontal overflow; top bar CTA hides below 900 px.
 - No JS: Start/Index buttons hidden, `<noscript>` site nav and home links present.
 - Reduced motion: menu stagger, view transition and scroll rise disabled; ticker stops.

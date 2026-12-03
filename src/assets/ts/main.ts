@@ -19,124 +19,6 @@ if (servicesTape && tickerToggle) {
 }
 
 // ---------------------------------------------------------------------------
-// Custom pointer: constructed only for fine pointers, moved into dialogs so
-// it stays above the top layer while a menu is open.
-// ---------------------------------------------------------------------------
-const cursor = document.createElement("div");
-cursor.className = "cursor";
-cursor.setAttribute("aria-hidden", "true");
-cursor.innerHTML =
-  '<span class="cursor-ring"></span><span class="cursor-dot"></span><span class="cursor-label"></span>';
-document.body.appendChild(cursor);
-
-const cursorLabel = cursor.querySelector<HTMLElement>(".cursor-label");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-const placeCursor = (host?: HTMLElement) => {
-  (host ?? document.body).appendChild(cursor);
-};
-
-{
-  let x = window.innerWidth / 2;
-  let y = window.innerHeight / 2;
-  let renderedX = x;
-  let renderedY = y;
-  let visible = false;
-  let frame = 0;
-
-  const render = () => {
-    const ease = reducedMotion.matches ? 1 : 0.22;
-    renderedX += (x - renderedX) * ease;
-    renderedY += (y - renderedY) * ease;
-    cursor.style.transform = `translate3d(${renderedX}px, ${renderedY}px, 0)`;
-
-    if (Math.abs(x - renderedX) > 0.15 || Math.abs(y - renderedY) > 0.15) {
-      frame = window.requestAnimationFrame(render);
-    } else {
-      frame = 0;
-    }
-  };
-
-  const schedule = () => {
-    if (!frame) frame = window.requestAnimationFrame(render);
-  };
-
-  const show = (event: PointerEvent) => {
-    if (!visible) {
-      renderedX = event.clientX;
-      renderedY = event.clientY;
-      visible = true;
-      cursor.classList.add("is-visible");
-      document.documentElement.classList.add("has-custom-cursor");
-    }
-    x = event.clientX;
-    y = event.clientY;
-    schedule();
-  };
-
-  const hide = () => {
-    visible = false;
-    cursor.classList.remove("is-visible", "is-target", "is-press", "is-nav");
-    document.documentElement.classList.remove("has-custom-cursor");
-  };
-
-  document.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "mouse" || event.pointerType === "pen") show(event);
-  });
-
-  document.addEventListener("pointerout", (event) => {
-    if (!event.relatedTarget) hide();
-  });
-
-  document.addEventListener("pointerover", (event) => {
-    const target = event.target as HTMLElement | null;
-    if (!target) return;
-
-    const field = target.closest("input, textarea, select");
-    cursor.classList.toggle("is-field", Boolean(field));
-
-    if (field) {
-      cursor.classList.remove("is-target");
-      if (cursorLabel) cursorLabel.textContent = "";
-      return;
-    }
-
-    const hit = target.closest<HTMLElement>("a, button, summary, label, [data-cursor]");
-    if (!hit) {
-      cursor.classList.remove("is-target");
-      if (cursorLabel) cursorLabel.textContent = "";
-      return;
-    }
-
-    if (cursorLabel) {
-      cursorLabel.textContent =
-        hit.dataset.cursorLabel || (hit.tagName === "BUTTON" ? "Select" : "Open");
-    }
-    cursor.classList.add("is-target");
-  });
-
-  document.addEventListener("pointerdown", () => {
-    if (visible) cursor.classList.add("is-press");
-  });
-
-  const releasePress = () => {
-    window.setTimeout(() => cursor.classList.remove("is-press"), 140);
-  };
-
-  document.addEventListener("pointerup", releasePress);
-  document.addEventListener("pointercancel", releasePress);
-
-  document.addEventListener("click", (event) => {
-    const target = event.target as HTMLElement | null;
-    if (!target?.closest("a[href]")) return;
-    cursor.classList.add("is-nav");
-    window.setTimeout(() => cursor.classList.remove("is-nav"), 360);
-  });
-
-  window.addEventListener("blur", hide);
-}
-
-// ---------------------------------------------------------------------------
 // Dialog: the compact Start menu
 // ---------------------------------------------------------------------------
 type DialogController = {
@@ -196,7 +78,6 @@ const bindDialog = (
     document.querySelectorAll<HTMLDetailsElement>("[data-site-menu][open]").forEach((menu) => {
       menu.open = false;
     });
-    placeCursor(dialog);
   };
 
   const close = (restoreFocus = true) => {
@@ -270,7 +151,6 @@ const bindDialog = (
 
   dialog.addEventListener("close", () => {
     document.body.classList.remove("dialog-open");
-    placeCursor();
 
     const target = returnFocus;
     const restore = !suppressReturn;
@@ -345,7 +225,6 @@ window.addEventListener("pageshow", (event) => {
   });
   closeSiteMenus();
   document.body.classList.remove("dialog-open");
-  placeCursor();
 });
 
 // ---------------------------------------------------------------------------
@@ -383,6 +262,47 @@ if (startScreen && !window.matchMedia("(prefers-reduced-motion: reduce)").matche
       window.sessionStorage.setItem("advegen-intro", "1");
     } catch {
       // Storage can be unavailable; the intro simply replays.
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Scroll reveal fallback for browsers without animation-timeline
+// ---------------------------------------------------------------------------
+const supportsScrollTimeline =
+  typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (
+  !supportsScrollTimeline &&
+  !prefersReducedMotion.matches &&
+  "IntersectionObserver" in window
+) {
+  const containers = Array.from(
+    document.querySelectorAll<HTMLElement>("main > .section > .container")
+  );
+
+  if (containers.length) {
+    document.documentElement.classList.add("reveal-js");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -5% 0px", threshold: 0.08 }
+    );
+
+    for (const container of containers) {
+      if (container.getBoundingClientRect().top < window.innerHeight) {
+        container.classList.add("is-revealed");
+      } else {
+        observer.observe(container);
+      }
     }
   }
 }

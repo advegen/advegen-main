@@ -21,7 +21,9 @@
         <h2 id="footer-contact-title">Contact</h2>
         <nav aria-labelledby="footer-contact-title">
           <ul>
-            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            {% if not site.emailIsPlaceholder %}
+              <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            {% endif %}
             <li><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></li>
             <li><a href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a></li>
             {% for s in site.socials %}

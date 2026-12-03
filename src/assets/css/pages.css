@@ -1,4 +1,69 @@
 @layer pages {
+  /* ---------- Service index ---------- */
+  .service-index {
+    position: sticky;
+    top: 4.5rem;
+    z-index: 40;
+    background: var(--surface);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .service-index-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-block: 0.45rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .service-index-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-index-label {
+    flex: 0 0 auto;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-40);
+  }
+
+  .service-index ul {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service-index a {
+    display: inline-block;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-1) var(--ease),
+      color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease);
+  }
+
+  .service-index a:hover,
+  .service-index a:focus-visible {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: var(--white);
+  }
+
+  section[id] {
+    scroll-margin-top: 8.5rem;
+  }
+
   /* ---------- Page intro ---------- */
   .page-intro {
     padding-block: clamp(3rem, 7vw, 5.5rem) var(--s-6);
@@ -228,33 +293,14 @@
     background: var(--surface);
   }
 
-  .tree-branch details {
-    height: 100%;
-  }
-
-  .tree-branch summary {
+  .tree-branch-head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 1rem;
-    gap: 0.2rem 0.75rem;
+    gap: 0.2rem;
     padding: var(--s-3);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .tree-branch summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .tree-branch summary:hover {
-    background: var(--surface-soft);
-  }
-
-  .tree-branch summary:focus-visible {
-    outline: 2px solid var(--accent-ink);
-    outline-offset: -2px;
   }
 
   .tree-branch-title {
+    margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.125rem;
@@ -270,40 +316,16 @@
     text-underline-offset: 0.22em;
   }
 
+  .tree-branch-title a:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
   .tree-branch-note {
-    grid-column: 1;
+    margin: 0;
     color: var(--ink-60);
     font-size: 0.875rem;
     line-height: 1.45;
-  }
-
-  .tree-toggle {
-    grid-column: 2;
-    grid-row: 1;
-    position: relative;
-    width: 1rem;
-    height: 1rem;
-    margin-block-start: 0.25rem;
-  }
-
-  .tree-toggle::before,
-  .tree-toggle::after {
-    content: "";
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 0;
-    width: 1rem;
-    height: 1px;
-    background: var(--accent-ink);
-  }
-
-  .tree-toggle::after {
-    transform: rotate(90deg);
-    transition: transform var(--dur-2) var(--ease-out);
-  }
-
-  .tree-branch details[open] .tree-toggle::after {
-    transform: rotate(0deg);
   }
 
   .tree-leaves {

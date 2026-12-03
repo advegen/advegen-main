@@ -1,10 +1,26 @@
 ---
 layout: layouts/base.njk
 pageIndex: "06 / Brandvegen"
-title: "Brandvegen: a cohort for brand managers and marketers"
+title: "Brandvegen: a brand marketing cohort | Advegen"
 description: "Brandvegen is Advegen's cohort for people who want to become brand managers, brand strategists or brand marketers, or learn brand marketing from the ground up."
 ogType: website
+breadcrumbs: [{ name: "Home", url: "/" }, { name: "Work", url: "/work/" }, { name: "Brandvegen" }]
 ---
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Brandvegen",
+  "description": "A practical cohort for people who want to become brand managers, brand strategists or brand marketers, built on the Advegen Method.",
+  "url": "{{ siteUrl }}/brandvegen/",
+  "provider": { "@id": "{{ siteUrl }}/#organization" },
+  "inLanguage": "en",
+  "courseMode": "online",
+  "educationalLevel": "Professional"
+}
+</script>
+{% endblock %}
 <section class="page-intro">
   <div class="container">
     <nav aria-label="Breadcrumb">
