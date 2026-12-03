@@ -140,12 +140,12 @@
      Start screen: full-viewport home frame
      ========================================================================== */
   .start-body {
-    overflow-x: hidden;
-    overflow-y: scroll;
+    overflow: visible;
   }
 
   body.drawer-open,
-  body.dialog-open {
+  body.dialog-open,
+  body.menu-open {
     overflow: hidden;
   }
 
@@ -153,9 +153,10 @@
     display: grid;
     grid-template-columns: var(--start-rail) minmax(0, 1fr);
     grid-template-rows: var(--tape-top) minmax(0, 1fr) var(--tape-bottom);
-    height: 100dvh;
+    min-height: 100dvh;
+    height: auto;
     width: 100%;
-    overflow: hidden;
+    overflow: visible;
     background: var(--surface);
   }
 
@@ -291,7 +292,7 @@
     padding: 0;
     text-align: left;
     background: var(--surface);
-    overflow: auto;
+    overflow: visible;
   }
 
   .cover {
@@ -714,134 +715,168 @@
     background: currentColor;
   }
 
+  /* Full-screen menu. It starts below the bar so the trigger stays visible
+     and clickable, including with no JavaScript. */
   .site-menu-panel {
-    position: absolute;
-    top: calc(100% + 0.55rem);
-    right: 0;
-    z-index: 80;
-    width: min(21rem, calc(100vw - 2rem));
+    position: fixed;
+    inset: 0;
+    top: var(--topbar);
+    z-index: 45;
+    width: auto;
     background: var(--surface);
-    border: 2px solid;
-    border-color: var(--white) var(--ink-40) var(--ink-40) var(--white);
-    outline: 1px solid var(--border-strong);
+    border: 0;
+    outline: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
-  .site-menu-head {
+  .start-body .site-menu-panel {
+    top: var(--tape-top);
+  }
+
+  .site-menu-full {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    max-width: 96rem;
+    min-height: 100%;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter) clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .site-menu-full-head {
+    display: flex;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.55rem 0.75rem;
-    background: var(--purple);
-    color: var(--white);
+    padding-block-end: clamp(1rem, 3vh, 2rem);
   }
 
-  .site-menu-head .label {
+  .site-menu-full-head .label {
     margin: 0;
-    color: var(--white);
-    font-size: 0.625rem;
-  }
-
-  .site-menu-contact {
-    padding-block: 0.4rem;
-    color: var(--white);
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-block-end: 1px solid currentColor;
-  }
-
-  .site-menu-group {
-    padding: 0.45rem 0.75rem;
-    border-block-start: 1px solid var(--line);
-  }
-
-  .site-menu-label {
-    margin: 0 0 0.3rem;
-    font-size: 0.5625rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     color: var(--ink-40);
   }
 
-  .site-menu-group ul {
+  .site-menu-full-note {
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    color: var(--ink-60);
+  }
+
+  .site-menu-close {
+    display: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    padding: 0;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .has-js .site-menu-close {
+    display: grid;
+  }
+
+  .site-menu-close:hover,
+  .site-menu-close:focus-visible {
+    background: var(--text);
+    color: var(--surface);
+  }
+
+  .site-menu-full-nav {
+    margin-block-start: clamp(0.5rem, 2vh, 1.5rem);
+  }
+
+  .site-menu-full-nav ul {
     margin: 0;
     padding: 0;
     list-style: none;
+    border-block-start: 1px solid var(--line);
   }
 
-  .site-menu-group a {
+  .site-menu-full-nav a {
     display: grid;
-    grid-template-columns: 1.6rem minmax(0, 1fr);
-    gap: 0.45rem;
-    min-height: 40px;
-    align-content: center;
-    padding: 0.42rem 0.3rem;
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 22rem);
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 2rem);
+    padding: clamp(0.8rem, 2.2vh, 1.5rem) 0.5rem;
+    border-block-end: 1px solid var(--line);
     color: var(--text);
     text-decoration: none;
-    border-block-end: 1px solid var(--line);
   }
 
-  .site-menu-group li:last-child a {
-    border-block-end: 0;
-  }
-
-  .site-menu-group a:hover,
-  .site-menu-group a:focus-visible,
-  .site-menu-group a[aria-current] {
+  .site-menu-full-nav a:hover,
+  .site-menu-full-nav a:focus-visible,
+  .site-menu-full-nav a[aria-current] {
     background: var(--purple);
     color: var(--white);
     outline: none;
   }
 
-  .site-menu-num {
-    padding-block-start: 0.15rem;
-    font-size: 0.5625rem;
+  .site-menu-full-num {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     color: var(--ink-40);
     font-variant-numeric: tabular-nums;
   }
 
-  .site-menu-name {
-    display: block;
-    font-size: 0.8125rem;
+  .site-menu-full-name {
+    font-size: clamp(1.9rem, 4.2vw, 3.4rem);
     font-weight: 700;
-    line-height: 1.25;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-wrap: balance;
   }
 
-  .site-menu-note {
-    display: block;
-    margin-block-start: 0.1rem;
-    font-size: 0.6875rem;
-    line-height: 1.35;
+  .site-menu-full-desc {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
     color: var(--ink-60);
+    text-align: right;
   }
 
-  .site-menu-group a:hover .site-menu-num,
-  .site-menu-group a:focus-visible .site-menu-num,
-  .site-menu-group a[aria-current] .site-menu-num,
-  .site-menu-group a:hover .site-menu-note,
-  .site-menu-group a:focus-visible .site-menu-note,
-  .site-menu-group a[aria-current] .site-menu-note {
+  .site-menu-full-nav a:hover .site-menu-full-num,
+  .site-menu-full-nav a:focus-visible .site-menu-full-num,
+  .site-menu-full-nav a[aria-current] .site-menu-full-num,
+  .site-menu-full-nav a:hover .site-menu-full-desc,
+  .site-menu-full-nav a:focus-visible .site-menu-full-desc,
+  .site-menu-full-nav a[aria-current] .site-menu-full-desc {
     color: inherit;
     opacity: 0.78;
   }
 
-  .site-menu-foot {
+  .site-menu-full-foot {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 0.35rem 1rem;
-    padding: 0.55rem 0.75rem;
-    background: var(--surface-soft);
-    border-block-start: 1px solid var(--line);
-    font-size: 0.6875rem;
+    gap: 1rem 2rem;
+    margin-block-start: auto;
+    padding-block-start: clamp(1.25rem, 4vh, 2.5rem);
   }
 
-  .site-menu-foot a {
-    padding-block: 0.35rem;
+  .site-menu-full-foot .label {
+    margin: 0 0 0.35rem;
+    color: var(--ink-40);
+  }
+
+  .site-menu-full-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    font-size: 0.75rem;
+  }
+
+  .site-menu-full-meta a {
+    padding-block: 0.3rem;
     color: var(--accent-ink);
   }
 
@@ -870,7 +905,7 @@
   .start-menu {
     width: min(23rem, calc(100vw - 1rem));
     max-width: 23rem;
-    max-height: calc(100dvh - var(--topbar) - 1rem);
+    max-height: min(32rem, calc(100dvh - 1rem));
     margin: 0;
     padding: 0;
     border: 2px solid;
@@ -878,7 +913,7 @@
     background: var(--surface);
     color: var(--text);
     opacity: 0;
-    translate: 0 -6px;
+    translate: 0 6px;
     overflow: hidden;
     transition:
       opacity 140ms var(--ease),
@@ -898,9 +933,9 @@
 
   .start-menu[open] {
     position: fixed;
-    top: calc(var(--topbar) + 0.5rem);
+    top: auto;
     right: 0.5rem;
-    bottom: auto;
+    bottom: 0.5rem;
     left: auto;
     z-index: 120;
     display: flex;
@@ -908,8 +943,8 @@
   }
 
   .start-body .start-menu[open] {
-    top: calc(var(--tape-top) + 0.5rem);
-    bottom: auto;
+    top: auto;
+    bottom: 0.5rem;
     left: 0.5rem;
     right: auto;
   }
@@ -997,8 +1032,29 @@
     grid-column: 2;
     grid-row: 1;
     min-height: 0;
-    overflow: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
     background: var(--surface);
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-40) var(--surface-soft);
+  }
+
+  .start-menu-main::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  .start-menu-main::-webkit-scrollbar-track {
+    background: var(--surface-soft);
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .start-menu-main::-webkit-scrollbar-thumb {
+    background: var(--ink-40);
+    border: 3px solid var(--surface-soft);
+  }
+
+  .start-menu-main::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-ink);
   }
 
   .start-menu-lede {
@@ -1143,14 +1199,37 @@
   }
 
   @media (max-width: 767.98px) {
+    .site-menu-full-nav a {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .site-menu-full-desc {
+      display: none;
+    }
+
     .start-menu[open],
     .start-body .start-menu[open] {
-      top: calc(var(--topbar) + env(safe-area-inset-top, 0px) + 0.5rem);
+      top: auto;
+      bottom: 0.5rem;
       right: 0.5rem;
       left: 0.5rem;
       width: auto;
       max-width: none;
-      max-height: calc(100dvh - var(--topbar) - env(safe-area-inset-top, 0px) - 1rem);
+      max-height: calc(100dvh - 1rem);
+    }
+
+    .site-menu-panel,
+    .start-body .site-menu-panel {
+      top: calc(var(--topbar) + env(safe-area-inset-top, 0px));
+    }
+
+    .site-menu-full {
+      padding-block-start: 1.25rem;
+    }
+
+    .site-menu-full-name {
+      font-size: clamp(1.75rem, 8vw, 2.6rem);
     }
 
     .tidbit-tape .site-menu {
@@ -1169,7 +1248,7 @@
     @keyframes dialog-in {
       from {
         opacity: 0;
-        translate: 0 -6px;
+        translate: 0 6px;
       }
       to {
         opacity: 1;

@@ -1,7 +1,7 @@
 # Website enhancement plan
 
 **Status:** Draft for approval, updated December 2026
-**Baseline:** 9 public routes, Eleventy static build, GitHub Pages, three-line menu plus compact Start menu, Branding-rooted services tree, light/dark themes. Navigation audit complete; 0 broken links or hashes.
+**Baseline:** 9 public routes, Eleventy static build, GitHub Pages, full-screen five-page index plus a bottom Start menu, Branding-rooted services tree, light/dark themes. Navigation audit complete; 0 broken links or hashes.
 
 > **December 2026 update:** The site was simplified after this plan was first written. The Index drawer and the separate About, person and project detail routes are gone. Work now carries Emplowise, Brandvegen, an open place for the next project, and the AWS Community Day Karachi 2026 as the previous project. Sections below that assume the old route set are retained as planning history; current routes are listed in [../README.md](../README.md).
 

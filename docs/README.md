@@ -23,6 +23,7 @@ Documentation for the current site. Intent and implementation notes for each pub
 - [Improvement audit](design/improvement-audit.md): what changed and the open roadmap.
 - [Enhancement plan](design/enhancement-plan-2026-12.md): launch readiness, the orb and 3D roadmap.
 - [Interaction and motion analysis](design/interaction-and-motion-analysis.md): the motion layer and its history.
+- [Logo bootup and crisp motion plan](design/bootup-and-motion-plan.md): the proposed startup sequence and interaction recipes, not yet implemented.
 - [Repositories](operations/repositories.md): every Advegen repository and the deploy flow.
 - [Backup, restore and deployment](operations/backup.md): mirrors, snapshots and Pages setup.
 - [ADR-0008](adr/0008-start-screen-ui.md) and [ADR-0009](adr/0009-editorial-cover-home.md).
@@ -33,9 +34,9 @@ Documentation for the current site. Intent and implementation notes for each pub
 
 ## Navigation model
 
-- **Three-line menu** (`partials/site-menu.njk`): a native `<details>` dropdown listing every public page. It is grouped into Pages and More, marks the current page, and adds a short note per link plus email and phone. It works with no JavaScript; scripts add Escape, outside-press, one-open-at-a-time and close-on-link behaviour.
-- **Start menu** (`partials/start-menu.njk`): a native `<dialog>` styled as a compact Windows 98 popover. A title bar, close control and deep rail frame three groups: Studio, Projects and More. Every row has a glyph, a label, a one-line note and a status chip. It is shown only under `.has-js`; without JavaScript the three-line menu carries navigation.
-- **Focus handling**: Escape closes either menu and returns focus to its trigger. The Start dialog wraps Tab. Restored pages close anything left open after a back/forward-cache visit.
+- **Three-line menu** (`partials/site-menu.njk`): a native `<details>` that opens a full-screen index of the five key pages from `site.keyPages` (Home, Meet Advegen, Services, Work, Contact). Each row has a number, a large label, a note and a current-page mark; a footer carries Team, Brandvegen, legal, contact, WhatsApp and phone. It starts below the bar so the trigger stays usable, works with no JavaScript, and scripts add Escape, focus entry, a Tab trap, scroll lock and close-on-link behaviour.
+- **Start menu** (`partials/start-menu.njk`): a native `<dialog>` styled as a compact Windows 98 popover, anchored to the bottom of the viewport and opening upward. A title bar, close control and deep rail frame three groups: Studio, Projects and More. Every row has a glyph, a label, a one-line note and a status chip. The list has its own styled scrollbar when the content exceeds the panel height. It is shown only under `.has-js`; without JavaScript the three-line menu carries navigation.
+- **Focus handling**: Escape closes either menu and returns focus to its trigger. The Start dialog and the full-screen index wrap Tab. Restored pages close anything left open after a back/forward-cache visit.
 - **Home cover**: the start layout adds a visible row of links (Meet Advegen, Meet the team, Work, Brandvegen) so the first page is never a dead end.
 
 ## Theming

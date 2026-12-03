@@ -13,6 +13,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     scrollbar-gutter: stable;
+    overflow-y: scroll;
   }
 
   @supports not selector(::-webkit-scrollbar) {

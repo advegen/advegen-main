@@ -18,6 +18,8 @@ The fixes shipped in commit `4dd334a` and are live on the Pages mirror. Verifica
 - Each route has its own OG card, canonical and `BreadcrumbList`; Brandvegen carries `Course` schema.
 - Sitemap `lastmod` is the build date; all 9 routes, robots and llms return 200 live.
 
+**Follow-up (same day):** the three-line dropdown became a full-screen index of five key pages, Start moved to a bottom-anchored panel with an internal scrollbar, and the home route now uses one document scroll instead of a nested stage scroll. The bootup and crisp-motion plan is in [../design/bootup-and-motion-plan.md](../design/bootup-and-motion-plan.md).
+
 ## What this pass found beyond the first audit
 
 ### Blocking defects

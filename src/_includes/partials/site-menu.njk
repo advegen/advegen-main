@@ -4,41 +4,57 @@
     <span class="visually-hidden">Site menu</span>
   </summary>
 
-  <div class="site-menu-panel">
-    <div class="site-menu-head">
-      <p class="label">Advegen / Pages</p>
-      <a class="site-menu-contact" href="/contact/">Start a project</a>
-    </div>
+  <section class="site-menu-panel" aria-label="Site menu, {{ menuId or 'site' }}">
+    <div class="site-menu-full">
+      <div class="site-menu-full-head">
+        <div>
+          <p class="label">Advegen / Index</p>
+          <p class="site-menu-full-note">Five pages that carry the studio.</p>
+        </div>
+        <button class="site-menu-close" type="button" data-site-menu-close aria-label="Close the menu">×</button>
+      </div>
 
-    {% for group in site.menu %}
-      <nav class="site-menu-group" aria-label="{{ group.label }} menu, {{ menuId or 'site' }}">
-        <p class="site-menu-label">{{ group.label }}</p>
+      <nav class="site-menu-full-nav" aria-label="Key pages, {{ menuId or 'site' }}">
         <ul>
-          {% for item in group.items %}
+          {% for item in site.keyPages %}
             {% set exact = page.url == item.url %}
-            {% set section = item.url != "/" and not ("#" in item.url) and page.url | startsWith(item.url) %}
+            {% set section = item.url != "/" and page.url | startsWith(item.url) %}
             <li>
               <a href="{{ item.url }}"
                 {% if exact %}aria-current="page"{% elif section %}aria-current="true"{% endif %}>
-                <span class="site-menu-num">{{ item.num }}</span>
-                <span class="site-menu-text">
-                  <span class="site-menu-name">{{ item.label }}</span>
-                  <span class="site-menu-note">{{ item.note }}</span>
-                </span>
+                <span class="site-menu-full-num">{{ item.num }}</span>
+                <span class="site-menu-full-name">{{ item.label }}</span>
+                <span class="site-menu-full-desc">{{ item.note }}</span>
               </a>
             </li>
           {% endfor %}
         </ul>
       </nav>
-    {% endfor %}
 
-    <div class="site-menu-foot">
-      {% if site.emailIsPlaceholder %}
-        <a href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a>
-      {% else %}
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      {% endif %}
-      <a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a>
+      <div class="site-menu-full-foot">
+        <div>
+          <p class="label">Elsewhere</p>
+          <div class="site-menu-full-meta">
+            <a href="/team/">Meet the team</a>
+            <a href="/brandvegen/">Brandvegen</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="label">Start</p>
+          <div class="site-menu-full-meta">
+            <a class="site-menu-contact" href="/contact/">Start a project</a>
+            {% if site.emailIsPlaceholder %}
+              <a href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a>
+            {% else %}
+              <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            {% endif %}
+            <a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 </details>

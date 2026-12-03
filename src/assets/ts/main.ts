@@ -186,16 +186,60 @@ const closeSiteMenus = (except?: HTMLDetailsElement) => {
   });
 };
 
+const setMenuLock = (locked: boolean) => {
+  document.body.classList.toggle("menu-open", locked);
+};
+
 siteMenus.forEach((menu) => {
   const summary = menu.querySelector<HTMLElement>("summary");
+  const panel = menu.querySelector<HTMLElement>(".site-menu-panel");
+  const closeButton = menu.querySelector<HTMLElement>("[data-site-menu-close]");
 
   menu.addEventListener("toggle", () => {
-    if (menu.open) closeSiteMenus(menu);
+    if (menu.open) {
+      closeSiteMenus(menu);
+      setMenuLock(true);
+      window.requestAnimationFrame(() => {
+        panel?.querySelector<HTMLElement>("a[href]")?.focus();
+      });
+    } else if (!siteMenus.some((item) => item.open)) {
+      setMenuLock(false);
+    }
   });
 
   menu.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !menu.open) return;
-    event.preventDefault();
+    if (!menu.open) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      menu.open = false;
+      summary?.focus();
+      return;
+    }
+
+    if (event.key !== "Tab" || !panel) return;
+
+    const focusable = Array.from(
+      panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")
+    ).filter((element) => element.getClientRects().length > 0);
+
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (!first || !last) return;
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  closeButton?.addEventListener("click", () => {
     menu.open = false;
     summary?.focus();
   });
@@ -225,6 +269,7 @@ window.addEventListener("pageshow", (event) => {
   });
   closeSiteMenus();
   document.body.classList.remove("dialog-open");
+  document.body.classList.remove("menu-open");
 });
 
 // ---------------------------------------------------------------------------

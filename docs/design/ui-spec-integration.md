@@ -33,7 +33,7 @@
 | Brand panel | `.cover-mark` | Deep purple `#2D133D`, reverse logomark, channel line |
 | Service index | `.cover-services` | Five linked pillars generated from `services.json` |
 | Bottom tape | `.services-tape` | Linear marquee, pause on hover/focus |
-| Start menu | shared `<dialog>` | Compact Windows 98 popover, hidden without `.has-js` |
+| Start menu | shared `<dialog>` | Compact Windows 98 popover anchored to the bottom, hidden without `.has-js` |
 | Three-line menu | shared `<details>` | Works without JavaScript |
 | Intro | `.start-screen.is-intro` | 1.4s max, session-once, skippable |
 
@@ -50,9 +50,9 @@ The old stepped index and its drawer are gone. The home layout no longer mounts 
 
 ## 4. Three-line menu and Start menu
 
-- **Three-line menu** (`partials/site-menu.njk`): native `<details>` and `<summary>` with a three-line icon. Two groups, Pages and More, from `site.menu`. Each row has a number, label, note and current-page marking. Works with no JavaScript. Scripts add Escape, outside-press, one-open-at-a-time and close-on-link behaviour.
-- **Start menu** (`partials/start-menu.njk`): native `<dialog>` with a title bar (`Advegen`, close `×`), a deep-purple rail (`Advegen / 2026`) and three groups from `site.startMenu`: Studio, Projects and More. Each row has a glyph, label, note and status chip. It is fixed to the top-right on inner routes and spans the width on small screens.
-- **Division of labour.** The three-line menu is the site map. Start is the studio, projects and working relationships. No switch links: both are always available.
+- **Three-line menu** (`partials/site-menu.njk`): native `<details>` and `<summary>` with a three-line icon. It opens a full-screen index of the five key pages from `site.keyPages`, each a large numbered row with a note and current-page marking. The footer carries Team, Brandvegen, Privacy, Terms, contact, WhatsApp and phone. Works with no JavaScript. Scripts add Escape, focus entry, a Tab trap, body lock and close-on-link behaviour.
+- **Start menu** (`partials/start-menu.njk`): native `<dialog>` with a title bar (`Advegen`, close `×`), a deep-purple rail (`Advegen / 2026`) and three groups from `site.startMenu`: Studio, Projects and More. Each row has a glyph, label, note and status chip. It is anchored to the bottom of the viewport, opens upward, and caps its height so the list scrolls inside the panel.
+- **Division of labour.** The three-line menu is the five-page site index. Start is the studio, projects and working relationships. No switch links: both are always available.
 - **Focus.** Escape closes either menu and returns focus to its trigger. The Start dialog wraps Tab. `pageshow` closes anything left open after a back/forward-cache visit.
 
 ## 5. Components
@@ -70,7 +70,7 @@ The old stepped index and its drawer are gone. The home layout no longer mounts 
 
 - `>= 1200px`: two-column cover body; five service columns.
 - `768–1199px`: cover body stacks; the brand panel becomes a horizontal lockup; service index becomes two columns.
-- `<= 767px`: the rail becomes a 56px mobile bar; the three-line menu stays; the Start menu spans `left/right: 0.5rem`; the service index is single column.
+- `<= 767px`: the rail becomes a 56px mobile bar; the three-line menu stays; the Start menu sits at `bottom: 0.5rem` with `left/right: 0.5rem`; the service index is single column.
 - `<= 380px`: brand panel tightens so “Branding / Search” stays on one line.
 - Reduced motion: intro and ticker stop; page transitions, reveals and pointer interpolation are disabled.
 
@@ -87,7 +87,7 @@ The old stepped index and its drawer are gone. The home layout no longer mounts 
 ## 8. Deliberate deviations
 
 1. **Raster logomark.** The kit has no SVG; the brand panel uses the reverse PNG with `fetchpriority="high"`.
-2. **No footer on home.** The desktop frame is `100dvh`; the cover links, service index and three-line menu cover navigation.
+2. **No footer on home.** The home route is a document, not a fixed frame; the cover links, service list and three-line index cover navigation.
 3. **The headline is real text.** `Branding built on strategy.` is the H1.
 4. **Nine public routes.** About, the person pages and project detail routes were folded into Meet Advegen, Meet the team and Work. Old routes redirect.
 5. **Windows 98 is a visual reference, not a skin.** The Start menu borrows the title bar and bevel structure but uses brand tokens, flat rules and `0px` radius, with no gradients or shadows.

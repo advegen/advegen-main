@@ -1,0 +1,134 @@
+# Logo bootup and crisp motion plan
+
+**Status:** plan only. Nothing in this document is implemented yet.
+**Baseline:** 3 December 2026, after the full-screen index, the bottom Start panel and the single-scroll home fix.
+
+## 1. What already moves
+
+| Layer | State today |
+|---|---|
+| Home intro | `.start-screen.is-intro` runs a 1.4 s sequence once per session: rail wipe, tape wipe, title lockup, mark, services, lede and actions |
+| Page changes | Cross-document View Transitions: old root fades 160 ms, new root rises 4 px and fades 220 ms |
+| Scroll | CSS scroll-driven rise, translate only, 16 px over `cover 0%` to `cover 14%`; an IntersectionObserver fallback runs only where scroll timelines are missing |
+| Menus | Full-screen index fades and rises 8 px in 160 ms; Start opens upward from the bottom in 140 ms; the list scrolls inside the panel |
+| Feedback | Buttons press down 1 px; links and rows invert; the ticker runs with a pause control |
+| Reduced motion | Every duration collapses, view transitions stop, the intro is skipped, content stays fully visible |
+
+The gap is not a lack of effects. It is that no moment belongs to the mark itself, and several small interactions still use generic web defaults. The plan adds one authored brand moment and tightens the vocabulary around it.
+
+## 2. The bootup concept
+
+A flat, silent, 900 ms startup on the home route, first visit per tab session only. It reads as the site switching on, not as a loading screen.
+
+### 2.1 Sequence
+
+| Time | Event | Technique |
+|---|---|---|
+| 0 ms | Surface paints in `#43225E` or `--surface`; a single 1 px hairline runs down the left edge and across the top | Two pseudo-elements scaling from 0 to full, `transform-origin: top left` |
+| 120 ms | The Advegen monogram reveals left to right inside a 1 px frame | `clip-path: inset(0 100% 0 0)` to `inset(0)`, 280 ms, `steps`-free linear-out |
+| 400 ms | The wordmark `Advegen` sets on a baseline rule that extends from the mark | 1 px rule scales X; text rises 4 px and settles in 140 ms |
+| 560 ms | The frame expands to the viewport edges and the boot layer disappears | `clip-path` inset animation on the overlay; the page is already painted underneath |
+| 760 ms | The top tape hairline and the boot hairline sit on the same line, so the handoff does not jump | The overlay aligns to `--tape-top` and the top bar height |
+| 900 ms | Overlay is removed from the layout and from the accessibility tree | `display: none`, node kept or deleted |
+
+No spinner, no percentage, no fake progress, no sound. If the font has not loaded, the wordmark uses the metric-compatible fallback and never swaps mid-sequence above the fold.
+
+### 2.2 Assets
+
+The Brand Kit supplies PNG marks only. Two options, in order:
+
+1. **Commission or trace an SVG monogram.** Then the reveal can be a true line draw: `stroke-dasharray` and `stroke-dashoffset` on two paths, outer chevron then inner cut. Crisp at every density, about 1 KB inline.
+2. **PNG clip reveal until the SVG exists.** Use `logo-reverse-512.png` inside a frame and animate `clip-path` and `translate`. Flat and acceptable, but it reveals a picture rather than drawing a line.
+
+Do not redraw or reinterpret the mark. If an SVG cannot be traced faithfully from the supplied art, use option 2.
+
+### 2.3 Trigger and skip rules
+
+- Run only on `/` and only when `sessionStorage["advegen-boot"]` is absent.
+- Set the flag before the first frame so a reload in the same tab skips it.
+- Skip entirely when `prefers-reduced-motion: reduce`, when scripts are unavailable, when `?noboot` is present, and on back/forward-cache restores.
+- Any pointer, key or wheel event during the sequence jumps to the final frame immediately.
+- The overlay is `aria-hidden="true"`, has no focusable children and does not trap focus. The skip link and `<main>` keep their normal order.
+- A blocking 300-byte `boot.js` in `<head>` adds `html.is-booting` before the first paint, so there is no flash of the page before the overlay. The main bundle runs the timeline. Without that class the overlay is `display: none`, which is the no-JS and reduced-motion state.
+
+### 2.4 Performance rules
+
+- Animate `transform` and `clip-path` only; never width, height, top or left.
+- Total added CSS target: under 2.5 KB minified; added JS under 0.8 KB gzip.
+- No new request for the mark: reuse the existing 512 px PNG or inline the SVG.
+- Hard cap 900 ms. The reveal must be skippable and must not block input.
+- Measure LCP with and without the boot. If first-visit LCP moves by more than 100 ms on a mid-range Android profile, cut the sequence to 600 ms or drop the overlay.
+
+## 3. Crisp motion system
+
+"Crisp" means fast, exact and readable. No springs, overshoot, blur, glow or long ambient fades. Motion confirms a change; it does not perform.
+
+### 3.1 Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--snap` | 90 ms `cubic-bezier(0.2, 0.8, 0.2, 1)` | Press, toggle, focus ring |
+| `--set` | 140 ms `cubic-bezier(0.16, 1, 0.3, 1)` | Menus, rows, link rules |
+| `--page` | 220 ms `cubic-bezier(0.16, 1, 0.3, 1)` | View transition enter |
+| `--rule` | 1 px | Every moving line; never 2 px except focus |
+
+Existing `--dur-1` to `--dur-4` stay for compatibility; new work uses the semantic names above.
+
+### 3.2 Interaction recipes
+
+| Element | Motion | Notes |
+|---|---|---|
+| Text link | 1 px underline grows from left in 140 ms; on leave it retracts to the right | Implement with a pseudo-element `scaleX`, not `background-size`, so it never rounds |
+| Primary button | Fill inverts in 90 ms; label and arrow move down 1 px on press | No colour fade longer than 90 ms |
+| Full-screen index rows | 6 px rise plus `clip-path` inset from left, staggered 30 ms, total under 160 ms | Stagger only on open, never on close |
+| Start rows | 4 px rise, 20 ms stagger, total under 120 ms | The panel itself opens in 140 ms from the bottom |
+| Theme toggle | Colours swap instantly; the toggle border flashes to `--accent-ink` for 120 ms | A cross-fade of the whole page reads muddy in dark mode |
+| Nav current page | Static fill; no pulse | The row is already marked |
+| Form field | Border darkens in 90 ms; error border and message appear without slide | Errors must not animate away from focus |
+| Ticker | Linear loop, pauses on hover, focus and the control | 1 px rules, no easing |
+| Page change | 160 ms out, 220 ms in, 4 px rise | Keep the top bar and tape stable |
+| Scroll reveal | 12 px translate, 1 px rule draw, no opacity | Text never sits at partial opacity |
+
+### 3.3 The handoff
+
+The boot overlay's hairline and the home tape hairline share a coordinate. When the overlay clips away, the tape must already be in place. That is what makes the sequence feel authored rather than decorative. The existing `.is-intro` sequence is replaced by the boot on the home route; running both would double the entrance and slow the first read.
+
+### 3.4 What not to add
+
+- No letter-by-letter typing of headings.
+- No parallax on text, no tilt on cards, no magnetic links.
+- No custom cursor.
+- No loading percentage or artificial delay.
+- No animation on the logo in the top bar during navigation; the mark stays still and lets the page move.
+- No motion on the home service rows beyond hover and focus.
+
+## 4. Phases
+
+| Phase | Scope | Exit criteria |
+|---|---|---|
+| **B0. Decide the asset** | Trace or commission an SVG monogram, or confirm the PNG clip path | The mark is exact, one file, under 2 KB inline |
+| **B1. Boot layer** | `boot.js` gate, overlay markup, CSS timeline, session flag, skip rules | First visit plays in under 900 ms; reload, no-JS and reduced motion show no overlay |
+| **B2. Crisp pass** | Link rules, press states, index and Start stagger, theme snap, form states | Every interaction responds within 90 ms; no layout shift |
+| **B3. Transition tuning** | View transition timing, shared hairline alignment, scroll reveal distances | No flash, no double entrance, no scroll jump |
+| **B4. Measure and prune** | Lighthouse, trace, axe, 4x CPU throttle, 320 px and 1440 px | Budgets in section 2.4 hold; remove any effect that fails |
+
+## 5. Verification checklist
+
+- `npm run check`, `html-validate`, `npx tsc --noEmit`.
+- axe: zero violations on all nine routes, with the boot layer present and removed.
+- No-JS: no overlay, no hidden content, full navigation.
+- Reduced motion: no boot, no stagger, no view transition.
+- Session: boot once, skip on reload, skip on back/forward, `?noboot` works.
+- Input: any key or pointer during boot reaches the page immediately.
+- Layout: no horizontal overflow at 320, 390, 768, 1440; CLS 0.
+- Screen reader: the overlay is not announced and focus starts at the skip link.
+- Brand guard: only Brand Kit values, no gradients, shadows, glow, em dash or invented proof.
+
+## 6. Open questions
+
+1. Is a boot on every new tab acceptable, or should it be once per browser day?
+2. Does the Brand Kit permit the wordmark to be set in League Spartan beside the monogram, or must the supplied lockup be used as one image?
+3. Should the boot also run on `/brandvegen/` when it becomes a separate cohort site?
+4. Is a 900 ms first impression worth the LCP trade, or should the overlay be 600 ms with the page already visible behind it?
+
+Each answer changes timing, not structure. The phases hold either way.

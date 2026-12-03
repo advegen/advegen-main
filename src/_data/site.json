@@ -26,27 +26,12 @@
     { "label": "Work", "url": "/work/" },
     { "label": "Brandvegen", "url": "/brandvegen/" }
   ],
-  "menu": [
-    {
-      "label": "Pages",
-      "items": [
-        { "num": "01", "label": "Home", "url": "/", "note": "The offer at a glance." },
-        { "num": "02", "label": "Meet Advegen", "url": "/meet-advegen/", "note": "The studio, the method and the research." },
-        { "num": "03", "label": "Meet the team", "url": "/team/", "note": "The founder and the people who build with him." },
-        { "num": "04", "label": "Services", "url": "/services/", "note": "Branding, search, content and channels." },
-        { "num": "05", "label": "Work", "url": "/work/", "note": "Current projects and the previous one." },
-        { "num": "06", "label": "Brandvegen", "url": "/brandvegen/", "note": "The brand marketing cohort, in preparation." },
-        { "num": "07", "label": "Contact", "url": "/contact/", "note": "Start a project or ask a direct question." }
-      ]
-    },
-    {
-      "label": "More",
-      "items": [
-        { "num": "08", "label": "Research", "url": "/meet-advegen/#research", "note": "Data points from Advegen's own framework." },
-        { "num": "09", "label": "Privacy", "url": "/privacy/", "note": "What the site collects and why." },
-        { "num": "10", "label": "Terms", "url": "/terms/", "note": "The terms of using this site." }
-      ]
-    }
+  "keyPages": [
+    { "num": "01", "label": "Home", "url": "/", "note": "The offer, the work and the way in." },
+    { "num": "02", "label": "Meet Advegen", "url": "/meet-advegen/", "note": "The studio, the method and the research." },
+    { "num": "03", "label": "Services", "url": "/services/", "note": "Branding, search, content and channels." },
+    { "num": "04", "label": "Work", "url": "/work/", "note": "Current projects and the previous one." },
+    { "num": "05", "label": "Contact", "url": "/contact/", "note": "Start a project or ask a direct question." }
   ],
   "startMenu": [
     {
