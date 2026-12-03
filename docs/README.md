@@ -37,7 +37,7 @@ Documentation for the current site. Intent and implementation notes for each pub
 - **Three-line menu** (`partials/site-menu.njk`): a native `<details>` that opens a full-screen index of the five key pages from `site.keyPages` (Home, Meet Advegen, Services, Work, Contact). Each row has a number, a large label, a note and a current-page mark; a footer carries Team, Brandvegen, legal, contact, WhatsApp and phone. It starts below the bar so the trigger stays usable, works with no JavaScript, and scripts add Escape, focus entry, a Tab trap, scroll lock and close-on-link behaviour.
 - **Start menu** (`partials/start-menu.njk`): a native `<dialog>` styled as a compact Windows 98 popover, anchored to the bottom of the viewport and opening upward. A title bar, close control and deep rail frame three groups: Studio, Projects and More. Every row has a glyph, a label, a one-line note and a status chip. The list has its own styled scrollbar when the content exceeds the panel height. It is shown only under `.has-js`; without JavaScript the three-line menu carries navigation.
 - **Focus handling**: Escape closes either menu and returns focus to its trigger. The Start dialog and the full-screen index wrap Tab. Restored pages close anything left open after a back/forward-cache visit.
-- **Home cover**: the start layout adds a visible row of links (Meet Advegen, Meet the team, Work, Brandvegen) so the first page is never a dead end.
+- **Home cover**: the start layout lists the four service pillars under the cover so the first page is never a dead end.
 
 ## Theming
 
@@ -48,7 +48,7 @@ Documentation for the current site. Intent and implementation notes for each pub
 
 ## Interaction layer
 
-- Page transitions, scroll-driven section reveals, press states and short open/close motion on both menus. The pointer is the native one.
+- Scroll-driven section reveals, a short staggered cover entrance, press states, click ink and short open/close motion on both menus. The pointer is the native one.
 - The scrollbar is styled with the brand hairline and thumb, and `scrollbar-gutter: stable` keeps it from appearing and disappearing between pages.
 - All motion is disabled under `prefers-reduced-motion` and without JavaScript. Browsers without `animation-timeline` get a small IntersectionObserver reveal instead.
 - `.has-js` gates the Start menu and motion; the three-line menu and `<noscript>` nav remain.
@@ -63,4 +63,4 @@ Documentation for the current site. Intent and implementation notes for each pub
 - No invented proof: no client names, logos, metrics, testimonials or awards without evidence and permission.
 - Meta-only CSP: no inline `style=` and no inline scripts except JSON-LD.
 - One H1 per page; heading levels never skip; every interactive element is keyboard reachable.
-- Only Muhammad Ali is the founder. Abdul Hadi is a contract contributor.
+- Only Muhammad Ali is the founder. Tooba Sheikh leads SEO. Abdul Hadi is a co-founder of Emplowise and a contract content strategist at Advegen.
