@@ -44,12 +44,33 @@ Private mirrors only. They are recovery copies, never the place to make changes.
 |---|---|---|---|
 | [Brandvegen-Claudette](https://github.com/advegen/Brandvegen-Claudette) | The Brandevegen AI skill: a 30-day rebranding and outreach guide packaged for Claude. Separate from the Advegen website. | Public | Active |
 
+## Object formats
+
+Measured on 3 December 2026.
+
+| Repository | Objects | Changeable |
+|---|---|---|
+| `Advegen-Website-Main` | SHA-256 | No |
+| `advegen-main` and every mirror, backup and documentation copy | SHA-1 | No |
+
+Git fixes the object format when a repository is created, and GitHub offers no conversion.
+
+- New GitHub repositories are SHA-1. Pushing SHA-256 history into one fails with `protocol error: unexpected capabilities^{}`.
+- `actions/checkout` cannot check out the SHA-256 source. It fetches the commit id and the server answers `fatal: couldn't find remote ref <64-character id>`. Cloning by branch name works: a probe cloned `main`, ran `npm ci`, built the site and uploaded the artifact on the runner (run 47208529085).
+- The mirrors are therefore SHA-1 by platform constraint, not by choice. The source of truth is SHA-256, and the release bundle keeps SHA-256 object ids.
+
+Practical rules:
+
+1. Never push SHA-256 history to a mirror. It is rejected.
+2. Convert and verify every time: `npm run verify:mirror -- main /tmp/source-sha1 main`. The check compares commit subjects and every path, file mode and content hash, and exits non-zero on any difference.
+3. The SHA-1 deploy mirror stays until `advegen.com` is live. After the custom domain is active the site can deploy from the SHA-256 source with no change to any public URL, using the clone-by-ref workaround in `backup.md`.
+
 ## How changes flow
 
 1. Commit to **Advegen-Website-Main**. It uses SHA-256 objects.
 2. Create a release snapshot (`docs/operations/backup.md`).
-3. Convert with `git fast-export` / `fast-import` to SHA-1.
-4. Push the converted `main` to **advegen-main**. GitHub Actions deploys it.
+3. Convert with `git fast-export` / `fast-import` to SHA-1, then run `npm run verify:mirror` against the converted repository.
+4. Push the verified `main` to **advegen-main**. GitHub Actions deploys it.
 5. Merge the converted history into **advegen-main-backup** and **advegen-main-shadow**.
 6. Split `docs/` and push to **advegen-documentation**, then its backups.
 

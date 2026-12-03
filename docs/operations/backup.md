@@ -60,6 +60,15 @@ done
 
 The mirror has the same trees and file contents, but different commit hashes. Only the bundle preserves the original SHA-256 history.
 
+Verify a conversion before pushing it:
+
+```bash
+cd /data/Advegen-Website-Main
+npm run verify:mirror -- main /tmp/source-sha1 main
+```
+
+The check compares commit subjects and every path, file mode and content hash. It exits non-zero on any difference.
+
 ### Public mirrors
 
 `advegen-main` carries the same converted site history:
@@ -131,6 +140,24 @@ SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.reposi
 Eleventy's `pathPrefix` and `HtmlBasePlugin` rewrite internal URLs to `/advegen-main/…`; font URLs in `fonts.css` are relative to the stylesheet. `SITE_URL` feeds canonical links, Open Graph images, the sitemap, `robots.txt` and JSON-LD, so those never point at a host that is not serving the site.
 
 When `advegen.com` is live, set `PATH_PREFIX` to `/` and `SITE_URL` to `https://advegen.com`.
+
+### Deploying from the SHA-256 source
+
+Pages is already enabled on the source repository. After the custom domain is active the deploy mirror can be retired:
+
+1. Change the `if:` guard in `ci.yml` and `deploy.yml` to `github.repository == 'advegen/Advegen-Website-Main'`.
+2. Replace `actions/checkout` in `deploy.yml` with a clone by branch name, because `actions/checkout` fetches the commit id and a SHA-256 server cannot serve it:
+   ```yaml
+   - name: Check out by branch
+     run: |
+       git clone --depth=1 --branch "${GITHUB_REF_NAME}" \
+         "https://github.com/${GITHUB_REPOSITORY}.git" .
+   ```
+3. Add `WEB3FORMS_ACCESS_KEY` to the source repository. Secrets cannot be copied between repositories.
+4. Set the `PATH_PREFIX` and `SITE_URL` repository variables on the source.
+5. Push to `main`, confirm the Pages run, then remove the deploy step from `advegen-main` and mark it read-only.
+
+The public origin does not change because `advegen.com` is the canonical host.
 
 ### Custom domain
 
