@@ -543,8 +543,9 @@
   .services-tape {
     grid-area: 3 / 2 / 4 / 3;
     position: relative;
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
     background: var(--surface-soft);
     border-block-start: var(--hairline);
     overflow: hidden;
@@ -587,13 +588,11 @@
   }
 
   .has-js .ticker {
-    padding-inline-end: 4.75rem;
+    padding-inline-end: 0;
   }
 
   .ticker-toggle {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
+    position: static;
     z-index: 2;
     min-width: 4.75rem;
     padding-inline: 0.75rem;
@@ -1548,6 +1547,7 @@
       font-size: 0.6875rem;
       letter-spacing: 0.12em;
     }
+  }
 
   @media (max-width: 379.98px) {
     .cover-mark {
@@ -1586,6 +1586,21 @@
 
     .cover-services {
       display: none;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    .start-axis {
+      display: none;
+    }
+
+    .cover .cover-mark {
+      gap: 0.75rem;
+      padding-block: 1rem;
+    }
+
+    .cover .cover-mark img {
+      width: clamp(64px, 14vh, 104px);
     }
   }
 }

@@ -6,6 +6,7 @@ document.documentElement.classList.add("has-js");
 // Boot sequence: once per session, skipped by reduced motion or ?noboot
 // ---------------------------------------------------------------------------
 const boot = document.querySelector<HTMLElement>("[data-boot]");
+const markReady = () => document.documentElement.classList.add("is-ready");
 
 if (boot) {
   let alreadyBooted = false;
@@ -22,6 +23,7 @@ if (boot) {
 
   if (skip) {
     boot.remove();
+    markReady();
   } else {
     try {
       window.sessionStorage.setItem("advegen-boot", "1");
@@ -29,11 +31,16 @@ if (boot) {
       // Storage can be unavailable; the boot simply replays.
     }
 
-    const remove = () => boot.remove();
+    const remove = () => {
+      boot.remove();
+      markReady();
+    };
     window.setTimeout(remove, 1000);
     document.addEventListener("keydown", remove, { once: true, capture: true });
     document.addEventListener("pointerdown", remove, { once: true, capture: true });
   }
+} else {
+  markReady();
 }
 
 // ---------------------------------------------------------------------------
@@ -53,10 +60,9 @@ if (tidbitText && tidbitPool.length > 1) {
 // ---------------------------------------------------------------------------
 // Click ink: a square pulse on links and buttons, native cursor preserved
 // ---------------------------------------------------------------------------
-const coarsePointer = window.matchMedia("(pointer: coarse)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (!coarsePointer.matches && !reducedMotion.matches) {
+if (!reducedMotion.matches) {
   document.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
 

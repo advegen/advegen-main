@@ -16,10 +16,12 @@ Rendered from `site.team` in `src/_data/site.json`.
 | Person | Role | Status |
 |---|---|---|
 | Muhammad Ali | Founder | Founder-led |
-| Abdul Hadi | Contract contributor | Contract |
+| Tooba Sheikh | SEO team lead | Team lead |
+| Abdul Hadi | Content strategist, contract | Contract |
 
 - Muhammad Ali is the founder. There is no other founder, and no Ali Nisar.
-- Abdul Hadi is a contract contributor. His work sits inside Advegen's projects, not as a separate service or a separate brand.
+- Tooba Sheikh leads the SEO team.
+- Abdul Hadi is a co-founder of Emplowise and a content strategist at Advegen on a contract basis. He leads the teams across management and handles communication and documentation. His LinkedIn is linked from the card.
 
 ## Structure
 

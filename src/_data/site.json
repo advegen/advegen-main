@@ -50,7 +50,7 @@
           "num": "02",
           "glyph": "TM",
           "label": "Meet the team",
-          "desc": "The founder and the people who build with him.",
+          "desc": "The founder, an SEO lead and a content strategist.",
           "url": "/team/",
           "status": "Live"
         },
@@ -158,13 +158,22 @@
       "linkedin": "https://www.linkedin.com/in/muhammadali-brandstrategy"
     },
     {
+      "name": "Tooba Sheikh",
+      "role": "SEO team lead",
+      "initials": "TS",
+      "status": "Team lead",
+      "summary": "Tooba Sheikh leads the SEO team at Advegen.",
+      "focus": ["SEO", "Team lead"],
+      "linkedin": ""
+    },
+    {
       "name": "Abdul Hadi",
-      "role": "Contract contributor",
+      "role": "Content strategist, contract",
       "initials": "AH",
       "status": "Contract",
-      "summary": "Abdul Hadi works with Advegen on a contract basis, contributing to studio projects while building industry experience inside the team. His work sits within Advegen's projects rather than as a separate service.",
-      "focus": ["Project support", "Production", "Studio operations"],
-      "linkedin": ""
+      "summary": "Abdul Hadi is a co-founder of Emplowise and a content strategist at Advegen on a contract basis. He leads the teams across management and handles communication and documentation.",
+      "focus": ["Content strategy", "Team management", "Communication", "Documentation"],
+      "linkedin": "https://www.linkedin.com/in/abdulhadi-lakhpatwala/"
     }
   ],
   "form": {

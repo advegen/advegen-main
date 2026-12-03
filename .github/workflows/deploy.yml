@@ -32,6 +32,17 @@ jobs:
       WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check the enquiry form key
+        env:
+          KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::warning title=Contact form::WEB3FORMS_ACCESS_KEY is not set. /contact/ will publish the WhatsApp fallback instead of the form."
+            echo "### Contact form offline" >> "$GITHUB_STEP_SUMMARY"
+            echo "WEB3FORMS_ACCESS_KEY is not set, so /contact/ publishes the WhatsApp fallback." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Contact form key present." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
