@@ -32,8 +32,8 @@ Old routes (`/about/`, `/muhammad-ali/`, `/abdul-hadi/`, `/ali-nisar/`, `/index/
 ## Navigation
 
 - **Three-line menu** (`partials/site-menu.njk`): a native `<details>` dropdown, so it works with no JavaScript at all. It lists every public page in two groups, marks the current page, and adds a short note, the studio email and the phone number. It closes on Escape, on an outside pointer press and when a link is chosen.
-- **Start menu** (`partials/start-menu.njk`): a native `<dialog>` styled as a compact Windows 98 popover with a title bar, a deep-purple rail and three groups: Studio, Projects and More. Each row has a glyph, a label, a one-line note and an honest status chip. It is hidden without JavaScript; the three-line menu remains.
-- **Home cover**: the start layout carries its own visible row of links (Meet Advegen, Meet the team, Work, Brandvegen) plus the same three-line menu and Start button.
+- **Start menu** (`partials/start-menu.njk`): a native `<dialog>` styled as a compact Windows 98 popover, anchored bottom right, with a title bar, a deep-purple rail and three groups: Studio, Projects and More. Each row has a flat inline icon, a label, a one-line note and an honest status chip. It is hidden without JavaScript; the three-line menu remains.
+- **Home cover**: the mark leads, centred on a solid deep band, then the headline, the lede and two actions. Site navigation lives in the top tape's three-line index and in the Start menu, so the cover does not repeat it.
 - Both menus share focus handling: Escape returns focus to the trigger, the Start dialog wraps Tab, and restored pages close anything left open after a back/forward-cache visit.
 
 ## Highlights
@@ -44,7 +44,11 @@ Old routes (`/about/`, `/muhammad-ali/`, `/abdul-hadi/`, `/ali-nisar/`, `/index/
 - **Research with provenance.** `/meet-advegen/#research` publishes framework counts drawn from Advegen's own Company Profile and Method documents. They are labelled as framework counts, not market statistics.
 - **Honest work page.** Emplowise is described as a product project in progress. No invented client names, metrics or testimonials.
 - **Accessible by construction.** Skip links, visible focus, reduced-motion handling, keyboard-operable menus, live form validation and a no-JS navigation fallback. A full axe pass reports no violations on any public route.
-- **Native pointer.** No custom cursor layer: the operating system pointer is never hidden, so pointing stays precise.
+- **Native pointer.** No custom cursor layer: the operating system pointer is never hidden, so pointing stays precise. A 420 ms square click ink confirms a press on links and buttons, and turns off for coarse pointers and reduced motion.
+- **One boot moment.** The home route opens with a flat, one-second lockup: hairline, mark reveal, wordmark. It runs once per tab session, skips on reload, on `?noboot`, and under reduced motion, and the overlay never blocks input.
+- **Branding notes on arrival.** Home, Meet Advegen and Contact carry one researched branding note at the top, chosen per page load. Without JavaScript the first note stays.
+- **Flat brand map.** Services opens with a hairline diamond: four pillars around one centre, with content marketing placed outside it. The depth is an offset 1 px edge, not a shadow.
+- **Minimal footer.** One band with the mark, the five key pages, the documentation link, privacy and terms. No second navigation block.
 - **Stable scrollbar.** A styled, always-reserved scrollbar keeps the home screen and inner pages at the same content width.
 - **Per-page sharing.** Every public route has its own 1200x630 Open Graph card, plus `og:image:alt`.
 - **Small screens first.** The layout holds at 320px without horizontal scroll, with touch targets at 24px or more and safe-area insets.
@@ -91,7 +95,8 @@ Node 20+ required (CI uses 22).
 
 ```
 src/
-  _data/site.json          studio facts, navigation, three-line menu, Start menu, team, footer, form
+  _data/site.json          studio facts, navigation, three-line menu, Start menu, team, docs link, form
+  _data/tidbits.json       the branding notes shown in the top ribbon
   _data/work.json          ongoing and previous projects
   _data/research.json      research framework counts
   _data/redirects.json     old route to current route map
@@ -99,8 +104,8 @@ src/
   _data/pathPrefix.js      path-aware prefix for the manifest and asset links
   _data/services.json      the four service pillars, the separate content map and process
   _includes/layouts/       start (home), base (inner pages), legal
-  _includes/partials/      head, header, footer, three-line menu, Start menu, theme toggle, brand mark
-  assets/css/              tokens, fonts, base, layout, components, frame, pages
+  _includes/partials/      head, header, footer, icons, boot, tidbit, three-line menu, Start menu, theme toggle, brand mark
+  assets/css/              tokens, fonts, base, layout, components, frame, pages, vision
   assets/ts/               main, contact form, theme bootstrapper
   assets/fonts/            League Spartan + Manrope (OFL 1.1)
   assets/img/              logo, favicons, OG image, manifest icon

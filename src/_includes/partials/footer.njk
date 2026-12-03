@@ -1,42 +1,24 @@
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img src="/assets/img/brand/logo-reverse-160.png" alt="Advegen" width="160" height="143" loading="lazy">
-        <p>{{ site.tagline }} A strategy-led branding and consulting studio working from {{ site.country }} and remotely.</p>
-      </div>
-
-      <div class="footer-col">
-        <h2 id="footer-studio-title">Studio</h2>
-        <nav aria-labelledby="footer-studio-title">
-          <ul>
-            {% for item in site.footer %}
-              <li><a href="{{ item.url }}">{{ item.label }}</a></li>
-            {% endfor %}
-          </ul>
-        </nav>
-      </div>
-
-      <div class="footer-col">
-        <h2 id="footer-contact-title">Contact</h2>
-        <nav aria-labelledby="footer-contact-title">
-          <ul>
-            {% if not site.emailIsPlaceholder %}
-              <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-            {% endif %}
-            <li><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></li>
-            <li><a href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a></li>
-            {% for s in site.socials %}
-              <li><a href="{{ s.url }}" rel="noopener">{{ s.label }}</a></li>
-            {% endfor %}
-          </ul>
-        </nav>
-      </div>
+  <div class="container footer-min">
+    <div class="footer-min-brand">
+      <img src="/assets/img/brand/logo-reverse-160.png" alt="" width="160" height="143" loading="lazy" decoding="async">
+      <span>Advegen</span>
     </div>
 
-    <div class="footer-bottom">
-      <p>&copy; {{ page.date | year }} {{ site.name }}. All rights reserved.</p>
-      <p>{{ site.philosophy }}</p>
-    </div>
+    <nav class="footer-min-nav" aria-label="Footer">
+      {% for item in site.keyPages %}
+        {% if item.label != "Home" %}<a href="{{ item.url }}">{{ item.label }}</a>{% endif %}
+      {% endfor %}
+      <a class="footer-min-docs" href="{{ site.docs }}" rel="noopener">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg>
+        Documentation
+      </a>
+    </nav>
+
+    <p class="footer-min-legal">
+      <span>&copy; {{ page.date | year }} {{ site.name }}</span>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </p>
   </div>
 </footer>

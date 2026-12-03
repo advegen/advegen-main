@@ -3,6 +3,80 @@ import "./contact";
 document.documentElement.classList.add("has-js");
 
 // ---------------------------------------------------------------------------
+// Boot sequence: once per session, skipped by reduced motion or ?noboot
+// ---------------------------------------------------------------------------
+const boot = document.querySelector<HTMLElement>("[data-boot]");
+
+if (boot) {
+  let alreadyBooted = false;
+  try {
+    alreadyBooted = window.sessionStorage.getItem("advegen-boot") === "1";
+  } catch {
+    alreadyBooted = false;
+  }
+
+  const skip =
+    alreadyBooted ||
+    new URLSearchParams(window.location.search).has("noboot") ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (skip) {
+    boot.remove();
+  } else {
+    try {
+      window.sessionStorage.setItem("advegen-boot", "1");
+    } catch {
+      // Storage can be unavailable; the boot simply replays.
+    }
+
+    const remove = () => boot.remove();
+    window.setTimeout(remove, 1000);
+    document.addEventListener("keydown", remove, { once: true, capture: true });
+    document.addEventListener("pointerdown", remove, { once: true, capture: true });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Branding tidbit: one note per page load, first note without JavaScript
+// ---------------------------------------------------------------------------
+const tidbit = document.querySelector<HTMLElement>("[data-tidbit]");
+const tidbitText = tidbit?.querySelector<HTMLElement>("[data-tidbit-text]");
+const tidbitPool = tidbit?.dataset.tidbits?.split(" | ") ?? [];
+
+if (tidbitText && tidbitPool.length > 1) {
+  const current = tidbitText.textContent?.trim();
+  const options = tidbitPool.filter((note) => note !== current);
+  const pick = options[Math.floor(Math.random() * options.length)];
+  if (pick) tidbitText.textContent = pick;
+}
+
+// ---------------------------------------------------------------------------
+// Click ink: a square pulse on links and buttons, native cursor preserved
+// ---------------------------------------------------------------------------
+const coarsePointer = window.matchMedia("(pointer: coarse)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (!coarsePointer.matches && !reducedMotion.matches) {
+  document.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (!target.closest("a, button, summary, [data-start-open]")) return;
+
+    const ink = document.createElement("span");
+    ink.className = "click-ink";
+    ink.style.left = `${event.clientX}px`;
+    ink.style.top = `${event.clientY}px`;
+    ink.addEventListener("animationend", () => ink.remove(), { once: true });
+    document.body.append(ink);
+
+    window.setTimeout(() => ink.remove(), 600);
+  });
+}
+
+
+// ---------------------------------------------------------------------------
 // Services ticker pause control
 // ---------------------------------------------------------------------------
 const servicesTape = document.querySelector<HTMLElement>(".services-tape");
@@ -271,45 +345,6 @@ window.addEventListener("pageshow", (event) => {
   document.body.classList.remove("dialog-open");
   document.body.classList.remove("menu-open");
 });
-
-// ---------------------------------------------------------------------------
-// Start-screen intro: plays once per session, skipped on reduced motion
-// ---------------------------------------------------------------------------
-const startScreen = document.querySelector<HTMLElement>(".start-screen");
-
-if (startScreen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let seen = false;
-  try {
-    seen = window.sessionStorage.getItem("advegen-intro") === "1";
-  } catch {
-    seen = false;
-  }
-
-  if (!seen) {
-    startScreen.classList.add("is-intro");
-
-    const settle = () => {
-      startScreen.classList.remove("is-intro");
-    };
-
-    const timer = window.setTimeout(settle, 1400);
-
-    document.addEventListener(
-      "pointerdown",
-      () => {
-        window.clearTimeout(timer);
-        settle();
-      },
-      { once: true, capture: true }
-    );
-
-    try {
-      window.sessionStorage.setItem("advegen-intro", "1");
-    } catch {
-      // Storage can be unavailable; the intro simply replays.
-    }
-  }
-}
 
 // ---------------------------------------------------------------------------
 // Scroll reveal fallback for browsers without animation-timeline

@@ -5,7 +5,9 @@
   {% block head %}{% endblock %}
 </head>
 <body>
+  {% include "partials/icons.njk" %}
   <a class="skip-link" href="#main">Skip to content</a>
+  {% if page.url == "/contact/" or page.url == "/meet-advegen/" %}{% include "partials/tidbit.njk" %}{% endif %}
   {% include "partials/header.njk" %}
   <noscript>{% include "partials/noscript-nav.njk" %}</noscript>
   <main id="main" tabindex="-1">{{ content | safe }}</main>

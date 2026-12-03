@@ -19,6 +19,7 @@
   "socials": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/company/advegen" }
   ],
+  "docs": "https://github.com/advegen/advegen-documentation",
   "nav": [
     { "label": "Meet Advegen", "url": "/meet-advegen/" },
     { "label": "Meet the team", "url": "/team/" },
@@ -134,6 +135,14 @@
           "desc": "How the site handles your data.",
           "url": "/privacy/",
           "status": "Legal"
+        },
+        {
+          "num": "12",
+          "glyph": "DOC",
+          "label": "Documentation",
+          "desc": "The studio's documentation set, on GitHub.",
+          "url": "https://github.com/advegen/advegen-documentation",
+          "status": "Read"
         }
       ]
     }
@@ -157,16 +166,6 @@
       "focus": ["Project support", "Production", "Studio operations"],
       "linkedin": ""
     }
-  ],
-  "footer": [
-    { "label": "Meet Advegen", "url": "/meet-advegen/" },
-    { "label": "Meet the team", "url": "/team/" },
-    { "label": "Services", "url": "/services/" },
-    { "label": "Work", "url": "/work/" },
-    { "label": "Brandvegen", "url": "/brandvegen/" },
-    { "label": "Contact", "url": "/contact/" },
-    { "label": "Privacy", "url": "/privacy/" },
-    { "label": "Terms", "url": "/terms/" }
   ],
   "form": {
     "provider": "web3forms",

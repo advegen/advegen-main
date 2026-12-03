@@ -5,7 +5,9 @@
   {% block head %}{% endblock %}
 </head>
 <body class="start-body">
+  {% include "partials/icons.njk" %}
   <a class="skip-link" href="#main">Skip to content</a>
+  {% include "partials/boot.njk" %}
 
   <div class="start-screen">
     <header class="start-mobilebar">
@@ -27,9 +29,9 @@
       <a class="start-contact" href="/contact/">Contact</a>
     </aside>
 
-    <div class="tidbit-tape">
+    <div class="tidbit-tape" data-tidbit data-tidbits="{{ tidbits | join(' | ') }}">
       <div class="tidbit-set" aria-hidden="true">
-        <span>Understand people. Shape perception. Build brands.</span>
+        <span data-tidbit-text>{{ tidbits[0] }}</span>
       </div>
       {% set themeToggleClass = "theme-toggle--bar" %}{% include "partials/theme-toggle.njk" %}
       <button class="start-index start-index--start" type="button" data-start-open>
@@ -46,6 +48,11 @@
         </div>
 
         <div class="cover-body">
+          <aside class="cover-mark" aria-label="Advegen">
+            <img src="/assets/img/brand/logo-reverse-512.png" alt="Advegen" width="512" height="459" fetchpriority="high" decoding="async">
+            <p class="cover-mark-line">Branding / Visibility<br>Management / Marketing</p>
+          </aside>
+
           <div class="cover-copy">
             <h1 class="cover-title">
               <span class="visually-hidden">Advegen: </span>Branding built
@@ -58,23 +65,7 @@
               <a class="btn" href="/contact/">Start a project</a>
               <a class="link-arrow" href="/services/">See the services</a>
             </div>
-
-            <nav class="cover-nav" aria-label="Primary">
-              <a href="/meet-advegen/">Meet Advegen</a>
-              <a href="/team/">Meet the team</a>
-              <a href="/work/">Work</a>
-              <a href="/brandvegen/">Brandvegen</a>
-            </nav>
-
           </div>
-
-          <aside class="cover-mark" aria-label="Advegen">
-            <img src="/assets/img/brand/logo-reverse-512.png" alt="Advegen" width="512" height="459" fetchpriority="high" decoding="async">
-            <div class="cover-mark-foot">
-              <p class="label">Strategy across every brand</p>
-              <p class="cover-mark-line">Branding / Visibility<br>Management / Marketing</p>
-            </div>
-          </aside>
         </div>
 
         <nav aria-label="Services">
@@ -86,7 +77,9 @@
                   <span class="cover-service-num">{{ pillar.number }}</span>
                   <h3 class="cover-service-title">{{ pillar.title }}</h3>
                   <span class="cover-service-short">{{ pillar.short }}</span>
-                  <span class="cover-service-arrow" aria-hidden="true">↗</span>
+                  <span class="cover-service-icon" aria-hidden="true">
+                    <svg class="icon" focusable="false"><use href="#i-{{ pillar.icon or 'layers' }}"></use></svg>
+                  </span>
                 </a>
               </li>
             {% endfor %}
@@ -111,6 +104,7 @@
         </div>
       </div>
       <button class="ticker-toggle" type="button" data-ticker-toggle aria-pressed="false" hidden>Pause</button>
+      <p class="visually-hidden">Brand services: {{ services.ticker | join(', ') }}.</p>
     </section>
   </div>
 

@@ -1,4 +1,4 @@
-@layer reset, base, layout, components, frame, pages;
+@layer reset, base, layout, components, frame, pages, vision;
 
 @layer base {
   *,

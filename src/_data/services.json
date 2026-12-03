@@ -15,6 +15,7 @@
   "pillars": [
     {
       "id": "branding",
+      "icon": "target",
       "number": "01",
       "title": "Branding",
       "role": "Purview",
@@ -55,6 +56,7 @@
     },
     {
       "id": "brand-visibility",
+      "icon": "eye",
       "number": "02",
       "title": "Brand Visibility",
       "role": "Reach",
@@ -95,6 +97,7 @@
     },
     {
       "id": "brand-management",
+      "icon": "shield",
       "number": "03",
       "title": "Brand Management",
       "role": "Governance",
@@ -135,6 +138,7 @@
     },
     {
       "id": "brand-marketing",
+      "icon": "megaphone",
       "number": "04",
       "title": "Brand Marketing",
       "role": "Growth",

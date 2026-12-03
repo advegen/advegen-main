@@ -1,0 +1,598 @@
+@layer vision {
+  /* ==========================================================================
+     Inline icon system: one sprite per page, currentColor, no requests
+     ========================================================================== */
+  .icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex: 0 0 auto;
+  }
+
+  .start-item-icon .icon {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  /* ==========================================================================
+     Home cover: the mark leads, centred, on a flat deep band
+     ========================================================================== */
+  .cover .cover-body {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3.2vw, 2.75rem);
+    flex: 1;
+  }
+
+  .cover .cover-mark {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+    min-height: 0;
+    padding: clamp(1.75rem, 4.5vw, 3rem) clamp(1rem, 3vw, 2rem);
+    background: var(--deep);
+    color: var(--white);
+    text-align: center;
+  }
+
+  .cover .cover-mark img {
+    width: clamp(92px, 11vw, 148px);
+    height: auto;
+  }
+
+  .cover .cover-mark-line {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: var(--white);
+  }
+
+  .cover .cover-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-block: 0;
+  }
+
+  .cover .start-lede {
+    margin-inline: auto;
+  }
+
+  .cover .cover-copy .start-actions {
+    justify-content: center;
+  }
+
+  /* ==========================================================================
+     Brand map: flat 2.5D diamond, hairlines only
+     ========================================================================== */
+  .section--map {
+    background: var(--surface-soft);
+    border-block: var(--hairline);
+  }
+
+  .map-head {
+    display: grid;
+    gap: var(--s-2);
+    margin-block-end: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  @media (min-width: 900px) {
+    .map-head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+  }
+
+  .brand-map {
+    --map-gap: clamp(1.25rem, 3vw, 2.25rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 0.8fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: var(--map-gap);
+    align-items: center;
+  }
+
+  .brand-map-core {
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: clamp(1.4rem, 3vw, 2.1rem) 1rem;
+    max-width: none;
+    background: var(--deep);
+    color: var(--white);
+    text-align: center;
+  }
+
+  .brand-map-core::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--lilac);
+    transform: translate(7px, 7px);
+    z-index: -1;
+  }
+
+  .brand-map-core-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-map-core-note {
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lilac);
+  }
+
+  .brand-map-node {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    transition: translate 140ms var(--ease-out), border-color 140ms linear;
+  }
+
+  .brand-map-node::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--lilac);
+    transform: translate(4px, 4px);
+    z-index: -1;
+  }
+
+  .brand-map-node:hover,
+  .brand-map-node:focus-visible {
+    border-color: var(--accent-ink);
+    translate: -2px -2px;
+  }
+
+  .brand-map-node:hover::after,
+  .brand-map-node:focus-visible::after {
+    transform: translate(6px, 6px);
+  }
+
+  .brand-map-node::before {
+    content: "";
+    position: absolute;
+    background: var(--accent-ink);
+    opacity: 0.45;
+  }
+
+  .brand-map-node--1 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .brand-map-node--1::before {
+    left: 50%;
+    bottom: calc(-1 * var(--map-gap));
+    width: 1px;
+    height: var(--map-gap);
+  }
+
+  .brand-map-node--2 {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .brand-map-node--2::before {
+    left: calc(-1 * var(--map-gap));
+    top: 50%;
+    width: var(--map-gap);
+    height: 1px;
+  }
+
+  .brand-map-node--3 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .brand-map-node--3::before {
+    right: calc(-1 * var(--map-gap));
+    top: 50%;
+    width: var(--map-gap);
+    height: 1px;
+  }
+
+  .brand-map-node--4 {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .brand-map-node--4::before {
+    left: 50%;
+    top: calc(-1 * var(--map-gap));
+    width: 1px;
+    height: var(--map-gap);
+  }
+
+  .brand-map-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-block-end: 0.15rem;
+    color: var(--accent-ink);
+  }
+
+  .brand-map-icon .icon {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .brand-map-title {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-map-meta {
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-40);
+  }
+
+  .brand-map-outside {
+    grid-column: 3;
+    grid-row: 3;
+    display: grid;
+    gap: 0.15rem;
+    align-self: end;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-inline-start: 2px solid var(--accent-ink);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .brand-map-outside:hover,
+  .brand-map-outside:focus-visible {
+    background: var(--purple-wash);
+    border-color: var(--accent-ink);
+  }
+
+  @media (max-width: 767.98px) {
+    .brand-map {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+
+    .brand-map-core,
+    .brand-map-node,
+    .brand-map-outside {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .brand-map-core {
+      margin-block-end: 0.5rem;
+    }
+
+    .brand-map-node::before {
+      display: none;
+    }
+
+    .brand-map-outside {
+      align-self: stretch;
+      margin-block-start: 0.5rem;
+    }
+  }
+
+  /* ==========================================================================
+     Minimal footer: one band, key pages, documentation, legal
+     ========================================================================== */
+  .site-footer {
+    padding-block: var(--s-3);
+    background: var(--deep);
+    border-block-start: 0;
+    color: #e7e0ee;
+  }
+
+  .footer-min {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-4);
+  }
+
+  .footer-min-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .footer-min-brand img {
+    width: 26px;
+    height: auto;
+  }
+
+  .footer-min-brand span {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: var(--white);
+  }
+
+  .footer-min-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.1rem;
+  }
+
+  .footer-min-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #e7e0ee;
+    text-decoration: none;
+    border-block-end: 1px solid transparent;
+  }
+
+  .footer-min-nav a:hover,
+  .footer-min-nav a:focus-visible {
+    color: var(--white);
+    border-block-end-color: var(--lilac);
+  }
+
+  .footer-min-docs {
+    color: var(--lilac);
+  }
+
+  .footer-min-docs .icon {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .footer-min-legal {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.85rem;
+    margin: 0;
+    max-width: none;
+    font-size: 0.75rem;
+    color: #b6a9c3;
+  }
+
+  .footer-min-legal a {
+    color: #cfc5d8;
+    text-decoration: none;
+    border-block-end: 1px solid transparent;
+  }
+
+  .footer-min-legal a:hover {
+    border-block-end-color: var(--lilac);
+  }
+
+  @media (max-width: 767.98px) {
+    .footer-min {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s-2);
+    }
+
+    .footer-min-nav {
+      gap: 0.15rem 0.95rem;
+    }
+
+    .footer-min-legal {
+      gap: 0.15rem 0.85rem;
+    }
+  }
+
+  /* ==========================================================================
+     Click ink: a flat square pulse on links and buttons
+     ========================================================================== */
+  .click-ink {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 400;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border: 1px solid var(--accent-ink);
+    pointer-events: none;
+    animation: click-ink 420ms var(--ease-out) forwards;
+  }
+
+  @keyframes click-ink {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.45) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.4) rotate(45deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .click-ink {
+      display: none;
+    }
+  }
+
+  /* ==========================================================================
+     Boot sequence: one flat lockup, under a second, no gradients or shadows
+     ========================================================================== */
+  .boot {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    background: var(--deep);
+    color: var(--white);
+    pointer-events: none;
+    animation: boot-out 180ms 820ms var(--ease-out) both;
+  }
+
+  .boot-lock {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    width: min(84vw, 20rem);
+    text-align: center;
+  }
+
+  .boot-rule {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: var(--lilac);
+    transform-origin: left center;
+    animation: boot-rule 260ms var(--ease-out) both;
+  }
+
+  .boot-mark {
+    width: 84px;
+    height: auto;
+    animation: boot-mark 520ms 140ms var(--ease-out) both;
+  }
+
+  .boot-word {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    animation: boot-fade 260ms 430ms var(--ease-out) both;
+  }
+
+  .boot-note {
+    margin: 0;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lilac);
+    animation: boot-fade 260ms 520ms var(--ease-out) both;
+  }
+
+  @keyframes boot-rule {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes boot-mark {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(6px);
+    }
+    to {
+      clip-path: inset(0);
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes boot-fade {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes boot-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boot {
+      display: none;
+    }
+  }
+
+  /* ==========================================================================
+     Branding tidbit ribbon: inner pages
+     ========================================================================== */
+  .tidbit-ribbon {
+    background: var(--deep);
+    border-block-end: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .tidbit-ribbon-inner {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    width: min(100% - (var(--gutter) * 2), var(--container));
+    max-width: none;
+    margin-inline: auto;
+    padding-block: 0.7rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .tidbit-ribbon-label {
+    flex: 0 0 auto;
+    color: var(--lilac);
+  }
+
+  .tidbit-ribbon-text {
+    color: #e7e0ee;
+  }
+
+  @media (max-width: 767.98px) {
+    .tidbit-ribbon-inner {
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-block: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+  }
+}

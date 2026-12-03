@@ -1,16 +1,16 @@
 # Logo bootup and crisp motion plan
 
-**Status:** plan only. Nothing in this document is implemented yet.
+**Status:** implemented on 3 December 2026, with the differences recorded in section 2.5. The PNG clip reveal shipped; the SVG line draw remains an option.
 **Baseline:** 3 December 2026, after the full-screen index, the bottom Start panel and the single-scroll home fix.
 
 ## 1. What already moves
 
 | Layer | State today |
 |---|---|
-| Home intro | `.start-screen.is-intro` runs a 1.4 s sequence once per session: rail wipe, tape wipe, title lockup, mark, services, lede and actions |
+| Home boot | `partials/boot.njk` runs a 1 s flat sequence once per tab session: hairline, mark reveal, wordmark, descriptor, fade out |
 | Page changes | Cross-document View Transitions: old root fades 160 ms, new root rises 4 px and fades 220 ms |
 | Scroll | CSS scroll-driven rise, translate only, 16 px over `cover 0%` to `cover 14%`; an IntersectionObserver fallback runs only where scroll timelines are missing |
-| Menus | Full-screen index fades and rises 8 px in 160 ms; Start opens upward from the bottom in 140 ms; the list scrolls inside the panel |
+| Menus | Full-screen index fades and rises 8 px in 160 ms; Start opens from the bottom right in 140 ms; the list scrolls inside the panel |
 | Feedback | Buttons press down 1 px; links and rows invert; the ticker runs with a pause control |
 | Reduced motion | Every duration collapses, view transitions stop, the intro is skipped, content stays fully visible |
 
@@ -46,10 +46,20 @@ Do not redraw or reinterpret the mark. If an SVG cannot be traced faithfully fro
 
 - Run only on `/` and only when `sessionStorage["advegen-boot"]` is absent.
 - Set the flag before the first frame so a reload in the same tab skips it.
-- Skip entirely when `prefers-reduced-motion: reduce`, when scripts are unavailable, when `?noboot` is present, and on back/forward-cache restores.
-- Any pointer, key or wheel event during the sequence jumps to the final frame immediately.
+- Skip entirely when `prefers-reduced-motion: reduce`, when `?noboot` is present, and when the tab has already played it. No-JS is handled by the CSS timeline: the overlay fades itself out and is never focusable.
+- Any pointer or key event during the sequence removes the overlay immediately.
 - The overlay is `aria-hidden="true"`, has no focusable children and does not trap focus. The skip link and `<main>` keep their normal order.
-- A blocking 300-byte `boot.js` in `<head>` adds `html.is-booting` before the first paint, so there is no flash of the page before the overlay. The main bundle runs the timeline. Without that class the overlay is `display: none`, which is the no-JS and reduced-motion state.
+- No blocking script is used. The overlay is server-rendered on `/`, the CSS timeline starts at first paint, and `main.ts` only removes the node, sets the session flag and handles input. The overlay is `pointer-events: none`, so it never blocks a click.
+
+### 2.5 What shipped
+
+| Time | Applied |
+|---|---|
+| 0 to 260 ms | A 1 px lilac rule scales from the left inside a 20 rem lockup |
+| 140 to 660 ms | `logo-reverse-160.png` reveals through `clip-path` with a 6 px rise |
+| 430 to 690 ms | The wordmark fades up |
+| 520 to 780 ms | The descriptor fades up |
+| 820 to 1000 ms | The overlay fades out; `main.ts` removes it at 1000 ms |
 
 ### 2.4 Performance rules
 
@@ -97,7 +107,7 @@ The boot overlay's hairline and the home tape hairline share a coordinate. When 
 
 - No letter-by-letter typing of headings.
 - No parallax on text, no tilt on cards, no magnetic links.
-- No custom cursor.
+- No custom cursor image. The operating system pointer stays visible. A 420 ms square click ink marks activation at pointer-down, is limited to non-coarse pointers and reduced-motion off, and never replaces the cursor.
 - No loading percentage or artificial delay.
 - No animation on the logo in the top bar during navigation; the mark stays still and lets the page move.
 - No motion on the home service rows beyond hover and focus.
@@ -107,7 +117,7 @@ The boot overlay's hairline and the home tape hairline share a coordinate. When 
 | Phase | Scope | Exit criteria |
 |---|---|---|
 | **B0. Decide the asset** | Trace or commission an SVG monogram, or confirm the PNG clip path | The mark is exact, one file, under 2 KB inline |
-| **B1. Boot layer** | `boot.js` gate, overlay markup, CSS timeline, session flag, skip rules | First visit plays in under 900 ms; reload, no-JS and reduced motion show no overlay |
+| **B1. Boot layer** | `boot.js` gate, overlay markup, CSS timeline, session flag, skip rules | Implemented: `partials/boot.njk`, `vision.css`, `main.ts`; first visit plays in under 1000 ms; reload, no-JS and reduced motion show no lasting overlay |
 | **B2. Crisp pass** | Link rules, press states, index and Start stagger, theme snap, form states | Every interaction responds within 90 ms; no layout shift |
 | **B3. Transition tuning** | View transition timing, shared hairline alignment, scroll reveal distances | No flash, no double entrance, no scroll jump |
 | **B4. Measure and prune** | Lighthouse, trace, axe, 4x CPU throttle, 320 px and 1440 px | Budgets in section 2.4 hold; remove any effect that fails |
