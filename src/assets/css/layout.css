@@ -106,7 +106,7 @@
     border-block-end-color: var(--accent-ink);
   }
 
-  /* Native disclosure menu — no JS required */
+  /* Native disclosure menu: no JS required */
   .menu {
     position: relative;
   }

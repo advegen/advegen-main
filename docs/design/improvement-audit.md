@@ -1,6 +1,8 @@
-# Improvement audit — 2 December 2026
+# Improvement audit: 2 December 2026
 
 A full pass over the built site: code, tokens, copy, responsive behaviour, theming, accessibility, SEO/AEO, forms and operations. Every finding has an owner-facing priority and a status. Resolved items were changed and re-verified; open items are recommendations, not hidden defects.
+
+> **Update, December 2026:** The site was simplified from 15 routes to 9 public routes. About became Meet Advegen, the person pages became Meet the team, project detail routes were folded into Work, and the Index drawer was replaced by a three-line menu. The Start menu was rebuilt as a compact Windows 98 popover. Em dashes were removed from the source and are now banned by the brand guard. Findings below that mention About, Muhammad Ali, Abdul Hadi, project detail pages, partners, target/delivered brands or the Index drawer describe the earlier state and are retained as history. The current navigation model is documented in [navigation-audit.md](navigation-audit.md) and [ui-spec-integration.md](ui-spec-integration.md).
 
 **Scope reviewed:** all 15 HTML routes plus `sitemap.xml`, `robots.txt` and `llms.txt`, both layouts, seven CSS layers, TypeScript behaviour, `site.json` / `services.json`, sitemap, robots, `llms.txt`, JSON-LD, CI and Pages workflows, backup procedure and documentation.
 
@@ -10,14 +12,14 @@ A full pass over the built site: code, tokens, copy, responsive behaviour, themi
 
 | Priority | Found | Resolved this pass | Open |
 |---|---|---|---|
-| P0 — launch blocker | 4 | 0 | 4 |
-| P1 — high value | 17 | 8 | 9 |
-| P2 — polish / later | 17 | 7 | 10 |
+| P0: launch blocker | 4 | 0 | 4 |
+| P1: high value | 17 | 8 | 9 |
+| P2: polish / later | 17 | 7 | 10 |
 | **Total** | **38** | **15** | **23** |
 
 “Resolved” counts every fix verified in this pass, including the correctness and accessibility items below. The four P0 items were already documented as launch prerequisites and remain open.
 
-## 1a. Follow-up pass — navigation and interaction
+## 1a. Follow-up pass: navigation and interaction
 
 A second pass answered a direct brief: the site read as static, and the ecosystem needed a menu of its own. These are additive and verified; the totals above describe the theme/mobile pass and are unchanged.
 
@@ -25,7 +27,7 @@ A second pass answered a direct brief: the site read as static, and the ecosyste
 |---|---|---|---|---|
 | N-01 | Navigation | One drawer tried to hold both the site map and the ecosystem | Split into **Index** (site routes) and **Start** (projects, Muhammad Ali, playbook, partners, target/delivered brands, Brandvegen), each a native `<dialog>` with a footer switch to the other. | P1 |
 | N-02 | Honesty | Ecosystem destinations that do not exist would become dead links | `site.startMenu` carries a status per row; Brandvegen renders as a non-interactive `In build` row. Partners and target/delivered brands deep-link to real `/work/` anchors (`#partners`, `#fit`, `#projects`). | P1 |
-| N-03 | Motion | Everything below the fold appeared at once, so scrolling felt inert | CSS scroll-driven section rise (`animation-timeline: view()`), cross-document View Transitions and 1px press states — no library, no observers. | P1 |
+| N-03 | Motion | Everything below the fold appeared at once, so scrolling felt inert | CSS scroll-driven section rise (`animation-timeline: view()`), cross-document View Transitions and 1px press states: no library, no observers. | P1 |
 | N-04 | Pointer | Desktop had only the native pointer | Custom ring/dot/label cursor on fine pointers, with target, press and navigation states; re-parented into open dialogs; skipped for coarse pointers and reduced motion. | P2 |
 | N-05 | Mobile | Notched devices and short frames were not handled | `viewport-fit=cover` + safe-area insets on bars, start screen rows and tapes; `.topbar-cta` hides below 900px so the 768px bar no longer wraps. | P2 |
 | N-06 | Install | No manifest or maskable icon | `src/manifest.njk` with path-aware `start_url`/`scope`, `#43225e` theme colour and a generated 192px icon; 512 already existed. | P2 |
@@ -54,14 +56,14 @@ The orb and 3D accents are specified in [interaction-and-motion-analysis.md](int
 | F-14 | Docs | Screenshots showed the old founder route and light mode only | Regenerated every screenshot, added desktop/mobile dark captures, updated README, docs index and UI map. | P2 |
 | F-15 | Sitemap | Only one of three project pages was listed; paginated pages were absent from `collections.all` | Added `addAllPagesToCollections: true` to the project template; sitemap now lists all three project URLs. | P1 |
 
-## 2. Open — P0 launch blockers
+## 2. Open: P0 launch blockers
 
 1. **Form key is a placeholder.** `site.form.accessKey` is `REPLACE_WITH_WEB3FORMS_ACCESS_KEY`, so live submissions are rejected. Create the Web3Forms key, lock it to the production domain, then test success and failure paths.
 2. **`hello@advegen.com` is not provisioned.** The address appears in the header, footer, contact page, form fallback and schema (`emailIsPlaceholder: true`). Create the mailbox or change `site.email` before launch.
 3. **Custom domain is not connected.** GitHub Pages still serves the project URL. At launch: add `CNAME`, set `PATH_PREFIX=/`, set `SITE_URL=https://advegen.com`, and enable Enforce HTTPS.
 4. **Decap CMS has no OAuth proxy.** `/admin` loads but cannot authenticate. Deploy a small proxy and set `base_url` in `src/admin/config.yml`, or remove the CMS from the public build.
 
-## 3. Open — P1 next
+## 3. Open: P1 next
 
 1. **No permissioned proof.** Work is honest but limited to Advegen’s own projects. Two or three client case studies with written permission and a measurable outcome would do more for conversion than any visual change.
 2. **No analytics.** Goatcounter is wired but disabled, so there is no data on enquiries or page performance. A privacy-friendly counter needs a CSP `connect-src` update.
@@ -73,7 +75,7 @@ The orb and 3D accents are specified in [interaction-and-motion-analysis.md](int
 8. **Editorial is mentioned but disabled.** `llms.txt` and Work reference the Brand Breakdown series, while `site.editorial.enabled` is false and `/resources/` does not exist. Publish or soften the wording before launch.
 9. **No automated accessibility check.** CI validates HTML and brand values but does not run axe/Lighthouse. Add a smoke test for the home, contact and drawer states.
 
-## 4. Open — P2 polish
+## 4. Open: P2 polish
 
 1. **One shared OG image.** Per-page social images would improve share previews for services, Work and Muhammad Ali.
 2. **Raster-only logo.** The Brand Kit supplies no SVG; request one before large-format or print use.

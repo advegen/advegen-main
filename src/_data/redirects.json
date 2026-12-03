@@ -1,0 +1,10 @@
+[
+  { "from": "index", "to": "/" },
+  { "from": "about", "to": "/meet-advegen/" },
+  { "from": "muhammad-ali", "to": "/team/" },
+  { "from": "abdul-hadi", "to": "/team/" },
+  { "from": "ali-nisar", "to": "/team/" },
+  { "from": "work/advegen-method", "to": "/services/#content" },
+  { "from": "work/brand-breakdowns", "to": "/work/" },
+  { "from": "work/advegen-website", "to": "/meet-advegen/" }
+]

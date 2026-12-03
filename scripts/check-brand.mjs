@@ -10,7 +10,8 @@ const bans = [
   { re: /linear-gradient|radial-gradient|conic-gradient/i, why: "gradients are banned" },
   { re: /box-shadow\s*:/i, why: "box-shadow is banned" },
   { re: /text-shadow\s*:/i, why: "text-shadow is banned" },
-  { re: /backdrop-filter\s*:/i, why: "glassmorphism is banned" }
+  { re: /backdrop-filter\s*:/i, why: "glassmorphism is banned" },
+  { re: /—/, why: "em dashes are banned; use a comma, colon or full stop" }
 ];
 
 let failures = 0;

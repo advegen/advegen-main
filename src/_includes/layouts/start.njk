@@ -9,20 +9,20 @@
 
   <div class="start-screen">
     <div class="start-mobilebar">
-      <a class="topbar-brand" href="/" aria-label="Advegen — home">
+      <a class="topbar-brand" href="/" aria-label="Advegen, home">
         {% include "partials/brand-mark.njk" %}
       </a>
       <div class="start-mobile-actions">
         {% set themeToggleClass = "" %}{% include "partials/theme-toggle.njk" %}
         <button class="index-button start-button" type="button" data-start-open>Start</button>
-        <a class="index-button" href="/index/" data-index-open>Index</a>
+        {% set menuId = "mobile" %}{% include "partials/site-menu.njk" %}
       </div>
     </div>
 
-    <aside class="start-rail" aria-label="Start">
-      <button class="start-trigger" type="button" data-start-open aria-label="Open the start menu">
+    <aside class="start-rail" aria-label="Studio">
+      <span class="start-trigger" aria-hidden="true">
         {% include "partials/brand-mark.njk" %}
-      </button>
+      </span>
       <p class="start-axis">Advegen // Strategy-led branding</p>
       <a class="start-contact" href="/contact/">Contact</a>
     </aside>
@@ -33,11 +33,9 @@
       </div>
       {% set themeToggleClass = "theme-toggle--bar" %}{% include "partials/theme-toggle.njk" %}
       <button class="start-index start-index--start" type="button" data-start-open>
-        Start <span>07</span>
+        Start
       </button>
-      <a class="start-index" href="/index/" data-index-open>
-        Index <span>05</span>
-      </a>
+      {% set menuId = "tape" %}{% include "partials/site-menu.njk" %}
     </div>
 
     <main id="main" class="start-stage" tabindex="-1">
@@ -50,11 +48,11 @@
         <div class="cover-body">
           <div class="cover-copy">
             <h1 class="cover-title">
-              <span class="visually-hidden">Advegen — </span>Branding built
+              <span class="visually-hidden">Advegen: </span>Branding built
               <span>on strategy.</span>
             </h1>
 
-            <p class="start-lede">A strategy-led branding and consulting studio. Branding, search, content and social — with strategy across every channel.</p>
+            <p class="start-lede">A strategy-led branding and consulting studio. Branding, search, content and social, with strategy across every channel.</p>
 
             <div class="start-actions">
               <a class="btn" href="/contact/">Start a project</a>
@@ -62,10 +60,10 @@
             </div>
 
             <nav class="cover-nav" aria-label="Primary">
-              <a href="/about/">About</a>
+              <a href="/meet-advegen/">Meet Advegen</a>
+              <a href="/team/">Meet the team</a>
               <a href="/work/">Work</a>
-              <a href="/contact/">Contact</a>
-              <a href="/index/">All pages</a>
+              <a href="/brandvegen/">Brandvegen</a>
             </nav>
 
           </div>
@@ -123,7 +121,6 @@
     </div>
   </div>
 
-  {% include "partials/index-drawer.njk" %}
   {% include "partials/start-menu.njk" %}
   <script type="module" src="/assets/js/main.js"></script>
 </body>

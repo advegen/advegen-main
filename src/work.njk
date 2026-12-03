@@ -1,8 +1,8 @@
 ---
 layout: layouts/base.njk
-pageIndex: "04 / Work"
-title: "Work — Public proof, in progress | Advegen"
-description: "Client work is shared with permission, not displayed by default. See the systems we are building publicly, how we select projects, and the partners we work with."
+pageIndex: "05 / Work"
+title: "Work: current projects and previous work"
+description: "Advegen's current projects are Emplowise and Brandvegen. The next project can be you. The previous project was AWS Community Day Karachi 2026."
 ogType: website
 ---
 <section class="page-intro">
@@ -14,8 +14,8 @@ ogType: website
       </ol>
     </nav>
     <p class="label">Work</p>
-    <h1>Public proof, in progress.</h1>
-    <p class="lede">Client work is shared in conversation, with permission. What we can show publicly is the system we use, the projects we are building, and the way we decide who to work with.</p>
+    <h1>Work, in public.</h1>
+    <p class="lede">The projects Advegen is building now, the one before this, and the open place for the next. Client work is still shared in conversation, with permission.</p>
   </div>
 </section>
 
@@ -26,119 +26,73 @@ ogType: website
         <p class="label">On-going projects</p>
         <h2>What we are building now.</h2>
       </div>
-      <p class="lede">These are Advegen's own projects. They are documented because they show the work more honestly than a logo wall.</p>
+      <p class="lede">These are Advegen's own projects. They are public because the work is easier to judge when it is visible.</p>
     </div>
 
     <div class="case-list">
-      {% for project in collections.projects %}
-        <a class="case-card" href="/work/{{ project.data.slug }}/">
+      {% for project in work.ongoing %}
+        {% if project.url %}
+          <a class="case-card" id="{{ project.id }}" href="{{ project.url }}">
+        {% else %}
+          <article class="case-card" id="{{ project.id }}">
+        {% endif %}
+            <div>
+              <span class="status">{{ project.status }}</span>
+              <h3>{{ project.title }}</h3>
+              <div class="tags mt-1">
+                {% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+              </div>
+            </div>
+            <div>
+              <p>{{ project.summary }}</p>
+              {% if project.url %}
+                <p class="mt-4"><span class="link-arrow">{% if project.id == "next" %}Get in touch{% else %}Read more{% endif %}</span></p>
+              {% endif %}
+            </div>
+        {% if project.url %}</a>{% else %}</article>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist" id="previous">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">Previous project</p>
+        <h2>The work before this.</h2>
+      </div>
+      <p class="lede">A completed project, kept public as part of the record.</p>
+    </div>
+
+    <div class="case-list">
+      {% for project in work.previous %}
+        <article class="case-card" id="{{ project.id }}">
           <div>
-            <span class="status">{{ project.data.status }}</span>
-            <h3>{{ project.data.title }}</h3>
+            <span class="status">{{ project.status }}</span>
+            <h3>{{ project.title }}</h3>
             <div class="tags mt-1">
-              {% for tag in project.data.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+              {% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
             </div>
           </div>
           <div>
-            <p>{{ project.data.summary }}</p>
-            <p class="mt-4"><span class="link-arrow">Read the project</span></p>
+            <p>{{ project.summary }}</p>
           </div>
-        </a>
+        </article>
       {% endfor %}
     </div>
-
-    <div class="notice mt-4">
-      <strong>About client work.</strong> Case studies are published only when a client agrees and the numbers are real. Until then, we would rather show you how we think than borrow credibility we have not earned.
-    </div>
   </div>
 </section>
 
-<section class="section section--mist">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <p class="label">Selected engagements</p>
-        <h2>What a case study would show.</h2>
-      </div>
-      <p class="lede">When we publish a project, it follows the same structure: the baseline, the decision, the result. No vanity metrics.</p>
-    </div>
-    <div class="grid-3">
-      <article class="card">
-        <span class="num">01</span>
-        <h3>Baseline</h3>
-        <p>Where the brand was before the work: perception, visibility, message and the constraint that mattered.</p>
-      </article>
-      <article class="card">
-        <span class="num">02</span>
-        <h3>Decision</h3>
-        <p>The strategic choice we made and why. The alternatives we rejected and what they would have cost.</p>
-      </article>
-      <article class="card">
-        <span class="num">03</span>
-        <h3>Result</h3>
-        <p>What changed, measured where possible. If a number cannot be verified, it is described, not invented.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="partners">
+<section class="section">
   <div class="container split split--wide">
     <div>
-      <p class="label">Partner agencies</p>
-      <h2>A small network, by design.</h2>
+      <p class="label">The next project</p>
+      <h2>The next project can be you.</h2>
     </div>
     <div>
-      <p class="lede">Advegen delivers directly, and collaborates with specialists when a project needs them. Partner names are published only when both sides agree to it.</p>
-      <ul class="row-list">
-        <li>
-          <span class="num">01</span>
-          <span class="term">Build</span>
-          <p class="desc">Web development and technical implementation partners.</p>
-        </li>
-        <li>
-          <span class="num">02</span>
-          <span class="term">Production</span>
-          <p class="desc">Photography, video and motion specialists.</p>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <span class="term">Reach</span>
-          <p class="desc">Media buying and distribution partners where a campaign requires it.</p>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section section--wash" id="fit">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <p class="label">Selective fit</p>
-        <h2>Who we work with — and who we don't.</h2>
-      </div>
-      <p class="lede">A clear fit filter saves both sides time. This is not a target list; it is an honest description of where the work goes well.</p>
-    </div>
-    <div class="fit-grid">
-      <div class="fit-col">
-        <h3>Good fit</h3>
-        <ul>
-          <li>Growing businesses that have outgrown their current brand</li>
-          <li>Established companies in transformation</li>
-          <li>Founders and leaders willing to be involved in the thinking</li>
-          <li>Teams that value research and clear scope</li>
-        </ul>
-      </div>
-      <div class="fit-col fit-col--no">
-        <h3>Not a fit</h3>
-        <ul>
-          <li>Requests for a logo with no strategy behind it</li>
-          <li>Projects that need guaranteed rankings or AI placement</li>
-          <li>Briefs built on invented claims or fake scarcity</li>
-          <li>Work that requires publishing terms we cannot disclose</li>
-        </ul>
-      </div>
+      <p class="lede">If you are building a brand and know what is not working, start there. Bring the business, the constraint and the timeline. We will reply with an honest view of fit.</p>
+      <p><a class="btn" href="/contact/">Get in touch</a></p>
     </div>
   </div>
 </section>

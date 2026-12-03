@@ -22,16 +22,6 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("dump", (v) => JSON.stringify(v));
 
-  eleventyConfig.addCollection("projects", (api) =>
-    api.getFilteredByGlob("src/content/projects/*.md").sort((a, b) => a.data.order - b.data.order)
-  );
-  eleventyConfig.addCollection("partners", (api) =>
-    api.getFilteredByGlob("src/content/partners/*.md").sort((a, b) => a.data.order - b.data.order)
-  );
-  eleventyConfig.addCollection("resources", (api) =>
-    api.getFilteredByGlob("src/content/resources/*.md")
-  );
-
   return {
     dir: {
       input: "src",

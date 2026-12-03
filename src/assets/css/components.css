@@ -745,7 +745,7 @@
     }
   }
 
-  /* ---------- Custom pointer — fine devices only ---------- */
+  /* ---------- Custom pointer: fine devices only ---------- */
   .cursor {
     display: none;
   }

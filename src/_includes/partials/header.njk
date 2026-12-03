@@ -1,6 +1,6 @@
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="topbar-brand" href="/" aria-label="Advegen — home">
+    <a class="topbar-brand" href="/" aria-label="Advegen, home">
       {% include "partials/brand-mark.njk" %}
     </a>
 
@@ -9,7 +9,7 @@
     <div class="topbar-actions">
       {% include "partials/theme-toggle.njk" %}
       <button class="index-button start-button" type="button" data-start-open data-cursor-label="Start">Start</button>
-      <a class="index-button" href="/index/" data-index-open data-cursor-label="Index">Index</a>
+      {% set menuId = "header" %}{% include "partials/site-menu.njk" %}
       <a class="btn topbar-cta" href="/contact/">Start a project</a>
     </div>
   </div>

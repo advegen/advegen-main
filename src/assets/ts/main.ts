@@ -19,7 +19,7 @@ if (servicesTape && tickerToggle) {
 }
 
 // ---------------------------------------------------------------------------
-// Custom pointer — constructed only for fine pointers, moved into dialogs so
+// Custom pointer: constructed only for fine pointers, moved into dialogs so
 // it stays above the top layer while a menu is open.
 // ---------------------------------------------------------------------------
 const cursor = document.createElement("div");
@@ -137,13 +137,12 @@ const placeCursor = (host?: HTMLElement) => {
 }
 
 // ---------------------------------------------------------------------------
-// Dialogs — the index (site) and start menu (ecosystem)
+// Dialog: the compact Start menu
 // ---------------------------------------------------------------------------
 type DialogController = {
   dialog: HTMLDialogElement;
   open: (returnFocus?: HTMLElement) => void;
   close: (restoreFocus?: boolean) => void;
-  origin: () => HTMLElement | null;
 };
 
 // Older browsers (and some in-app webviews) have <dialog> but no showModal.
@@ -194,6 +193,9 @@ const bindDialog = (
 
     dialog.showModal();
     document.body.classList.add("dialog-open");
+    document.querySelectorAll<HTMLDetailsElement>("[data-site-menu][open]").forEach((menu) => {
+      menu.open = false;
+    });
     placeCursor(dialog);
   };
 
@@ -282,38 +284,54 @@ const bindDialog = (
     if (event.target === dialog) close();
   });
 
-  return { dialog, open, close, origin: () => returnFocus };
+  return { dialog, open, close };
 };
 
-const indexDialog = bindDialog(
-  document.querySelector<HTMLDialogElement>("#index-drawer"),
-  "[data-index-open]",
-  "[data-index-close]"
-);
-
-const startDialog = bindDialog(
+bindDialog(
   document.querySelector<HTMLDialogElement>("#start-menu"),
   "[data-start-open]",
   "[data-start-close]",
-  "/index/#ecosystem"
+  "/work/"
 );
 
-const visibleTrigger = (selector: string) =>
-  Array.from(document.querySelectorAll<HTMLElement>(selector)).find(
-    (element) => element.getClientRects().length > 0
-  );
+// ---------------------------------------------------------------------------
+// Site menu: a native <details> dropdown. JavaScript only adds the expected
+// close behaviours; the menu itself works with no script at all.
+// ---------------------------------------------------------------------------
+const siteMenus = Array.from(document.querySelectorAll<HTMLDetailsElement>("[data-site-menu]"));
 
-document.querySelectorAll<HTMLButtonElement>("[data-switch]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const from = button.closest("dialog");
-    const source = from === indexDialog?.dialog ? indexDialog : startDialog;
-    const target = button.dataset.switch === "start" ? startDialog : indexDialog;
-    const origin =
-      source?.origin() ??
-      visibleTrigger(button.dataset.switch === "start" ? "[data-start-open]" : "[data-index-open]");
+const closeSiteMenus = (except?: HTMLDetailsElement) => {
+  siteMenus.forEach((menu) => {
+    if (menu !== except) menu.open = false;
+  });
+};
 
-    source?.close(false);
-    window.requestAnimationFrame(() => target?.open(origin ?? undefined));
+siteMenus.forEach((menu) => {
+  const summary = menu.querySelector<HTMLElement>("summary");
+
+  menu.addEventListener("toggle", () => {
+    if (menu.open) closeSiteMenus(menu);
+  });
+
+  menu.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    event.preventDefault();
+    menu.open = false;
+    summary?.focus();
+  });
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.open = false;
+    });
+  });
+});
+
+document.addEventListener("pointerdown", (event) => {
+  const target = event.target as Node | null;
+  if (!target) return;
+  siteMenus.forEach((menu) => {
+    if (menu.open && !menu.contains(target)) menu.open = false;
   });
 });
 
@@ -325,12 +343,13 @@ window.addEventListener("pageshow", (event) => {
   document.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach((dialog) => {
     dialog.close();
   });
+  closeSiteMenus();
   document.body.classList.remove("dialog-open");
   placeCursor();
 });
 
 // ---------------------------------------------------------------------------
-// Start-screen intro — plays once per session, skipped on reduced motion
+// Start-screen intro: plays once per session, skipped on reduced motion
 // ---------------------------------------------------------------------------
 const startScreen = document.querySelector<HTMLElement>(".start-screen");
 

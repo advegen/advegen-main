@@ -1,0 +1,42 @@
+{
+  "ongoing": [
+    {
+      "id": "emplowise",
+      "title": "Emplowise",
+      "status": "In progress",
+      "year": "2026",
+      "summary": "A product project in progress. The brand story and public details are being prepared for release.",
+      "tags": ["Product", "Brand"],
+      "url": ""
+    },
+    {
+      "id": "brandvegen",
+      "title": "Brandvegen",
+      "status": "Cohort in preparation",
+      "year": "2026",
+      "summary": "A cohort for people who want to become brand managers, brand strategists or brand marketers, or learn brand marketing from the ground up.",
+      "tags": ["Education", "Brand marketing"],
+      "url": "/brandvegen/"
+    },
+    {
+      "id": "next",
+      "title": "The next project can be you",
+      "status": "Open",
+      "year": "2026",
+      "summary": "If you are building a brand and know what is not working, start there. Bring the business, the constraint and the timeline.",
+      "tags": ["Client work"],
+      "url": "/contact/"
+    }
+  ],
+  "previous": [
+    {
+      "id": "aws-community-day-karachi-2026",
+      "title": "AWS Community Day Karachi 2026",
+      "status": "Completed",
+      "year": "2026",
+      "summary": "Advegen's previous project: the AWS Community Day Karachi 2026 community event, which brought the city's cloud community together for a day of talks and workshops.",
+      "tags": ["Community", "Event"],
+      "url": ""
+    }
+  ]
+}

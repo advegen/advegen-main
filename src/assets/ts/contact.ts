@@ -100,7 +100,7 @@ if (form) {
 
       form.reset();
       setStatus(
-        "Thank you — your enquiry has been sent. We reply to fit enquiries within two working days.",
+        "Thank you. Your enquiry has been sent. We reply to fit enquiries within two working days.",
         "success"
       );
       form.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute("aria-invalid"));

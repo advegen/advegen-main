@@ -1,0 +1,40 @@
+<details class="site-menu" data-site-menu>
+  <summary class="site-menu-toggle" data-cursor-label="Menu">
+    <span class="site-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="visually-hidden">Site menu</span>
+  </summary>
+
+  <div class="site-menu-panel">
+    <div class="site-menu-head">
+      <p class="label">Advegen / Pages</p>
+      <a class="site-menu-contact" href="/contact/">Start a project</a>
+    </div>
+
+    {% for group in site.menu %}
+      <nav class="site-menu-group" aria-label="{{ group.label }} menu, {{ menuId or 'site' }}">
+        <p class="site-menu-label">{{ group.label }}</p>
+        <ul>
+          {% for item in group.items %}
+            {% set exact = page.url == item.url %}
+            {% set section = item.url != "/" and not ("#" in item.url) and page.url | startsWith(item.url) %}
+            <li>
+              <a href="{{ item.url }}"
+                {% if exact %}aria-current="page"{% elif section %}aria-current="true"{% endif %}>
+                <span class="site-menu-num">{{ item.num }}</span>
+                <span class="site-menu-text">
+                  <span class="site-menu-name">{{ item.label }}</span>
+                  <span class="site-menu-note">{{ item.note }}</span>
+                </span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endfor %}
+
+    <div class="site-menu-foot">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a>
+    </div>
+  </div>
+</details>

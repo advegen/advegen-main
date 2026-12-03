@@ -1,58 +1,44 @@
 <dialog class="start-menu" id="start-menu" aria-labelledby="start-menu-title">
-  <div class="start-menu-inner">
-    <div class="start-menu-head">
-      <p class="label" id="start-menu-title">Start / Advegen ecosystem</p>
-      <button class="start-close" type="button" data-start-close>Close</button>
-    </div>
+  <div class="start-titlebar">
+    <span class="start-title" id="start-menu-title">
+      <span class="start-title-mark" aria-hidden="true">A</span>
+      Advegen
+    </span>
+    <button class="start-close" type="button" data-start-close aria-label="Close the Start menu">×</button>
+  </div>
 
-    <div class="start-menu-body">
-      <div class="start-menu-brand">
-        <img src="/assets/img/brand/logo-reverse-512.png" alt="" width="512" height="459">
-        <div class="start-menu-statement">
-          <p class="label">Strategy across every channel</p>
-          <p class="start-menu-philosophy">Understand people.<br>Shape perception.<br>Build brands.</p>
-        </div>
-        <p class="start-menu-note">Seven places. The index stays for the site; start opens the wider ecosystem.</p>
-      </div>
+  <div class="start-shell">
+    <div class="start-menu-rail" aria-hidden="true"><span>Advegen / 2026</span></div>
 
-      <nav class="start-menu-nav" aria-label="Advegen ecosystem">
-        <ol class="start-list">
-          {% for item in site.startMenu %}
-            <li>
-              {% if item.url %}
-                <a class="start-item" href="{{ item.url }}" data-cursor-label="Open"{% if page.url == item.url %} aria-current="page"{% endif %}>
-                  <span class="start-item-num">{{ item.num }}</span>
-                  <span class="start-item-main">
+    <div class="start-menu-main">
+      <p class="start-menu-lede">Strategy across every channel.</p>
+
+      {% for group in site.startMenu %}
+        <div class="start-group">
+          <p class="start-group-label">{{ group.label }}</p>
+          <ul class="start-list">
+            {% for item in group.items %}
+              <li>
+                <a class="start-item" href="{{ item.url }}"
+                  {% if page.url == item.url %}aria-current="page"{% endif %}
+                  data-cursor-label="Open">
+                  <span class="start-item-icon" aria-hidden="true">{{ item.glyph }}</span>
+                  <span class="start-item-text">
                     <span class="start-item-label">{{ item.label }}</span>
                     <span class="start-item-desc">{{ item.desc }}</span>
                   </span>
-                  <span class="start-item-status">{{ item.status }}</span>
-                  <span class="start-item-arrow" aria-hidden="true">↗</span>
+                  {% if item.status %}<span class="start-item-status">{{ item.status }}</span>{% endif %}
                 </a>
-              {% else %}
-                <div class="start-item is-pending">
-                  <span class="start-item-num">{{ item.num }}</span>
-                  <span class="start-item-main">
-                    <span class="start-item-label">{{ item.label }}</span>
-                    <span class="start-item-desc">{{ item.desc }}</span>
-                  </span>
-                  <span class="start-item-status">{{ item.status }}</span>
-                  <span class="start-item-arrow" aria-hidden="true">·</span>
-                </div>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ol>
-      </nav>
-    </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
 
-    <div class="start-menu-foot">
-      <p class="start-menu-links">
-        <button class="start-link" type="button" data-switch="index">Index / site navigation</button>
-        <a href="/contact/">Start a project</a>
+      <div class="start-menu-foot">
+        <span class="start-foot-label">Advegen / 2026</span>
         <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </p>
-      <p class="label">07 places / 2026</p>
+      </div>
     </div>
   </div>
 </dialog>

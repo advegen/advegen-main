@@ -1,0 +1,169 @@
+---
+layout: layouts/base.njk
+pageIndex: "02 / Meet Advegen"
+title: "Meet Advegen: a strategy-led branding studio"
+description: "Meet Advegen, the studio behind the work. The philosophy, vision, operating standards and the research framework that shape every brand project."
+ogType: website
+---
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "Meet Advegen",
+  "url": "{{ siteUrl }}/meet-advegen/",
+  "mainEntity": { "@id": "{{ siteUrl }}/#organization" }
+}
+</script>
+{% endblock %}
+
+<section class="page-intro">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Meet Advegen</li>
+      </ol>
+    </nav>
+    <p class="label">Meet Advegen</p>
+    <h1>A studio built around a single question.</h1>
+    <p class="lede">Why do some brands become part of how people think, while others stay invisible? Advegen exists to work on that question seriously.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--wide">
+    <div>
+      <p class="label">What Advegen is</p>
+    </div>
+    <div class="prose">
+      <p>Advegen is a strategy-led branding and consulting company. We help businesses build meaningful, recognisable brands through research, strategic thinking and purposeful execution.</p>
+      <p>The work connects three things that are usually separated: customer understanding, brand strategy and creative capability. A brand is not a logo with a story attached. It is the overall perception people develop through interactions and experiences.</p>
+      <p>We also publish. An editorial practice studies brand decisions in public, because the studio should be as accountable to its thinking as it is to its output.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="pullquote">
+      <p>Understand people. Shape perception. Build brands.</p>
+      <cite>The Advegen philosophy</cite>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">Philosophy</p>
+        <h2>Three verbs, in order.</h2>
+      </div>
+      <p class="lede">The order matters. Each stage depends on the one before it.</p>
+    </div>
+    <ul class="row-list">
+      <li>
+        <span class="num">01</span>
+        <span class="term">Understand people</span>
+        <p class="desc">Who they are, what they need, and what they already believe about the category. Research is not a phase we skip when the budget is tight.</p>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <span class="term">Shape perception</span>
+        <p class="desc">Positioning, message and identity, chosen deliberately. Perception is shaped by every interaction, so the decisions have to agree with each other.</p>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <span class="term">Build brands</span>
+        <p class="desc">Execution across the surfaces that matter: the site, the search presence, the content and the channels, held together by one strategy.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2">
+      <div>
+        <p class="label">Vision</p>
+        <h2>Brands that mean something.</h2>
+        <p class="lede">To help businesses build meaningful, recognisable brands through research, strategic thinking and purposeful execution.</p>
+      </div>
+      <div>
+        <p class="label">Mission</p>
+        <h2>Connect understanding to execution.</h2>
+        <p class="lede">To connect customer understanding, brand strategy and creative capability, so businesses can communicate their value clearly and build real relationships.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--wash" id="research">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">Research</p>
+        <h2>The framework behind the work.</h2>
+      </div>
+      <p class="lede">{{ research.intro }}</p>
+    </div>
+
+    <ul class="stat-grid">
+      {% for point in research.points %}
+        <li class="stat">
+          <span class="stat-value">{{ point.value }}</span>
+          <span class="stat-label">{{ point.label }}</span>
+          <p class="stat-detail">{{ point.detail }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <p class="stat-note">{{ research.note }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">Operating standards</p>
+        <h2>How we work, and what we refuse.</h2>
+      </div>
+      <p class="lede">These are not values on a wall. They are constraints we apply to every engagement.</p>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Research first</h3>
+        <p>We do not design before we understand. If the research contradicts the brief, we say so.</p>
+      </article>
+      <article class="card">
+        <h3>Scope before work</h3>
+        <p>Every project starts with agreed scope, deliverables, responsibilities and a timeline.</p>
+      </article>
+      <article class="card">
+        <h3>No invented proof</h3>
+        <p>We do not fabricate results, testimonials or scarcity. If we cannot evidence a claim, it does not go on the page.</p>
+      </article>
+      <article class="card">
+        <h3>You own the output</h3>
+        <p>Files, accounts and documentation are handed over. A brand should not be held hostage by its agency.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="container split split--wide">
+    <div>
+      <p class="label">The people</p>
+      <h2>Founder-led, with a small team.</h2>
+    </div>
+    <div>
+      <p class="lede">Muhammad Ali founded the studio and leads its strategy and brand work. Abdul Hadi contributes on a contract basis. The team page explains who does what.</p>
+      <p><a class="link-arrow" href="/team/">Meet the team</a></p>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.njk" %}

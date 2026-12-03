@@ -725,6 +725,161 @@
     letter-spacing: -0.04em;
   }
 
+  /* ---------- Research data points ---------- */
+  .stat-grid {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  @media (min-width: 640px) {
+    .stat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 980px) {
+    .stat-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .stat {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+    padding: var(--s-3);
+    background: var(--surface);
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .stat-detail {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-60);
+  }
+
+  .stat-note {
+    margin-block-start: var(--s-2);
+    max-width: 68ch;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--ink-40);
+  }
+
+  /* ---------- Team ---------- */
+  .team-grid {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  @media (min-width: 860px) {
+    .team-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .team-card {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    padding: var(--s-4);
+    border: 1px solid var(--line);
+    border-block-start: 2px solid var(--accent-ink);
+    background: var(--surface);
+  }
+
+  .team-monogram {
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--heading);
+  }
+
+  .team-body .status {
+    display: inline-block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    border-block-end: 1px solid var(--accent-ink);
+    padding-block-end: 0.1rem;
+  }
+
+  .team-body h2 {
+    margin-block: var(--s-2) 0.1rem;
+    font-size: var(--step-3);
+  }
+
+  .team-role {
+    margin: 0 0 var(--s-2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-40);
+  }
+
+  .team-body > p {
+    color: var(--ink-60);
+  }
+
+  .team-focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: var(--s-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .team-focus li {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--line);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    margin-block-start: var(--s-4);
+  }
+
   /* ---------- Mobile readability ---------- */
   @media (max-width: 767.98px) {
     .page-intro {

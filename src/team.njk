@@ -1,0 +1,119 @@
+---
+layout: layouts/base.njk
+pageIndex: "03 / Meet the team"
+title: "Meet the team: the people behind Advegen"
+description: "Meet the Advegen team. Muhammad Ali is the founder. Abdul Hadi contributes on a contract basis. The studio is small by design."
+ogType: website
+---
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "Meet the team",
+  "url": "{{ siteUrl }}/team/",
+  "mainEntity": {
+    "@type": "Organization",
+    "@id": "{{ siteUrl }}/#organization",
+    "founder": {
+      "@type": "Person",
+      "name": "Muhammad Ali",
+      "jobTitle": "Founder"
+    },
+    "employee": [
+      {
+        "@type": "Person",
+        "name": "Muhammad Ali",
+        "jobTitle": "Founder"
+      },
+      {
+        "@type": "Person",
+        "name": "Abdul Hadi",
+        "jobTitle": "Contract contributor"
+      }
+    ]
+  }
+}
+</script>
+{% endblock %}
+
+<section class="page-intro">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Meet the team</li>
+      </ol>
+    </nav>
+    <p class="label">Meet the team</p>
+    <h1>Small by design. Accountable by name.</h1>
+    <p class="lede">Advegen is founder-led. The work is done by a small team, with specialists brought in only when a project needs them.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="team-grid">
+      {% for person in site.team %}
+        <article class="team-card">
+          <div class="team-monogram" aria-hidden="true">{{ person.initials }}</div>
+          <div class="team-body">
+            <span class="status">{{ person.status }}</span>
+            <h2>{{ person.name }}</h2>
+            <p class="team-role">{{ person.role }}</p>
+            <p>{{ person.summary }}</p>
+            <ul class="team-focus">
+              {% for item in person.focus %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+            {% if person.linkedin %}
+              <p class="mt-4"><a class="link-arrow" href="{{ person.linkedin }}" rel="noopener">LinkedIn</a></p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="label">How the team works</p>
+        <h2>One standard, whoever does the work.</h2>
+      </div>
+      <p class="lede">A small team does not mean a small process. It means fewer layers between the thinking and the output.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Founder-led strategy</h3>
+        <p>Muhammad Ali leads positioning, messaging and the strategic decisions on every engagement.</p>
+      </article>
+      <article class="card">
+        <h3>Specialists per project</h3>
+        <p>Build, production and media partners are added when the scope requires them, and named only with permission.</p>
+      </article>
+      <article class="card">
+        <h3>Public proof only</h3>
+        <p>Work is published when it is ready and when the people involved agree. Until then, it stays private.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--wide">
+    <div>
+      <p class="label">The studio</p>
+      <h2>Read the thinking behind the team.</h2>
+    </div>
+    <div>
+      <p class="lede">The philosophy, operating standards and research framework are documented on the Meet Advegen page.</p>
+      <p><a class="link-arrow" href="/meet-advegen/">Meet Advegen</a></p>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.njk" %}

@@ -1,8 +1,8 @@
 ---
 layout: layouts/base.njk
-pageIndex: "05 / Contact"
-title: "Contact — Start a project | Advegen"
-description: "Tell Advegen about the business, the constraint and the timeline. Choose an intent — hire the studio, a brand collaboration, or an agency partnership."
+pageIndex: "07 / Contact"
+title: "Contact: start a project | Advegen"
+description: "Tell Advegen about the business, the constraint and the timeline. Choose an intent: hire the studio, a brand collaboration, the Brandvegen cohort or an agency partnership."
 ogType: website
 ---
 <section class="page-intro">
@@ -60,7 +60,7 @@ ogType: website
 
     <div class="form-panel">
       <h2>Project enquiry</h2>
-      <p>Fields marked required. Your details are sent to our form provider and then to our inbox — see the <a href="/privacy/">privacy policy</a>.</p>
+      <p>Fields marked required. Your details are sent to our form provider and then to our inbox. See the <a href="/privacy/">privacy policy</a>.</p>
 
       <form class="form" id="contact-form" method="post" action="{{ site.form.endpoint }}">
         <input type="hidden" name="access_key" value="{{ site.form.accessKey }}">
@@ -78,6 +78,10 @@ ogType: website
             <label class="choice">
               <input type="radio" name="intent" value="Brand collaboration">
               <span><strong>Brand collaboration</strong><span>A joint project or co-authored work.</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="intent" value="Brandvegen cohort">
+              <span><strong>Brandvegen cohort</strong><span>Join the interest list for the next cohort.</span></span>
             </label>
             <label class="choice">
               <input type="radio" name="intent" value="Agency partnership">

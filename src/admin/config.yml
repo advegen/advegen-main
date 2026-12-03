@@ -20,69 +20,49 @@ media_folder: "src/assets/img/uploads"
 public_folder: "/assets/img/uploads"
 
 collections:
-  - name: projects
-    label: "Projects"
-    label_singular: "Project"
-    folder: "src/content/projects"
-    create: true
-    extension: md
-    format: frontmatter
-    slug: "{{fields.slug}}"
-    fields:
-      - { name: title, label: Title, widget: string }
-      - { name: slug, label: Slug, widget: string, hint: "Lowercase, hyphens. Used in the URL." }
-      - { name: order, label: Order, widget: number, default: 10, value_type: int }
-      - { name: status, label: Status, widget: select, options: ["Live", "In use", "In development", "Research note"] }
-      - { name: year, label: Year, widget: number, value_type: int }
-      - { name: summary, label: Summary, widget: text }
-      - { name: tags, label: Tags, widget: list, required: false }
-      - { name: body, label: Body, widget: markdown }
+  - name: work
+    label: "Work"
+    files:
+      - name: projects
+        label: "Projects"
+        file: "src/_data/work.json"
+        fields:
+          - name: ongoing
+            label: "On-going projects"
+            widget: list
+            fields:
+              - { name: id, label: ID, widget: string, hint: "Lowercase anchor, e.g. emplowise" }
+              - { name: title, label: Title, widget: string }
+              - { name: status, label: Status, widget: string }
+              - { name: year, label: Year, widget: string }
+              - { name: summary, label: Summary, widget: text }
+              - { name: tags, label: Tags, widget: list, required: false }
+              - { name: url, label: Link, widget: string, required: false, hint: "Leave empty for a project with no public page." }
+          - name: previous
+            label: "Previous projects"
+            widget: list
+            fields:
+              - { name: id, label: ID, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: status, label: Status, widget: string }
+              - { name: year, label: Year, widget: string }
+              - { name: summary, label: Summary, widget: text }
+              - { name: tags, label: Tags, widget: list, required: false }
+              - { name: url, label: Link, widget: string, required: false }
 
-  - name: partners
-    label: "Partners"
-    label_singular: "Partner"
-    folder: "src/content/partners"
-    create: true
-    extension: md
-    format: frontmatter
-    fields:
-      - { name: name, label: Name, widget: string }
-      - { name: url, label: Website, widget: string, required: false }
-      - { name: relation, label: Relation, widget: string, required: false }
-      - { name: order, label: Order, widget: number, default: 10, value_type: int }
-      - { name: body, label: Notes, widget: markdown, required: false }
-
-  - name: resources
-    label: "Editorial"
-    label_singular: "Article"
-    folder: "src/content/resources"
-    create: true
-    extension: md
-    format: frontmatter
-    fields:
-      - { name: title, label: Title, widget: string }
-      - { name: deck, label: Standfirst, widget: text }
-      - { name: pillar, label: Pillar, widget: select, options: ["Brand Breakdown", "Marketing Breakdown", "Founder Spotlight", "Strategy Cheat Sheet", "Poll"] }
-      - { name: date, label: Date, widget: datetime }
-      - { name: author, label: Author, widget: string, default: "Muhammad Ali" }
-      - { name: tags, label: Tags, widget: list, required: false }
-      - { name: draft, label: Draft, widget: boolean, default: true }
-      - { name: body, label: Body, widget: markdown }
-
-  - name: brands
-    label: "Brand notes"
-    label_singular: "Brand note"
-    folder: "src/content/brands"
-    create: true
-    extension: md
-    format: frontmatter
-    fields:
-      - { name: title, label: Brand, widget: string }
-      - { name: slug, label: Slug, widget: string }
-      - { name: order, label: Order, widget: number, default: 10, value_type: int }
-      - { name: status, label: Status, widget: string }
-      - { name: year, label: Year, widget: number, value_type: int }
-      - { name: summary, label: Summary, widget: text }
-      - { name: tags, label: Tags, widget: list, required: false }
-      - { name: draft, label: Draft, widget: boolean, default: true }
-      - { name: body, label: Notes, widget: markdown }
+  - name: research
+    label: "Research"
+    files:
+      - name: points
+        label: "Research framework"
+        file: "src/_data/research.json"
+        fields:
+          - { name: intro, label: Introduction, widget: text }
+          - { name: note, label: Source note, widget: text }
+          - name: points
+            label: "Data points"
+            widget: list
+            fields:
+              - { name: value, label: Value, widget: string }
+              - { name: label, label: Label, widget: string }
+              - { name: detail, label: Detail, widget: text }

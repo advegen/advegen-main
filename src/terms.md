@@ -19,7 +19,7 @@ The Advegen name, logo and tagline are brand assets and may not be used without 
 
 ## No professional advice
 
-Content on this site — including articles and service descriptions — is general information, not legal, financial or other professional advice. Any decision you make based on it is your responsibility.
+Content on this site, including articles and service descriptions, is general information, not legal, financial or other professional advice. Any decision you make based on it is your responsibility.
 
 ## Enquiries and proposals
 

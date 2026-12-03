@@ -1,8 +1,10 @@
-# Interaction & motion analysis — 2 December 2026
+# Interaction & motion analysis: 2 December 2026
 
 A deep pass on why the site reads as static, how the requested two navigation layers fit together, and what it takes to make the surface feel premium without turning a fast editorial site into an animation demo.
 
 This document is an analysis and a build plan. It is not a claim that everything described is already shipped. Phase 1 is implemented and verified; later phases have acceptance criteria and dependencies.
+
+> **December 2026 update:** The two dialogs described here were replaced. The Index drawer was removed in favour of a three-line `<details>` menu, and Start was rebuilt as a compact Windows 98 popover. References to "Index" below describe the earlier model. The current navigation is documented in [navigation-audit.md](navigation-audit.md) and [ui-spec-integration.md](ui-spec-integration.md). The orb and 3D phases remain unshipped roadmap items.
 
 ---
 
@@ -63,7 +65,7 @@ The two layers answer different questions. They must not become two copies of th
 
 Both are native `<dialog>` elements. Only one is open at a time; each footer has a switch to the other. Escape, backdrop click and scroll lock are native. The controller adds the Tab wrap, opener-aware focus return and back/forward-cache cleanup, because a native modal makes the page inert but does not cycle Tab inside the dialog.
 
-**Link first, dialog second.** Index is an `<a href="/index/">` that the script upgrades to a dialog by intercepting the click only when `showModal` exists. If JavaScript fails, is blocked, or the browser lacks modal support, the same control navigates to `/index/` — a plain page listing every route. Start has no page of its own yet, so without modal support its button falls back to `/index/#ecosystem`. Modified clicks (⌘/Ctrl/Shift/Alt or middle) are never intercepted, so opening a new tab still works. The home cover also carries a visible About / Work / Contact / All pages row, so the first page is never a dead end.
+**Link first, dialog second.** Index is an `<a href="/index/">` that the script upgrades to a dialog by intercepting the click only when `showModal` exists. If JavaScript fails, is blocked, or the browser lacks modal support, the same control navigates to `/index/`: a plain page listing every route. Start has no page of its own yet, so without modal support its button falls back to `/index/#ecosystem`. Modified clicks (⌘/Ctrl/Shift/Alt or middle) are never intercepted, so opening a new tab still works. The home cover also carries a visible About / Work / Contact / All pages row, so the first page is never a dead end.
 
 ### 4.1 Start menu entries as shipped
 
@@ -75,7 +77,7 @@ Both are native `<dialog>` elements. Only one is open at a time; each footer has
 | 04 | Partners | `/work/#partners` | Live | Partner categories, not a logo wall |
 | 05 | Brands we want to work with | `/work/#fit` | Live | The fit profile; deliberately not a target list |
 | 06 | Brands enhanced by Advegen | `/work/#projects` | Live | Advegen’s own brands |
-| 07 | Brandvegen | — | **In build** | Public repo exists but is empty; no route or live site yet |
+| 07 | Brandvegen |: | **In build** | Public repo exists but is empty; no route or live site yet |
 
 Entry 07 is rendered as a non-link with an `In build` status. This is deliberate: a launcher that lies about a destination is worse than one that admits the work is not ready.
 
@@ -190,7 +192,7 @@ Shipped data shape. It is additive: the flat `pillars` array stays because the p
 }
 ```
 
-Every node is plain HTML: `<details open>` disclosures with a nested list of leaves, rendered by `services.njk` and styled with 1px gaps rather than shadows. The root panel stays deep purple with white text in both themes. The orb, when it ships, is an additional view — never the only place the words exist.
+Every node is plain HTML: `<details open>` disclosures with a nested list of leaves, rendered by `services.njk` and styled with 1px gaps rather than shadows. The root panel stays deep purple with white text in both themes. The orb, when it ships, is an additional view: never the only place the words exist.
 
 ### 7.2 The orb
 
@@ -231,8 +233,8 @@ The orb should be **SVG + CSS 3D** first. A shader is only justified if the stat
 | Pointer | Custom ring, labels, press, navigation | None | Native touch |
 | Motion | View transitions, scroll rise, tilt | Same but shorter distances; no tilt | Reduced motion freezes |
 | Page frame | 100dvh, internal stage scroll | `100dvh`, safe-area inset top/bottom | Auto height |
-| Install | — | Web app manifest, standalone display, 192/512 icons | Browser tab |
-| Haptics | — | Optional `navigator.vibrate(8)` on menu open | Silent |
+| Install |: | Web app manifest, standalone display, 192/512 icons | Browser tab |
+| Haptics |: | Optional `navigator.vibrate(8)` on menu open | Silent |
 
 The manifest is present and path-aware (`start_url` follows `PATH_PREFIX`). It makes the site installable/standalone where the browser supports it. There is no service worker, so there is no offline mode; adding one is a separate decision because it introduces cache invalidation and a new failure surface.
 
@@ -299,11 +301,11 @@ Non-negotiables: no scroll hijacking, no autoplay video, no custom cursor on tou
 
 ## 12. Verification log (Phase 1)
 
-- `npx tsc --noEmit` — pass.
-- `npm run check:brand` — pass, no banned values.
-- `npm run build` — 15 HTML routes, manifest and assets written.
-- `npx html-validate "_site/**/*.html"` — pass.
-- Start menu: open, close, switch to Index and back, Escape, focus trap, scroll lock, cursor re-parenting — verified in headless Chrome.
+- `npx tsc --noEmit`: pass.
+- `npm run check:brand`: pass, no banned values.
+- `npm run build`: 15 HTML routes, manifest and assets written.
+- `npx html-validate "_site/**/*.html"`: pass.
+- Start menu: open, close, switch to Index and back, Escape, focus trap, scroll lock, cursor re-parenting: verified in headless Chrome.
 - Mouse: default, target label, press and navigation states captured at 1440; ring visible on white, dark and deep-purple surfaces.
 - Widths: 1440, 1200, 1024, 768, 390 and 320; no horizontal overflow; top bar CTA hides below 900 px.
 - No JS: Start/Index buttons hidden, `<noscript>` site nav and home links present.

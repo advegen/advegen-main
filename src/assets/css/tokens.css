@@ -2,7 +2,7 @@
   :root {
     color-scheme: light;
 
-    /* Brand Kit 2026 — locked */
+    /* Brand Kit 2026: locked */
     --purple: #43225e;
     --plum: #4f2b62;
     --deep: #2d133d;
@@ -45,7 +45,7 @@
     --step-4: clamp(2.25rem, 4.5vw, 3.25rem);
     --step-5: clamp(2.75rem, 6vw, 4.5rem);
 
-    /* Space — 8px base */
+    /* Space: 8px base */
     --s-1: 0.5rem;
     --s-2: 1rem;
     --s-3: 1.5rem;
@@ -61,7 +61,7 @@
     --dur: 240ms;
     --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
 
-    /* Motion — same curves in every layer */
+    /* Motion: same curves in every layer */
     --dur-1: 120ms;
     --dur-2: 220ms;
     --dur-3: 420ms;
@@ -69,7 +69,7 @@
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-    /* Frame — UI specification v1.0 */
+    /* Frame: UI specification v1.0 */
     --start-rail: 64px;
     --tape-top: 48px;
     --tape-bottom: 48px;
@@ -77,7 +77,7 @@
     --hairline: 1px solid var(--line);
   }
 
-  /* Dark theme — derived from the brand's deep, charcoal and lilac only. */
+  /* Dark theme: derived from the brand's deep, charcoal and lilac only. */
   :root[data-theme="dark"] {
     --surface: #151019;
     --surface-soft: #201827;

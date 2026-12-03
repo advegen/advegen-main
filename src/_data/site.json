@@ -2,7 +2,7 @@
   "name": "Advegen",
   "tagline": "Branding built on strategy.",
   "philosophy": "Understand people. Shape perception. Build brands.",
-  "description": "Advegen is a strategy-led branding and consulting studio. We work across branding, SEO, AEO and GEO, content, and omnichannel marketing — with strategy across every channel.",
+  "description": "Advegen is a strategy-led branding and consulting studio. We work across branding, SEO, AEO and GEO, content and omnichannel marketing, with strategy across every channel.",
   "url": "https://advegen.com",
   "locale": "en",
   "email": "hello@advegen.com",
@@ -20,74 +20,165 @@
     { "label": "LinkedIn", "url": "https://www.linkedin.com/company/advegen" }
   ],
   "nav": [
-    { "label": "About", "url": "/about/" },
+    { "label": "Meet Advegen", "url": "/meet-advegen/" },
+    { "label": "Meet the team", "url": "/team/" },
     { "label": "Services", "url": "/services/" },
-    { "label": "Work", "url": "/work/" }
+    { "label": "Work", "url": "/work/" },
+    { "label": "Brandvegen", "url": "/brandvegen/" }
   ],
-  "stairs": [
-    { "num": "01", "label": "Home", "url": "/" },
-    { "num": "02", "label": "About", "url": "/about/" },
-    { "num": "03", "label": "Services", "url": "/services/" },
-    { "num": "04", "label": "Work", "url": "/work/" },
-    { "num": "05", "label": "Contact", "url": "/contact/" }
+  "menu": [
+    {
+      "label": "Pages",
+      "items": [
+        { "num": "01", "label": "Home", "url": "/", "note": "The offer at a glance." },
+        { "num": "02", "label": "Meet Advegen", "url": "/meet-advegen/", "note": "The studio, the method and the research." },
+        { "num": "03", "label": "Meet the team", "url": "/team/", "note": "The founder and the people who build with him." },
+        { "num": "04", "label": "Services", "url": "/services/", "note": "Branding, search, content and channels." },
+        { "num": "05", "label": "Work", "url": "/work/", "note": "Current projects and the previous one." },
+        { "num": "06", "label": "Brandvegen", "url": "/brandvegen/", "note": "The brand marketing cohort, in preparation." },
+        { "num": "07", "label": "Contact", "url": "/contact/", "note": "Start a project or ask a direct question." }
+      ]
+    },
+    {
+      "label": "More",
+      "items": [
+        { "num": "08", "label": "Research", "url": "/meet-advegen/#research", "note": "Data points from Advegen's own framework." },
+        { "num": "09", "label": "Privacy", "url": "/privacy/", "note": "What the site collects and why." },
+        { "num": "10", "label": "Terms", "url": "/terms/", "note": "The terms of using this site." }
+      ]
+    }
   ],
   "startMenu": [
     {
-      "num": "01",
+      "label": "Studio",
+      "items": [
+        {
+          "num": "01",
+          "glyph": "AD",
+          "label": "Meet Advegen",
+          "desc": "The studio, the thinking and the research.",
+          "url": "/meet-advegen/",
+          "status": "Live"
+        },
+        {
+          "num": "02",
+          "glyph": "TM",
+          "label": "Meet the team",
+          "desc": "The founder and the people who build with him.",
+          "url": "/team/",
+          "status": "Live"
+        },
+        {
+          "num": "03",
+          "glyph": "SV",
+          "label": "Services",
+          "desc": "Branding, search, content and channels.",
+          "url": "/services/",
+          "status": "Live"
+        },
+        {
+          "num": "04",
+          "glyph": "WK",
+          "label": "Work",
+          "desc": "Current projects and the previous one.",
+          "url": "/work/",
+          "status": "Live"
+        }
+      ]
+    },
+    {
       "label": "Projects",
-      "desc": "What we are building now.",
-      "url": "/work/",
-      "status": "Live"
+      "items": [
+        {
+          "num": "05",
+          "glyph": "EM",
+          "label": "Emplowise",
+          "desc": "A product project in progress.",
+          "url": "/work/#emplowise",
+          "status": "In progress"
+        },
+        {
+          "num": "06",
+          "glyph": "BV",
+          "label": "Brandvegen",
+          "desc": "A cohort for brand managers, strategists and marketers.",
+          "url": "/brandvegen/",
+          "status": "Preparing"
+        },
+        {
+          "num": "07",
+          "glyph": "AWS",
+          "label": "AWS Community Day Karachi 2026",
+          "desc": "A previous community project.",
+          "url": "/work/#previous",
+          "status": "Completed"
+        },
+        {
+          "num": "08",
+          "glyph": "YOU",
+          "label": "The next project can be you",
+          "desc": "Bring the business, the constraint and the timeline.",
+          "url": "/contact/",
+          "status": "Open"
+        }
+      ]
     },
     {
-      "num": "02",
-      "label": "Muhammad Ali",
-      "desc": "Founder page and portfolio.",
-      "url": "/muhammad-ali/",
-      "status": "Live"
+      "label": "More",
+      "items": [
+        {
+          "num": "09",
+          "glyph": "RS",
+          "label": "Research",
+          "desc": "Data points from the studio's own framework.",
+          "url": "/meet-advegen/#research",
+          "status": "Read"
+        },
+        {
+          "num": "10",
+          "glyph": "CT",
+          "label": "Contact",
+          "desc": "Start a project or ask a direct question.",
+          "url": "/contact/",
+          "status": "Open"
+        },
+        {
+          "num": "11",
+          "glyph": "LG",
+          "label": "Privacy and terms",
+          "desc": "How the site handles your data.",
+          "url": "/privacy/",
+          "status": "Legal"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "name": "Muhammad Ali",
+      "role": "Founder",
+      "initials": "MA",
+      "status": "Founder-led",
+      "summary": "Muhammad Ali founded Advegen and leads its strategy and brand work. His focus is positioning, messaging and the editorial systems that keep a brand consistent after launch.",
+      "focus": ["Brand strategy", "Positioning and messaging", "Editorial systems", "Search and content"],
+      "linkedin": "https://www.linkedin.com/in/muhammadali-brandstrategy"
     },
     {
-      "num": "03",
-      "label": "Advegen playbook",
-      "desc": "The method, process and standard.",
-      "url": "/work/advegen-method/",
-      "status": "Live"
-    },
-    {
-      "num": "04",
-      "label": "Partners",
-      "desc": "The specialists we build with.",
-      "url": "/work/#partners",
-      "status": "Live"
-    },
-    {
-      "num": "05",
-      "label": "Brands we want to work with",
-      "desc": "The fit profile we look for.",
-      "url": "/work/#fit",
-      "status": "Live"
-    },
-    {
-      "num": "06",
-      "label": "Brands enhanced by Advegen",
-      "desc": "Our own brands, built and rebuilt.",
-      "url": "/work/#projects",
-      "status": "Live"
-    },
-    {
-      "num": "07",
-      "label": "Brandvegen",
-      "desc": "A sister brand, in preparation.",
-      "url": "",
-      "status": "In build"
+      "name": "Abdul Hadi",
+      "role": "Contract contributor",
+      "initials": "AH",
+      "status": "Contract",
+      "summary": "Abdul Hadi works with Advegen on a contract basis, contributing to studio projects while building industry experience inside the team. His work sits within Advegen's projects rather than as a separate service.",
+      "focus": ["Project support", "Production", "Studio operations"],
+      "linkedin": ""
     }
   ],
   "footer": [
-    { "label": "Work", "url": "/work/" },
-    { "label": "On-going projects", "url": "/work/#projects" },
-    { "label": "Partner agencies", "url": "/work/#partners" },
+    { "label": "Meet Advegen", "url": "/meet-advegen/" },
+    { "label": "Meet the team", "url": "/team/" },
     { "label": "Services", "url": "/services/" },
-    { "label": "About", "url": "/about/" },
+    { "label": "Work", "url": "/work/" },
+    { "label": "Brandvegen", "url": "/brandvegen/" },
     { "label": "Contact", "url": "/contact/" },
     { "label": "Privacy", "url": "/privacy/" },
     { "label": "Terms", "url": "/terms/" }

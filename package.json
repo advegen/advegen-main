@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Advegen — branding built on strategy. Eleventy static site.",
+  "description": "Advegen: branding built on strategy. Eleventy static site.",
   "engines": { "node": ">=20" },
   "scripts": {
     "clean": "rm -rf _site",

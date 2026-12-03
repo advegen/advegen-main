@@ -1,0 +1,36 @@
+{
+  "intro": "Advegen's research framework is documented, not improvised. These counts come from the studio's own Company Profile and Method documents, and they describe how the work is structured.",
+  "note": "Framework counts, not market statistics. Every number below is sourced from Advegen's own research and method material.",
+  "points": [
+    {
+      "value": "08",
+      "label": "Research areas",
+      "detail": "Business, market, competitor, audience, consumer psychology, customer personas, brand analysis and customer journey."
+    },
+    {
+      "value": "07",
+      "label": "Audience questions",
+      "detail": "Motivation, trust, problems, category perception, purchase decisions, memorability and expectations."
+    },
+    {
+      "value": "08",
+      "label": "Research methods",
+      "detail": "Secondary research, customer feedback, competitor benchmarking, digital analysis, interviews, social analysis, surveys and questionnaires."
+    },
+    {
+      "value": "13",
+      "label": "Method stages",
+      "detail": "Idea intake, classification, objective, research, angle, hook, story, format, writing, design, review, schedule, publish and learn."
+    },
+    {
+      "value": "07",
+      "label": "Breakdown lenses",
+      "detail": "Brand, audience, positioning, communication, psychology, competition and evidence."
+    },
+    {
+      "value": "05",
+      "label": "Content pillars",
+      "detail": "Brand Breakdown, Marketing Breakdown, Founder Spotlight, Strategy Cheat Sheet and Poll."
+    }
+  ]
+}

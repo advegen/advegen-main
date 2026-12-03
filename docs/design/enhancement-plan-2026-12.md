@@ -1,9 +1,11 @@
 # Website enhancement plan
 
-**Status:** Draft for approval · 2 December 2026
-**Baseline:** 13 public routes, Eleventy static build, GitHub Pages, two-tier Index/Start navigation, Branding-rooted services tree, light/dark themes. Navigation audit complete; 0 broken links or hashes.
+**Status:** Draft for approval, updated December 2026
+**Baseline:** 9 public routes, Eleventy static build, GitHub Pages, three-line menu plus compact Start menu, Branding-rooted services tree, light/dark themes. Navigation audit complete; 0 broken links or hashes.
 
-**Goal:** Turn a well-built site into a credible, findable, converting studio site — then add the premium interaction layer without weakening speed, accessibility or honesty.
+> **December 2026 update:** The site was simplified after this plan was first written. The Index drawer and the separate About, person and project detail routes are gone. Work now carries Emplowise, Brandvegen, an open place for the next project, and the AWS Community Day Karachi 2026 as the previous project. Sections below that assume the old route set are retained as planning history; current routes are listed in [../README.md](../README.md).
+
+**Goal:** Turn a well-built site into a credible, findable, converting studio site: then add the premium interaction layer without weakening speed, accessibility or honesty.
 
 **Non-negotiables:** Brand Kit values only; no invented proof, clients, metrics or awards; no framework; static-first with no essential content behind JavaScript or WebGL; no scroll hijacking; motion always has a reduced-motion branch.
 
@@ -36,7 +38,7 @@
 
 ## 3. Workstreams
 
-### L — Launch readiness (do first)
+### L: Launch readiness (do first)
 
 | ID | Outcome | Actions | Acceptance |
 |---|---|---|---|
@@ -46,7 +48,7 @@
 | L-04 | CMS decision | Either deploy an OAuth proxy and set `base_url`, or remove `/admin` from the public build until it is usable. | `/admin` authenticates or is absent; no half-working surface ships. |
 | L-05 | Launch checklist | Turn `docs/operations/backup.md` into a checked launch runbook: DNS, TLS, forms, analytics, 404, redirects, sitemap, robots, `llms.txt`. | A second person can execute the launch from the document alone. |
 
-### C — Content and proof
+### C: Content and proof
 
 | ID | Outcome | Actions | Docs |
 |---|---|---|---|
@@ -58,7 +60,7 @@
 | C-06 | Booking or form | Decide whether a booking link earns its place. If yes, wire a privacy-respecting provider into `site.booking`; if no, remove the dead config. | Contact spec update |
 | C-07 | Language honesty | Either publish an Urdu surface or narrow `availableLanguage` to English. | Schema + docs |
 
-### S — Service pages and search
+### S: Service pages and search
 
 | ID | Outcome | Actions | Acceptance |
 |---|---|---|---|
@@ -69,7 +71,7 @@
 | S-05 | Sitemap truth | Add explicit `updated` front matter; include new routes; keep aliases and system pages out. | `lastmod` reflects real edits. |
 | S-06 | AEO surface | Keep `llms.txt` synchronised with new routes; add answer-first summaries and entity-consistent facts. | No claim on `llms.txt` lacks a page. |
 
-### O — Phase 3 orb
+### O: Phase 3 orb
 
 | ID | Outcome | Actions | Acceptance |
 |---|---|---|---|
@@ -79,7 +81,7 @@
 | O-04 | Placement | Recommend `/services/` as the canonical home of the orb, with a static preview or link on the home page. Do not make it the LCP element. | H1 remains first; LCP is unaffected. |
 | O-05 | View toggle | “Diagram / List” toggle persisted per session; list is the default on small screens and reduced motion. | No content is available only in the orb. |
 
-### X — Phase 4 and native refinements
+### X: Phase 4 and native refinements
 
 | ID | Outcome | Actions | Acceptance |
 |---|---|---|---|
@@ -88,7 +90,7 @@
 | X-03 | Native polish | Haptics on menu open where supported; install prompt timing; gesture audit. | No unsolicited prompt; no vibration without support. |
 | X-04 | Offline decision | Decide explicitly for or against a service worker; document cache invalidation and failure modes either way. | ADR recorded; no accidental stale site. |
 
-### Q — Quality, performance, accessibility
+### Q: Quality, performance, accessibility
 
 | ID | Outcome | Actions |
 |---|---|---|
@@ -99,11 +101,11 @@
 | Q-05 | Performance budget | Keep JS ≤12 KB gzip before the orb, CSS ≤20 KB gzip; measure the orb separately. |
 | Q-06 | Link and claim audit | Scheduled check for broken links, stale claims, placeholder copy and `REPLACE_WITH` strings. |
 
-### D — Documentation and operations
+### D: Documentation and operations
 
 | ID | Deliverable | Contents |
 |---|---|---|
-| D-01 | Repository map | [repositories.md](../operations/repositories.md) — every repo, role, visibility and flow. |
+| D-01 | Repository map | [repositories.md](../operations/repositories.md): every repo, role, visibility and flow. |
 | D-02 | ADRs | Brandvegen boundary, service-page architecture, orb integration, analytics/consent, offline decision. |
 | D-03 | Content briefs | One per new page: audience, search intent, proof, claims, CTA, schema, internal links. |
 | D-04 | Launch runbook | Domain, DNS, TLS, forms, mailbox, analytics, CMS, rollback. |
