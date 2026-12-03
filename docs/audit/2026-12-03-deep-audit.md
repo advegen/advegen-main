@@ -4,6 +4,20 @@ Build audited: `2fa55d6` at `http://127.0.0.1:8080`, Chrome 152, axe-core 4.10.2
 `prefers-reduced-motion: reduce`, DOM probes at 1440x900, 390x667 and 320x568.
 Backup before changes: `/data/backups/advegen-2026-12-03-pre-fixes/`.
 
+## Status: implemented
+
+The fixes shipped in commit `4dd334a` and are live on the Pages mirror. Verification after the pass:
+
+- `npm run check`, `html-validate` and `npx tsc --noEmit` pass.
+- axe-core reports zero violations on all 9 public routes at 1440x900.
+- No horizontal overflow at 1440, 1200, 1024, 900, 768, 600, 390 or 320.
+- Home and inner pages share a 1426 px client width at 1440; the 15 px jump is gone.
+- Start footer is visible at 390x667, 375x600 and 320x568.
+- Contact renders the form only with `WEB3FORMS_ACCESS_KEY`; otherwise it shows WhatsApp and phone and collects nothing.
+- No rendered page contains `hello@advegen.com`; `/admin/` returns 404.
+- Each route has its own OG card, canonical and `BreadcrumbList`; Brandvegen carries `Course` schema.
+- Sitemap `lastmod` is the build date; all 9 routes, robots and llms return 200 live.
+
 ## What this pass found beyond the first audit
 
 ### Blocking defects
