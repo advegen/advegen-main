@@ -2,7 +2,7 @@
   "name": "Advegen",
   "tagline": "Branding built on strategy.",
   "philosophy": "Understand people. Shape perception. Build brands.",
-  "description": "Advegen is a strategy-led branding and consulting studio. We work across branding, SEO, AEO and GEO, content and omnichannel marketing, with strategy across every channel.",
+  "description": "Advegen is a strategy-led branding and consulting studio. We work across branding, brand visibility, brand management and brand marketing, with strategy across every channel.",
   "url": "https://advegen.com",
   "locale": "en",
   "email": "hello@advegen.com",
@@ -29,7 +29,7 @@
   "keyPages": [
     { "num": "01", "label": "Home", "url": "/", "note": "The offer, the work and the way in." },
     { "num": "02", "label": "Meet Advegen", "url": "/meet-advegen/", "note": "The studio, the method and the research." },
-    { "num": "03", "label": "Services", "url": "/services/", "note": "Branding, search, content and channels." },
+    { "num": "03", "label": "Services", "url": "/services/", "note": "Four brand services, one content map." },
     { "num": "04", "label": "Work", "url": "/work/", "note": "Current projects and the previous one." },
     { "num": "05", "label": "Contact", "url": "/contact/", "note": "Start a project or ask a direct question." }
   ],
@@ -57,7 +57,7 @@
           "num": "03",
           "glyph": "SV",
           "label": "Services",
-          "desc": "Branding, search, content and channels.",
+          "desc": "Four brand services, one content map.",
           "url": "/services/",
           "status": "Live"
         },
@@ -145,7 +145,7 @@
       "initials": "MA",
       "status": "Founder-led",
       "summary": "Muhammad Ali founded Advegen and leads its strategy and brand work. His focus is positioning, messaging and the editorial systems that keep a brand consistent after launch.",
-      "focus": ["Brand strategy", "Positioning and messaging", "Editorial systems", "Search and content"],
+      "focus": ["Brand strategy", "Positioning and messaging", "Brand systems", "Brand marketing"],
       "linkedin": "https://www.linkedin.com/in/muhammadali-brandstrategy"
     },
     {

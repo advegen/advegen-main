@@ -18,10 +18,10 @@ The interface follows the flat Advegen visual language: 1px hairlines, `0px` rad
 
 | # | Route | What it does |
 |---|---|---|
-| 01 | `/` | The offer at a glance: the headline, the five service pillars and the way in. |
+| 01 | `/` | The offer at a glance: the headline, the four service pillars and the way in. |
 | 02 | `/meet-advegen/` | Who Advegen is, how it thinks, its standards and the research framework. |
 | 03 | `/team/` | Muhammad Ali, founder, and Abdul Hadi, contract contributor. |
-| 04 | `/services/` | Branding, SEO, AEO and GEO, content and omnichannel, with strategy underneath. |
+| 04 | `/services/` | Branding, brand visibility, brand management and brand marketing, plus a separate content marketing map, with strategy underneath. |
 | 05 | `/work/` | Emplowise and Brandvegen in progress, the AWS Community Day project behind them, and an open place for the next project. |
 | 06 | `/brandvegen/` | The cohort for people who want to become brand managers, strategists or marketers, or learn brand marketing. |
 | 07 | `/contact/` | Start a project, ask a question or register interest in Brandvegen. |
@@ -97,7 +97,7 @@ src/
   _data/redirects.json     old route to current route map
   _data/siteUrl.js         absolute URL for canonicals, sitemap and schema (SITE_URL)
   _data/pathPrefix.js      path-aware prefix for the manifest and asset links
-  _data/services.json      the five service pillars + process
+  _data/services.json      the four service pillars, the separate content map and process
   _includes/layouts/       start (home), base (inner pages), legal
   _includes/partials/      head, header, footer, three-line menu, Start menu, theme toggle, brand mark
   assets/css/              tokens, fonts, base, layout, components, frame, pages

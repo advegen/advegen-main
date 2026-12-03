@@ -1,8 +1,8 @@
 ---
 layout: layouts/base.njk
 pageIndex: "04 / Services"
-title: "Services: branding, SEO, AEO/GEO and content | Advegen"
-description: "Branding, SEO, AEO and GEO, content and omnichannel marketing, with strategy across every channel. See the work, deliverables and outcome for each."
+title: "Services: branding, visibility, management and marketing | Advegen"
+description: "Four brand services: branding, brand visibility, brand management and brand marketing, plus a separate content marketing map."
 ogType: website
 breadcrumbs: [{ name: "Home", url: "/" }, { name: "Services" }]
 ---
@@ -11,7 +11,7 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Services" }]
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "serviceType": "Branding, search, content and omnichannel marketing",
+  "serviceType": "Branding, brand visibility, brand management and brand marketing",
   "provider": { "@id": "{{ siteUrl }}/#organization" },
   "areaServed": "Worldwide",
   "hasOfferCatalog": {
@@ -27,8 +27,17 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Services" }]
           "description": "{{ p.summary }}",
           "url": "{{ siteUrl }}/services/#{{ p.id }}"
         }
-      }{% if not loop.last %},{% endif %}
+      },
       {% endfor %}
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "{{ services.contentMap.title }}",
+          "description": "{{ services.contentMap.summary }}",
+          "url": "{{ siteUrl }}/services/#{{ services.contentMap.id }}"
+        }
+      }
     ]
   }
 }
@@ -44,86 +53,89 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Services" }]
       </ol>
     </nav>
     <p class="label">Services</p>
-    <h1>Brand, search and content, with strategy underneath.</h1>
+    <h1>Four brand services. One separate content map.</h1>
     <p class="lede">{{ services.intro }}</p>
   </div>
 </section>
 
 <nav class="service-index" aria-label="Services on this page">
   <div class="container service-index-inner">
-    <span class="service-index-label">On this page</span>
+    <span class="service-index-label">Scorecard</span>
     <ul>
       {% for p in services.pillars %}
-        <li><a href="#{{ p.id }}">{{ p.number }} {{ p.title }}</a></li>
+        <li><a href="#{{ p.id }}"><span>{{ p.number }}</span> {{ p.title }}</a></li>
       {% endfor %}
+      <li><a href="#{{ services.contentMap.id }}"><span>+</span> {{ services.contentMap.title }}</a></li>
     </ul>
   </div>
 </nav>
 
-<section class="section section--tree" id="tree" aria-labelledby="tree-title">
+<section class="section section--scorecard" id="scorecard" aria-labelledby="scorecard-title">
   <div class="container">
-    <div class="tree-head">
-      <p class="label">The hierarchy</p>
-      <h2 id="tree-title">{{ services.tree.title }}</h2>
-      <p class="lede">{{ services.tree.body }}</p>
-    </div>
-
-    <div class="service-tree">
-      <article class="tree-root">
-        <p class="tree-root-kicker">Purview</p>
-        <h3><a href="#branding">{{ services.tree.root.title }}</a></h3>
-        <p>{{ services.tree.root.summary }}</p>
-      </article>
-
-      <ul class="tree-branches">
-        {% for b in services.tree.root.branches %}
-          <li class="tree-branch">
-            <div class="tree-branch-head">
-              <h4 class="tree-branch-title"><a href="{{ b.href }}">{{ b.title }}</a></h4>
-              <p class="tree-branch-note">{{ b.summary }}</p>
-            </div>
-            <ul class="tree-leaves">
-              {% for leaf in b.leaves %}
-                <li>{{ leaf }}</li>
-              {% endfor %}
-            </ul>
-          </li>
+    <div class="scorecard-head">
+      <div>
+        <p class="label">Service scorecard</p>
+        <h2 id="scorecard-title">{{ services.scorecard.title }}</h2>
+        <p class="lede">{{ services.scorecard.body }}</p>
+      </div>
+      <dl class="scorecard-stats">
+        {% for stat in services.scorecard.stats %}
+          <div>
+            <dt>{{ stat.label }}</dt>
+            <dd>{{ stat.value }}</dd>
+          </div>
         {% endfor %}
-      </ul>
+      </dl>
     </div>
 
-    <div class="tree-forest">
-      {% for t in services.tree.trees %}
-        <article class="tree-standalone">
-          <header>
-            <p class="tree-root-kicker">Rooted in Branding</p>
-            <h3><a href="{{ t.href }}">{{ t.title }}</a></h3>
-            <p>{{ t.summary }}</p>
-          </header>
-          <ul class="tree-branches">
-            {% for b in t.branches %}
-              <li class="tree-branch">
-                <div class="tree-branch-head">
-                  <h4 class="tree-branch-title">{{ b.title }}</h4>
-                </div>
-                <ul class="tree-leaves">
-                  {% for leaf in b.leaves %}
-                    <li>{{ leaf }}</li>
-                  {% endfor %}
-                </ul>
-              </li>
+    <div class="scorecard-wrap">
+      <table class="scorecard-table">
+        <caption class="visually-hidden">Advegen service hierarchy by pillar</caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Service</th>
+            <th scope="col">Role</th>
+            <th scope="col">Focus</th>
+            <th scope="col">Items</th>
+          </tr>
+        </thead>
+        {% for p in services.pillars %}
+          <tbody>
+            <tr class="scorecard-captain">
+              <td class="scorecard-rank">{{ p.number }}</td>
+              <th scope="rowgroup">
+                <a href="#{{ p.id }}">{{ p.title }}</a>
+                <span class="scorecard-cap" aria-hidden="true">C</span>
+              </th>
+              <td class="scorecard-role">{{ p.role }}</td>
+              <td class="scorecard-focus">{{ p.scroll }}</td>
+              <td class="scorecard-depth">{{ p.branches | length }}</td>
+            </tr>
+            {% for b in p.branches %}
+              <tr class="scorecard-player">
+                <td class="scorecard-rank" aria-hidden="true"></td>
+                <th scope="row">
+                  <span class="scorecard-branch"><a href="#{{ p.id }}">{{ b.title }}</a></span>
+                </th>
+                <td class="scorecard-role">Service</td>
+                <td class="scorecard-focus">{{ b.summary }}</td>
+                <td class="scorecard-depth">{{ b.leaves | length }}</td>
+              </tr>
             {% endfor %}
-          </ul>
-        </article>
-      {% endfor %}
+          </tbody>
+        {% endfor %}
+      </table>
     </div>
+    <p class="scorecard-note"><span aria-hidden="true">C</span> marks a pillar captain. The items column counts the services or deliverables inside each row.</p>
   </div>
 </section>
 
 {% for p in services.pillars %}
 <section class="section" id="{{ p.id }}">
   <div class="container">
-    {% if p.id == "omnichannel" %}<span id="social" class="visually-hidden"></span>{% endif %}
+    {% if p.id == "brand-marketing" %}<span id="seo" class="visually-hidden"></span>{% endif %}
+    {% if p.id == "brand-visibility" %}<span id="omnichannel" class="visually-hidden"></span><span id="social" class="visually-hidden"></span><span id="aeo-geo" class="visually-hidden"></span>{% endif %}
     <div class="pillar">
       <div class="pillar-head">
         <span class="num">{{ p.number }}</span>
@@ -156,6 +168,35 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Services" }]
   </div>
 </section>
 {% endfor %}
+
+<section class="section section--content-map" id="{{ services.contentMap.id }}" aria-labelledby="content-map-title">
+  <div class="container">
+    <span id="content" class="visually-hidden"></span>
+    <div class="content-map-head">
+      <div>
+        <p class="label">Outside the four</p>
+        <h2 id="content-map-title">{{ services.contentMap.title }}</h2>
+        <p class="lede">{{ services.contentMap.summary }}</p>
+      </div>
+      <p class="content-map-note">{{ services.contentMap.note }}</p>
+    </div>
+
+    <ol class="content-map">
+      {% for b in services.contentMap.branches %}
+        <li class="content-map-branch">
+          <span class="num">0{{ loop.index }}</span>
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.summary }}</p>
+          <ul>
+            {% for leaf in b.leaves %}
+              <li>{{ leaf }}</li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
 
 <section class="section section--mist" id="strategy">
   <div class="container">

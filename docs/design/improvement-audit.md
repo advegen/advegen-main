@@ -3,6 +3,8 @@
 A full pass over the built site: code, tokens, copy, responsive behaviour, theming, accessibility, SEO/AEO, forms and operations. Every finding has an owner-facing priority and a status. Resolved items were changed and re-verified; open items are recommendations, not hidden defects.
 
 > **Update, December 2026:** The site was simplified from 15 routes to 9 public routes. About became Meet Advegen, the person pages became Meet the team, project detail routes were folded into Work, and the Index drawer was replaced by a three-line menu. The Start menu was rebuilt as a compact Windows 98 popover. Em dashes were removed from the source and are now banned by the brand guard. Findings below that mention About, Muhammad Ali, Abdul Hadi, project detail pages, partners, target/delivered brands or the Index drawer describe the earlier state and are retained as history. The current navigation model is documented in [navigation-audit.md](navigation-audit.md) and [ui-spec-integration.md](ui-spec-integration.md).
+>
+> **Services update, December 2026:** The Branding-rooted services tree in N-08 and F-05 was replaced by a four-pillar scorecard (Branding, Brand Visibility, Brand Management, Brand Marketing) with content marketing on a separate map. The home index is now four equal columns and the ticker carries branding and brand marketing keywords only. Those earlier entries remain as history; see [04-services.md](../pages/04-services.md) for the current structure.
 
 **Scope reviewed:** all 15 HTML routes plus `sitemap.xml`, `robots.txt` and `llms.txt`, both layouts, seven CSS layers, TypeScript behaviour, `site.json` / `services.json`, sitemap, robots, `llms.txt`, JSON-LD, CI and Pages workflows, backup procedure and documentation.
 
@@ -69,7 +71,7 @@ The December fix pass removed the failures these items caused in public. Each no
 
 1. **No permissioned proof.** Work is honest but limited to Advegen’s own projects. Two or three client case studies with written permission and a measurable outcome would do more for conversion than any visual change.
 2. **No analytics.** Goatcounter is wired but disabled, so there is no data on enquiries or page performance. A privacy-friendly counter needs a CSP `connect-src` update.
-3. **No dedicated service pages.** All five services live as anchors on `/services/`. Dedicated routes (starting with omnichannel and AEO/GEO) would improve search intent matching and give each pillar its own metadata and schema.
+3. **No dedicated service pages.** The four pillars and their 16 services live as anchors on `/services/`. Dedicated routes (starting with brand marketing and content marketing) would improve search intent matching and give each pillar its own metadata and schema.
 4. **Breadcrumb schema shipped; FAQ schema is not applicable.** Visible breadcrumbs on inner pages now emit `BreadcrumbList`. There is no FAQ content to mark up; add FAQ blocks before adding `FAQPage`.
 5. **Form hardening.** Honeypot only; add Web3Forms spam filtering/Turnstile if volume appears, and keep the email fallback prominent on provider failure.
 6. **Security headers.** GitHub Pages cannot set HSTS, `X-Content-Type-Options` or `frame-ancestors`; the CSP is meta-only. A CDN/proxy at launch is the only real fix.

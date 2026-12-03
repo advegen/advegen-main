@@ -62,16 +62,17 @@ The old stepped index and its drawer are gone. The home layout no longer mounts 
 - **Inputs**: 1px border, surface, 2px purple focus outline at 2px offset.
 - **Intent selector**: segmented control sharing one outer border; checked segment filled purple.
 - **Tags**: square, hairline.
-- **Services tree**: a Branding root panel above five branch cells; 1px separators come from grid gaps over a line-coloured background, never shadows. Branches are `<details open>` with a plus/minus indicator.
+- **Service profile strip**: a sticky deep-purple strip under the top bar. The label sits in lilac, links in white, and a 1px divider separates each item. Hover and focus add an 8% white wash and a 2px lilac underline.
+- **Services scorecard**: a native table in cricket scorecard form. Four `<tbody>` groups, each led by a captain row and followed by service rows. The header is deep purple; captain rows use `--surface-soft`; 1px hairlines only; no radius, shadow or gradient. A separate content map sits outside the four pillars.
 - **Stat grid**: hairline cells for research counts, value, label and detail.
 - **Team grid**: monogram, name, role, status and focus list, two columns on desktop.
 
 ## 6. Responsive
 
-- `>= 1200px`: two-column cover body; five service columns.
+- `>= 1200px`: two-column cover body; four equal service columns.
 - `768–1199px`: cover body stacks; the brand panel becomes a horizontal lockup; service index becomes two columns.
-- `<= 767px`: the rail becomes a 56px mobile bar; the three-line menu stays; the Start menu sits at `bottom: 0.5rem` with `left/right: 0.5rem`; the service index is single column.
-- `<= 380px`: brand panel tightens so “Branding / Search” stays on one line.
+- `<= 767px`: the rail becomes a 56px mobile bar; the three-line menu stays; the Start menu sits at `bottom: 0.5rem` with `left/right: 0.5rem`; the home service index is one column and each scorecard row stacks into two lines.
+- `<= 380px`: brand panel tightens so “Branding / Visibility” stays on one line.
 - Reduced motion: intro and ticker stop; page transitions, reveals and pointer interpolation are disabled.
 
 ## 7. Motion, pointer and installability

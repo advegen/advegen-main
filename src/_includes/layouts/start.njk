@@ -8,7 +8,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="start-screen">
-    <div class="start-mobilebar">
+    <header class="start-mobilebar">
       <a class="topbar-brand" href="/" aria-label="Advegen, home">
         {% include "partials/brand-mark.njk" %}
       </a>
@@ -17,7 +17,7 @@
         <button class="index-button start-button" type="button" data-start-open>Start</button>
         {% set menuId = "mobile" %}{% include "partials/site-menu.njk" %}
       </div>
-    </div>
+    </header>
 
     <aside class="start-rail" aria-label="Studio">
       <span class="start-trigger" aria-hidden="true">
@@ -52,7 +52,7 @@
               <span>on strategy.</span>
             </h1>
 
-            <p class="start-lede">A strategy-led branding and consulting studio. Branding, search, content and social, with strategy across every channel.</p>
+            <p class="start-lede">A strategy-led branding and consulting studio. Branding, visibility, management and marketing, with strategy across every channel.</p>
 
             <div class="start-actions">
               <a class="btn" href="/contact/">Start a project</a>
@@ -71,8 +71,8 @@
           <aside class="cover-mark" aria-label="Advegen">
             <img src="/assets/img/brand/logo-reverse-512.png" alt="Advegen" width="512" height="459" fetchpriority="high" decoding="async">
             <div class="cover-mark-foot">
-              <p class="label">Strategy across every channel</p>
-              <p class="cover-mark-line">Branding / Search<br>Content / Social</p>
+              <p class="label">Strategy across every brand</p>
+              <p class="cover-mark-line">Branding / Visibility<br>Management / Marketing</p>
             </div>
           </aside>
         </div>
@@ -95,26 +95,18 @@
       </div>
     </main>
 
-    <section class="services-tape" aria-label="Service themes">
+    <section class="services-tape" aria-label="Brand themes">
       <div class="ticker" aria-hidden="true">
         <div class="ticker-track">
           <div class="ticker-group">
-            <span class="ticker-item">Brand strategy</span>
-            <span class="ticker-item">Positioning</span>
-            <span class="ticker-item">Identity systems</span>
-            <span class="ticker-item">SEO</span>
-            <span class="ticker-item">AEO &amp; GEO</span>
-            <span class="ticker-item">Content</span>
-            <span class="ticker-item">Social</span>
+            {% for keyword in services.ticker %}
+              <span class="ticker-item">{{ keyword }}</span>
+            {% endfor %}
           </div>
           <div class="ticker-group" aria-hidden="true">
-            <span class="ticker-item">Brand strategy</span>
-            <span class="ticker-item">Positioning</span>
-            <span class="ticker-item">Identity systems</span>
-            <span class="ticker-item">SEO</span>
-            <span class="ticker-item">AEO &amp; GEO</span>
-            <span class="ticker-item">Content</span>
-            <span class="ticker-item">Social</span>
+            {% for keyword in services.ticker %}
+              <span class="ticker-item">{{ keyword }}</span>
+            {% endfor %}
           </div>
         </div>
       </div>

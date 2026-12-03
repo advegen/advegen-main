@@ -1,235 +1,220 @@
 {
-  "intro": "We lead with three things: branding, search, and content. Strategy runs across all of them, and across every channel you use.",
+  "intro": "Four brand services: branding, brand visibility, brand management and brand marketing. Content marketing runs on its own map, alongside them.",
+  "ticker": [
+    "Brand strategy",
+    "Positioning",
+    "Brand identity",
+    "Brand voice",
+    "Brand architecture",
+    "Brand management",
+    "Brand visibility",
+    "Brand marketing",
+    "Search intent",
+    "Campaigns"
+  ],
   "pillars": [
     {
       "id": "branding",
       "number": "01",
       "title": "Branding",
-      "summary": "Positioning, identity and the decisions that make a brand recognisable.",
+      "role": "Purview",
+      "scroll": "Position, identity and voice.",
+      "summary": "The position, the identity and the voice every surface inherits.",
       "problem": "Most brands look like a category, not like themselves. The logo changes, the perception does not.",
       "work": "We start with the business, the market and the people. Positioning comes before identity, and identity is built to carry that position consistently.",
       "deliverables": [
         "Brand strategy and positioning",
         "Naming and messaging direction",
         "Visual identity and guidelines",
-        "Launch and rollout plan"
+        "Content strategy and pillars"
       ],
       "outcome": "A brand that can explain itself in one sentence and hold that meaning across every surface.",
-      "short": "Positioning · Identity"
-    },
-    {
-      "id": "seo",
-      "number": "02",
-      "title": "SEO",
-      "summary": "Technical, on-page and local search work that makes you findable for the right intent.",
-      "problem": "Traffic arrives for words that never convert, while the searches that matter are won by competitors.",
-      "work": "We map intent, fix the technical foundations, structure content around real questions, and measure what reaches the business rather than what reaches the dashboard.",
-      "deliverables": [
-        "Technical audit and fixes",
-        "Keyword and intent map",
-        "On-page and internal linking",
-        "Local and entity foundations"
-      ],
-      "outcome": "Visibility for the searches your buyers actually make.",
-      "short": "Technical · On-page"
-    },
-    {
-      "id": "aeo-geo",
-      "number": "03",
-      "title": "AEO & GEO",
-      "summary": "Answer Engine and Generative Engine Optimisation for AI-assisted search.",
-      "problem": "Answers increasingly arrive before the click, in snippets, voice results and AI summaries. Brands that are not structured for that are not cited.",
-      "work": "We make the site legible to machines: clear entities, structured data, quotable passages, consistent facts, and crawlable text. We describe the work, not a guaranteed placement.",
-      "deliverables": [
-        "Entity and fact consistency",
-        "Structured data (schema.org)",
-        "Answer-first content structure",
-        "Crawl and alternate-format access"
-      ],
-      "outcome": "A site that is easier for search and AI systems to understand, quote and attribute correctly.",
-      "short": "Answer engines"
-    },
-    {
-      "id": "content",
-      "number": "04",
-      "title": "Content",
-      "summary": "Editorial strategy and production built on the Advegen Method.",
-      "problem": "Publishing without a system produces volume, not authority.",
-      "work": "Every idea is classified, researched, angled and reviewed before it is written. Format follows the idea, never the other way round.",
-      "deliverables": [
-        "Content strategy and pillars",
-        "Editorial calendar",
-        "Long-form and social production",
-        "Review and learning loop"
-      ],
-      "outcome": "A body of work that compounds: fewer pieces, each one earning its place.",
-      "short": "Strategy · Editorial"
-    },
-    {
-      "id": "omnichannel",
-      "number": "05",
-      "title": "Omnichannel Marketing",
-      "summary": "One voice, coordinated across every platform that matters to you.",
-      "problem": "Separate accounts, separate tones, separate promises. The audience notices before the brand does.",
-      "work": "We define the message once, then adapt it to each channel's grammar (feed, stories, short video, long text) without changing what it means.",
-      "deliverables": [
-        "Channel strategy and roles",
-        "Message adaptation per format",
-        "Calendar and production",
-        "Reporting and iteration"
-      ],
-      "outcome": "A presence that feels like one brand wherever it appears.",
-      "short": "One voice, every channel"
-    }
-  ],
-  "tree": {
-    "title": "Branding is the purview. Everything else grows from it.",
-    "body": "The services are not five equal columns. Branding sets the position, the voice and the system; search, content and channels are work that happens inside it. Content and omnichannel have their own trees because they branch further, but both are rooted in the same brand.",
-    "root": {
-      "title": "Branding",
-      "summary": "The position, the voice and the system every surface inherits.",
+      "short": "Position · Identity · Voice",
       "branches": [
         {
           "title": "Brand strategy",
-          "summary": "Positioning before identity.",
-          "leaves": [
-            "Positioning and category",
-            "Naming and messaging direction",
-            "Visual identity and guidelines",
-            "Launch and rollout plan"
-          ],
-          "href": "#branding"
+          "summary": "Position before identity.",
+          "leaves": ["Positioning and category", "Naming and messaging", "Audience and research", "Launch and rollout"]
+        },
+        {
+          "title": "Visual identity",
+          "summary": "A system, not a logo.",
+          "leaves": ["Logo and mark system", "Typography and colour", "Guidelines and assets"]
         },
         {
           "title": "Brand voice",
           "summary": "How the brand sounds everywhere.",
-          "leaves": [
-            "Tone principles",
-            "Message architecture",
-            "Verbal guidelines",
-            "Channel phrasing"
-          ],
-          "href": "#branding"
-        },
-        {
-          "title": "SEO",
-          "summary": "Findable for real buying intent.",
-          "leaves": [
-            "Technical audit and fixes",
-            "Keyword and intent map",
-            "On-page and internal linking",
-            "Local and entity foundations"
-          ],
-          "href": "#seo"
-        },
-        {
-          "title": "AEO & GEO",
-          "summary": "Legible to answer and generative engines.",
-          "leaves": [
-            "Entity and fact consistency",
-            "Structured data (schema.org)",
-            "Answer-first content structure",
-            "Crawl and alternate-format access"
-          ],
-          "href": "#aeo-geo"
+          "leaves": ["Tone principles", "Message architecture", "Verbal guidelines"]
         },
         {
           "title": "Content strategy",
-          "summary": "What to publish, and why.",
-          "leaves": [
-            "Content pillars",
-            "Editorial calendar",
-            "Review and learning loop"
-          ],
-          "href": "#content"
+          "summary": "What to say, and why.",
+          "leaves": ["Content pillars", "Audience and intent map", "Editorial calendar"]
         }
       ]
     },
-    "trees": [
+    {
+      "id": "brand-visibility",
+      "number": "02",
+      "title": "Brand Visibility",
+      "role": "Reach",
+      "scroll": "Channels, answers and presence.",
+      "summary": "Being present, legible and cited wherever your buyers already look.",
+      "problem": "A brand can be well made and still invisible. Channels run separately, answers arrive without you, and the audience meets a different version of the brand at each touchpoint.",
+      "work": "We define the channel roles, adapt one message to each format, and structure the brand so search and answer engines can read, quote and attribute it correctly.",
+      "deliverables": [
+        "Omnichannel strategy and channel roles",
+        "Message adaptation per format",
+        "Entity and structured data foundations",
+        "Presence audit and reporting"
+      ],
+      "outcome": "One brand, visible in the places that decide the shortlist.",
+      "short": "Channels · Answers · Presence",
+      "branches": [
+        {
+          "title": "Omnichannel marketing",
+          "summary": "One voice, every channel.",
+          "leaves": ["Channel strategy and roles", "Message adaptation per format", "Calendar and production", "Reporting and iteration"]
+        },
+        {
+          "title": "AEO & GEO",
+          "summary": "Readable by answer engines.",
+          "leaves": ["Entity and fact consistency", "Structured data", "Answer-first structure", "Crawl and alternate formats"]
+        },
+        {
+          "title": "Digital presence",
+          "summary": "The surfaces you own.",
+          "leaves": ["Website and landing pages", "Social profiles", "Directory and marketplace presence"]
+        },
+        {
+          "title": "Partnerships and earned",
+          "summary": "Borrowed and shared reach.",
+          "leaves": ["Partner categories", "Co-marketing", "Community and events"]
+        }
+      ]
+    },
+    {
+      "id": "brand-management",
+      "number": "03",
+      "title": "Brand Management",
+      "role": "Governance",
+      "scroll": "Guidelines, assets and review.",
+      "summary": "The system that keeps the brand consistent after the launch.",
+      "problem": "Most brand work decays after handover. Files scatter, templates drift, and every new person makes a slightly different version of the brand.",
+      "work": "We document the rules, build the asset and template system, and set a review rhythm so the brand can be used by people who were not in the room when it was made.",
+      "deliverables": [
+        "Brand book and guidelines",
+        "Asset and template library",
+        "Approval and review rhythm",
+        "Brand audit and health report"
+      ],
+      "outcome": "A brand that stays recognisable as the team and the work grow.",
+      "short": "Guidelines · Assets · Review",
+      "branches": [
+        {
+          "title": "Guidelines and governance",
+          "summary": "The rules, written down.",
+          "leaves": ["Brand book", "Asset library", "Approval and review"]
+        },
+        {
+          "title": "Brand operations",
+          "summary": "The system in daily use.",
+          "leaves": ["Template systems", "Internal rollout", "Training and handover"]
+        },
+        {
+          "title": "Brand audit",
+          "summary": "An honest consistency check.",
+          "leaves": ["Perception audit", "Consistency review", "Brand health reporting"]
+        },
+        {
+          "title": "Brand architecture",
+          "summary": "How the portfolio fits together.",
+          "leaves": ["Portfolio and sub-brands", "Naming systems", "Migration and rollout"]
+        }
+      ]
+    },
+    {
+      "id": "brand-marketing",
+      "number": "04",
+      "title": "Brand Marketing",
+      "role": "Growth",
+      "scroll": "Search, campaigns and conversion.",
+      "summary": "Demand work that turns the position into search visibility and campaigns.",
+      "problem": "Marketing without a position produces disconnected campaigns, traffic that does not convert, and a dashboard that cannot explain itself.",
+      "work": "We take the position into search, campaigns and conversion. Intent maps, landing pages, offers and measurement are built around the same message, not around separate channel habits.",
+      "deliverables": [
+        "Technical and on-page SEO",
+        "Keyword and intent map",
+        "Campaign planning and production",
+        "Landing pages and measurement"
+      ],
+      "outcome": "Marketing that compounds the brand instead of borrowing attention from it.",
+      "short": "Search · Campaigns · Conversion",
+      "branches": [
+        {
+          "title": "SEO",
+          "summary": "Findable for real buying intent.",
+          "leaves": ["Technical audit and fixes", "Keyword and intent map", "On-page and internal linking", "Local and entity foundations"]
+        },
+        {
+          "title": "Campaigns",
+          "summary": "One position, put into market.",
+          "leaves": ["Launch campaigns", "Always-on campaigns", "Offer and message testing"]
+        },
+        {
+          "title": "Conversion",
+          "summary": "The path from interest to action.",
+          "leaves": ["Landing pages", "Measurement and reporting", "Experimentation"]
+        },
+        {
+          "title": "Lifecycle",
+          "summary": "The relationship after the click.",
+          "leaves": ["Email and CRM flows", "Retention messaging", "Win-back"]
+        }
+      ]
+    }
+  ],
+  "contentMap": {
+    "id": "content-marketing",
+    "title": "Content Marketing",
+    "role": "Separate map",
+    "summary": "Editorial strategy, production, review and distribution, built on the Advegen Method. Content is a different discipline with its own map. It can run alongside the four brand services or as a standalone engagement.",
+    "note": "This map sits outside the four brand services.",
+    "branches": [
       {
-        "title": "Content",
-        "summary": "Strategy, production and review, built on the Advegen Method.",
-        "branches": [
-          {
-            "title": "Strategy and planning",
-            "leaves": [
-              "Content pillars",
-              "Audience and intent map",
-              "Editorial calendar"
-            ]
-          },
-          {
-            "title": "Production",
-            "leaves": [
-              "Long-form articles",
-              "Social and short-form",
-              "Campaign and sales copy"
-            ]
-          },
-          {
-            "title": "Review",
-            "leaves": [
-              "Editorial review",
-              "Fact and claim checks",
-              "Learning loop"
-            ]
-          },
-          {
-            "title": "Distribution",
-            "leaves": [
-              "Owned channels",
-              "Search and answer surfaces",
-              "Partner and earned"
-            ]
-          }
-        ],
-        "href": "#branding"
+        "title": "Strategy and planning",
+        "summary": "What to publish, and why.",
+        "leaves": ["Content pillars", "Audience and intent map", "Editorial calendar"]
       },
       {
-        "title": "Omnichannel marketing",
-        "summary": "One message, adapted to each channel's grammar.",
-        "branches": [
-          {
-            "title": "Channel strategy",
-            "leaves": [
-              "Channel roles",
-              "Audience mapping",
-              "Cadence"
-            ]
-          },
-          {
-            "title": "Message adaptation",
-            "leaves": [
-              "Feed",
-              "Stories",
-              "Short video",
-              "Long text"
-            ]
-          },
-          {
-            "title": "Production",
-            "leaves": [
-              "Calendar",
-              "Asset production",
-              "Approval"
-            ]
-          },
-          {
-            "title": "Measurement",
-            "leaves": [
-              "Reporting",
-              "Iteration",
-              "Channel retirement"
-            ]
-          }
-        ],
-        "href": "#branding"
+        "title": "Production",
+        "summary": "Format follows the idea.",
+        "leaves": ["Long-form articles", "Social and short-form", "Campaign and sales copy"]
+      },
+      {
+        "title": "Review",
+        "summary": "A published piece is a claim.",
+        "leaves": ["Editorial review", "Fact and claim checks", "Learning loop"]
+      },
+      {
+        "title": "Distribution",
+        "summary": "Where the work earns attention.",
+        "leaves": ["Owned channels", "Search and answer surfaces", "Partner and earned"]
       }
+    ]
+  },
+  "scorecard": {
+    "title": "One scorecard. Four pillars, one separate map.",
+    "body": "Every service has a role and a place. The captain rows are the four pillars; the rows beneath them are the services inside each pillar. Content marketing is listed separately because it runs on its own map.",
+    "stats": [
+      { "label": "Pillars", "value": "04" },
+      { "label": "Services", "value": "16" },
+      { "label": "Separate map", "value": "01" }
     ]
   },
   "strategy": {
     "title": "Strategy, across every channel",
-    "body": "Strategy is not a sixth service. It is the layer under all five: the audience, the position, the message and the measurement. We apply the same thinking to a website, a campaign, a social channel or a sales conversation."
+    "body": "Strategy is not a fifth service. It is the layer under all four: the audience, the position, the message and the measurement. Content marketing applies the same thinking on a separate map."
   },
   "process": [
     {

@@ -20,6 +20,8 @@ The fixes shipped in commit `4dd334a` and are live on the Pages mirror. Verifica
 
 **Follow-up (same day):** the three-line dropdown became a full-screen index of five key pages, Start moved to a bottom-anchored panel with an internal scrollbar, and the home route now uses one document scroll instead of a nested stage scroll. The bootup and crisp-motion plan is in [../design/bootup-and-motion-plan.md](../design/bootup-and-motion-plan.md).
 
+**Services follow-up:** the five flat service names were regrouped into four pillars (branding, brand visibility, brand management, brand marketing) with content marketing on a separate map. `/services/` now leads with a semantic scorecard table, the home index is four equal cards, and the ticker carries branding and brand marketing keywords only. See [../pages/04-services.md](../pages/04-services.md).
+
 ## What this pass found beyond the first audit
 
 ### Blocking defects

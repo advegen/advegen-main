@@ -448,11 +448,10 @@
     color: var(--white);
   }
 
-  /* Five-pillar service index */
+  /* Four-pillar service index */
   .cover-services {
     display: grid;
-    /* Final column runs wider so "Omnichannel Marketing" holds one line. */
-    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.3fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -560,25 +559,25 @@
     background: var(--line);
   }
 
-  .has-js .ticker {
-    overflow: hidden;
-    overflow-x: hidden;
-  }
-
-  .has-js .ticker-track {
-    display: flex;
-    width: max-content;
-    animation: ticker 42s linear infinite;
-  }
-
   .ticker-track {
     display: flex;
     width: max-content;
   }
 
-  .has-js .services-tape:hover .ticker-track,
-  .has-js .services-tape.is-paused .ticker-track {
-    animation-play-state: paused;
+  @media (prefers-reduced-motion: no-preference) {
+    .has-js .ticker {
+      overflow: hidden;
+      scrollbar-width: none;
+    }
+
+    .has-js .ticker-track {
+      animation: ticker 32s linear infinite;
+    }
+
+    .has-js .services-tape:hover .ticker-track,
+    .has-js .services-tape.is-paused .ticker-track {
+      animation-play-state: paused;
+    }
   }
 
   .has-js .ticker {
@@ -1403,11 +1402,6 @@
     .cover-services li:nth-child(n + 3) {
       border-block-start: var(--hairline);
     }
-
-    .cover-services li:nth-child(5) {
-      grid-column: 1 / -1;
-      border-inline-end: 0;
-    }
   }
 
   @media (max-width: 767.98px) {
@@ -1566,8 +1560,7 @@
     }
 
     .cover-services li,
-    .cover-services li:nth-child(2n),
-    .cover-services li:nth-child(5) {
+    .cover-services li:nth-child(2n) {
       grid-column: auto;
       border-inline-end: 0;
       border-block-start: 0;

@@ -25,3 +25,6 @@ Alternatives rejected:
 - Move the index into a conventional top navigation bar: rejected because it abandons the frame and duplicates the drawer.
 - Use an accordion or off-canvas panel instead of `<dialog>`: rejected because native focus trapping, Escape and top-layer behaviour already work.
 - Rebuild the home as a long editorial scroll: rejected because the brief still wants a start screen, only a more considered one.
+
+Addendum (December 2026):
+The five-pillar index described above was later regrouped into four service pillars (branding, brand visibility, brand management, brand marketing) with content marketing on a separate map. The home index is now four equal columns and the services page leads with a scorecard table. The frame, cover and navigation decisions in this ADR still hold. See [../pages/04-services.md](../pages/04-services.md).

@@ -2,6 +2,7 @@
 layout: layouts/legal.njk
 pageIndex: "Legal / Terms"
 title: "Terms of use | Advegen"
+heading: "Terms of use"
 description: "The terms of using the Advegen website, including enquiries, intellectual property, liability, third-party links and governing law."
 updated: "2 December 2026"
 breadcrumbs: [{ name: "Home", url: "/" }, { name: "Terms" }]

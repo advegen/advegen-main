@@ -42,7 +42,7 @@ The fix is a system, not a pile of effects: two navigation layers with different
 
 Screenshots at 1440, 1200, 1024, 768, 390 and 320 confirm the layout is stable. The problem is perceptual, not structural.
 
-**Phase 1 addresses five rows below the fold of this table:** page transitions, scroll reveals, the pointer, two-tier navigation and installability. Phase 2 then replaced the flat services list with the Branding-rooted tree. The payload figures are unchanged; the orb and 3D are Phase 3–4.
+**Phase 1 addresses five rows below the fold of this table:** page transitions, scroll reveals, the pointer, two-tier navigation and installability. Phase 2 replaced the flat services list with a Branding-rooted tree; the December services pass then replaced that tree with the four-pillar scorecard and a separate content map. The payload figures are unchanged; the orb and 3D are Phase 3–4.
 
 ---
 

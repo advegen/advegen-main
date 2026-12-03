@@ -1,7 +1,7 @@
 # Website enhancement plan
 
 **Status:** Draft for approval, updated December 2026
-**Baseline:** 9 public routes, Eleventy static build, GitHub Pages, full-screen five-page index plus a bottom Start menu, Branding-rooted services tree, light/dark themes. Navigation audit complete; 0 broken links or hashes.
+**Baseline:** 9 public routes, Eleventy static build, GitHub Pages, full-screen five-page index plus a bottom Start menu, four-pillar service scorecard with a separate content map, light/dark themes. Navigation audit complete; 0 broken links or hashes.
 
 > **December 2026 update:** The site was simplified after this plan was first written. The Index drawer and the separate About, person and project detail routes are gone. Work now carries Emplowise, Brandvegen, an open place for the next project, and the AWS Community Day Karachi 2026 as the previous project. Sections below that assume the old route set are retained as planning history; current routes are listed in [../README.md](../README.md).
 
@@ -16,7 +16,7 @@
 - A distinctive editorial system with a real information hierarchy, not a template.
 - Link-first navigation that survives no-JS and missing `showModal`.
 - Accessible dialogs, focus return, reduced-motion handling and a genuine no-JS path.
-- A Branding-rooted services tree that explains the offer instead of listing five equal cards.
+- A four-pillar service scorecard that explains the offer as a hierarchy instead of listing five equal cards, with content marketing kept on its own map.
 - Honest Work copy: no borrowed credibility.
 - Documented UX, page specs, ADRs, screenshots and an operations runbook.
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | Launch | Web3Forms key and `hello@advegen.com` are unprovisioned; custom domain is not connected; Decap CMS is opt-in and cannot reach the deploy. | The site now degrades honestly (WhatsApp/phone fallback, no dead email, no `/admin`), but enquiries, email and the real domain still need provisioning. |
 | Proof | No client case studies with permission; Work shows only Advegen's own projects. | A prospect cannot judge delivery quality or outcomes. |
-| Service depth | All five services are anchors on one page, now with a sticky on-page index. | Weak search-intent matching; no per-service metadata, schema or share image. |
+| Service depth | All four pillars and their 16 services are anchors on one page, now with a sticky on-page index and a scorecard. | Weak search-intent matching; no per-service metadata, schema or share image. |
 | IA ambiguity | Brandvegen has no route; “Brands enhanced by Advegen” and “On-going projects” share one anchor. | The Start menu promises destinations the site cannot yet prove. |
 | Measurement | GoatCounter is installed but disabled. | No baseline for enquiries, conversion or content decisions. |
 | Editorial | The Brand Breakdown series is referenced but `/resources/` does not exist; `llms.txt` mentions editorial. | A claim without a surface. |
@@ -64,10 +64,10 @@
 
 | ID | Outcome | Actions | Acceptance |
 |---|---|---|---|
-| S-01 | Dedicated service routes | Create `/services/seo/`, `/services/aeo-geo/`, `/services/content/`, `/services/omnichannel/` and a Branding page. Keep the tree as the overview and link every branch. | Each route has unique title, description, H1, proof boundary, CTA and `Service` schema. |
+| S-01 | Dedicated service routes | Create `/services/branding/`, `/services/brand-visibility/`, `/services/brand-management/`, `/services/brand-marketing/` and `/services/content-marketing/`. Keep the scorecard as the overview and link every pillar. | Each route has unique title, description, H1, proof boundary, CTA and `Service` schema. |
 | S-02 | Structured data | Add `BreadcrumbList` to inner routes, `FAQPage` only where real Q&A exists, and `Service` per route. | Rich Results test passes; no invented FAQ. |
 | S-03 | Social images | Produce per-page OG images (services, Work, Muhammad Ali, Index) using the brand system. | Each share preview has the right title and image. |
-| S-04 | Internal linking | Link service pages from the tree, Start menu, Index, footer and relevant project pages. | Every new route is reachable within two clicks. |
+| S-04 | Internal linking | Link service pages from the scorecard, Start menu, site index, footer and relevant project pages. | Every new route is reachable within two clicks. |
 | S-05 | Sitemap truth | Add explicit `updated` front matter; include new routes; keep aliases and system pages out. | `lastmod` reflects real edits. |
 | S-06 | AEO surface | Keep `llms.txt` synchronised with new routes; add answer-first summaries and entity-consistent facts. | No claim on `llms.txt` lacks a page. |
 
@@ -75,7 +75,7 @@
 
 | ID | Outcome | Actions | Acceptance |
 |---|---|---|---|
-| O-01 | Accessible hierarchy view | Build the orb as SVG/CSS over the existing nested list, not instead of it. Logo at centre, Branding as purview, SEO/AEO/GEO/Content/Omnichannel on the inner orbit. | With CSS/JS off, the page is a complete nested list. |
+| O-01 | Accessible hierarchy view | Build the orb as SVG/CSS over the existing scorecard table, not instead of it. Logo at centre, Branding as purview, the four pillars on the inner orbit and services on the outer orbit. | With CSS/JS off, the page is a complete scorecard table. |
 | O-02 | Interaction model | Hover/focus/tap opens a side panel; nodes are real links; keyboard order follows the list; no focus trap. | Keyboard and screen-reader users can reach every node. |
 | O-03 | Motion budget | Orbit pauses off-screen; reduced motion shows a still, legible diagram; no canvas text. | 60 fps on a mid-range Android or the orbit pauses. |
 | O-04 | Placement | Recommend `/services/` as the canonical home of the orb, with a static preview or link on the home page. Do not make it the LCP element. | H1 remains first; LCP is unaffected. |
@@ -123,7 +123,7 @@
 | **1. Launch** | L-01…L-05 | Web3Forms account, mailbox, DNS access |
 | **2. Proof and IA** | C-01…C-04, C-07 | Client permissions, Brandvegen decision |
 | **3. Service depth** | C-05, S-01…S-06 | Approved service narratives |
-| **4. Orb** | O-01…O-05 | Services tree stable; design sign-off |
+| **4. Orb** | O-01…O-05 | Services scorecard stable; design sign-off |
 | **5. 3D and native** | X-01…X-04 | Orb acceptance criteria |
 | **6. Continuous** | Q-01…Q-06, D-01…D-08 | Runs alongside every stage |
 
@@ -154,7 +154,7 @@ Enable analytics before stage 2 so the baseline exists.
 - The site runs on the custom domain with working forms and a real mailbox.
 - Every Start destination either resolves to a real page or is explicitly marked as not yet available.
 - At least one form of permissioned proof exists, or the absence is stated plainly.
-- Service pages answer their intent and are reachable from the tree.
+- Service pages answer their intent and are reachable from the scorecard.
 - The orb is an enhancement over a complete, keyboard-readable list.
 - CI catches broken links, accessibility regressions and brand violations.
 - Every page has current UX/page docs; every release has a changelog entry and a screenshot set.

@@ -1,18 +1,19 @@
 @layer pages {
-  /* ---------- Service index ---------- */
+  /* ---------- Service index: scorecard strip ---------- */
   .service-index {
     position: sticky;
-    top: 4.5rem;
+    top: var(--topbar);
     z-index: 40;
-    background: var(--surface);
-    border-block-end: 1px solid var(--line);
+    background: var(--deep);
+    color: var(--white);
+    border-block-end: 1px solid rgb(255 255 255 / 0.14);
   }
 
   .service-index-inner {
     display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding-block: 0.45rem;
+    align-items: stretch;
+    gap: 0;
+    padding-block: 0;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -22,42 +23,60 @@
   }
 
   .service-index-label {
+    display: inline-flex;
+    align-items: center;
     flex: 0 0 auto;
+    padding-inline: 0.9rem;
     font-size: 0.625rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--ink-40);
+    color: var(--lilac);
+    border-inline-end: 1px solid rgb(255 255 255 / 0.14);
   }
 
   .service-index ul {
     display: flex;
     flex: 0 0 auto;
-    gap: 0.35rem;
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  .service-index li + li {
+    border-inline-start: 1px solid rgb(255 255 255 / 0.14);
+  }
+
   .service-index a {
-    display: inline-block;
-    padding: 0.4rem 0.55rem;
-    border: 1px solid var(--line);
-    color: var(--text);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    height: 100%;
+    padding: 0.55rem 0.85rem;
+    color: var(--white);
     font-size: 0.75rem;
+    letter-spacing: 0.02em;
     white-space: nowrap;
     text-decoration: none;
+    border-block-end: 2px solid transparent;
     transition:
       background-color var(--dur-1) var(--ease),
-      color var(--dur-1) var(--ease),
       border-color var(--dur-1) var(--ease);
+  }
+
+  .service-index a span {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--lilac);
+    font-variant-numeric: tabular-nums;
   }
 
   .service-index a:hover,
   .service-index a:focus-visible {
-    background: var(--purple);
-    border-color: var(--purple);
-    color: var(--white);
+    background: rgb(255 255 255 / 0.08);
+    border-block-end-color: var(--lilac);
   }
 
   section[id] {
@@ -212,189 +231,377 @@
     line-height: 1.5;
   }
 
-  /* ---------- Services tree ---------- */
-  .section--tree {
+  /* ---------- Service scorecard ---------- */
+  .section--scorecard {
     border-block-start: 1px solid var(--line);
   }
 
-  .tree-head {
+  .scorecard-head {
     display: grid;
-    gap: var(--s-2);
-    max-width: 62ch;
-    margin-block-end: var(--s-6);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--s-4);
+    margin-block-end: var(--s-5);
   }
 
-  .tree-head h2 {
+  .scorecard-head h2 {
+    max-width: 26ch;
     font-size: var(--step-3);
-    max-width: 22ch;
   }
 
-  .service-tree {
+  .scorecard-stats {
+    display: flex;
+    margin: 0;
     border: 1px solid var(--line);
-    background: var(--surface);
   }
 
-  .tree-root {
-    padding: var(--s-4);
+  .scorecard-stats div {
+    padding: 0.55rem 0.9rem;
+    border-inline-end: 1px solid var(--line);
+  }
+
+  .scorecard-stats div:last-child {
+    border-inline-end: 0;
+  }
+
+  .scorecard-stats dt {
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-40);
+  }
+
+  .scorecard-stats dd {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scorecard-wrap {
+    border: 1px solid var(--line);
+    overflow-x: auto;
+  }
+
+  .scorecard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scorecard-table thead th {
+    padding: 0.6rem 0.7rem;
     background: var(--deep);
     color: var(--white);
-    border-block-end: 1px solid var(--line);
-  }
-
-  .tree-root h3,
-  .tree-root a,
-  .tree-root a:visited,
-  .tree-root a:hover {
-    color: var(--white);
-  }
-
-  .tree-root a {
-    text-decoration: none;
-  }
-
-  .tree-root a:hover {
-    text-decoration: underline;
-  }
-
-  .tree-root h3 {
-    margin-block: 0.35rem 0.5rem;
-    font-size: var(--step-2);
-  }
-
-  .tree-root p:last-child {
-    margin: 0;
-    max-width: 46ch;
-    color: color-mix(in srgb, var(--white) 78%, transparent);
-    font-size: 0.9375rem;
-    line-height: 1.6;
-  }
-
-  .tree-root-kicker {
-    margin: 0;
-    font-size: 0.6875rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--white) 72%, transparent);
-  }
-
-  .tree-branches {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1px;
-    background: var(--line);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tree-branch {
-    flex: 1 1 13rem;
-    min-width: 0;
-    background: var(--surface);
-  }
-
-  .tree-branch-head {
-    display: grid;
-    gap: 0.2rem;
-    padding: var(--s-3);
-  }
-
-  .tree-branch-title {
-    margin: 0;
-    font-family: var(--font-display);
+    font-size: 0.5rem;
     font-weight: 700;
-    font-size: 1.125rem;
-    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
   }
 
-  .tree-branch-title a {
+  .scorecard-table th,
+  .scorecard-table td {
+    padding: 0.7rem;
+    border-block-end: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .scorecard-table tbody:last-child tr:last-child th,
+  .scorecard-table tbody:last-child tr:last-child td {
+    border-block-end: 0;
+  }
+
+  .scorecard-rank {
+    width: 3rem;
+    color: var(--ink-40);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+
+  .scorecard-captain {
+    background: var(--surface-soft);
+  }
+
+  .scorecard-captain th {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .scorecard-captain a {
     text-decoration: none;
   }
 
-  .tree-branch-title a:hover {
+  .scorecard-captain a:hover {
     text-decoration: underline;
-    text-underline-offset: 0.22em;
+    text-underline-offset: 0.2em;
   }
 
-  .tree-branch-title a:focus-visible {
-    outline: 2px solid var(--accent-ink);
-    outline-offset: 2px;
+  .scorecard-cap {
+    display: inline-grid;
+    place-items: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-inline-start: 0.45rem;
+    border: 1px solid var(--accent-ink);
+    color: var(--accent-ink);
+    font-family: var(--font-body);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: 0.1em;
   }
 
-  .tree-branch-note {
-    margin: 0;
+  .scorecard-role {
+    width: 7.5rem;
     color: var(--ink-60);
-    font-size: 0.875rem;
-    line-height: 1.45;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  .tree-leaves {
-    margin: 0;
-    padding: 0 var(--s-3) var(--s-3);
-    list-style: none;
-    border-inline-start: 1px solid var(--accent-ink);
-    margin-inline-start: var(--s-3);
+  .scorecard-focus {
+    color: var(--ink-60);
   }
 
-  .tree-leaves li {
+  .scorecard-depth {
+    width: 4rem;
+    text-align: right;
+    color: var(--ink-40);
+    font-size: 0.75rem;
+  }
+
+  .scorecard-player th {
+    font-weight: 600;
+  }
+
+  .scorecard-branch {
     position: relative;
-    padding-block: 0.3rem;
-    padding-inline-start: 1.1rem;
-    font-size: 0.9375rem;
-    color: var(--ink-60);
+    display: block;
+    padding-inline-start: 1rem;
   }
 
-  .tree-leaves li::before {
+  .scorecard-branch::before,
+  .scorecard-branch::after {
     content: "";
     position: absolute;
+    background: var(--line);
+  }
+
+  .scorecard-branch::before {
     inset-inline-start: 0;
-    inset-block-start: 0.95em;
-    width: 0.6rem;
+    inset-block-start: 0.7em;
+    width: 0.65rem;
     height: 1px;
-    background: var(--accent-ink);
   }
 
-  .tree-forest {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: var(--s-4);
-    margin-block-start: var(--s-6);
+  .scorecard-branch::after {
+    inset-inline-start: 0;
+    inset-block-start: -0.7em;
+    width: 1px;
+    height: 1.4em;
   }
 
-  .tree-standalone {
+  .scorecard-note {
+    margin: var(--s-2) 0 0;
+    color: var(--ink-40);
+    font-size: 0.75rem;
+  }
+
+  .scorecard-note span {
+    display: inline-grid;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    margin-inline-end: 0.25rem;
     border: 1px solid var(--line);
+    color: var(--accent-ink);
+    font-size: 0.5rem;
+    font-weight: 700;
+  }
+
+  /* ---------- Content marketing map ---------- */
+  .section--content-map {
+    border-block-start: 3px solid var(--deep);
+  }
+
+  .content-map-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--s-4);
+    margin-block-end: var(--s-5);
+  }
+
+  .content-map-head h2 {
+    font-size: var(--step-3);
+  }
+
+  .content-map-note {
+    max-width: 22ch;
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border-inline-start: 2px solid var(--accent-ink);
+    background: var(--purple-wash);
+    color: var(--ink-60);
+    font-size: 0.8125rem;
+  }
+
+  .content-map {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--line);
+    list-style: none;
+  }
+
+  .content-map-branch {
+    padding: var(--s-3);
     background: var(--surface);
   }
 
-  .tree-standalone header {
-    padding: var(--s-3);
-    background: var(--surface-soft);
-    border-block-end: 1px solid var(--line);
+  .content-map-branch .num {
+    color: var(--ink-40);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
   }
 
-  .tree-standalone .tree-root-kicker {
-    color: var(--accent-ink);
+  .content-map-branch h3 {
+    margin: 0.35rem 0 0.4rem;
+    font-size: 1.125rem;
   }
 
-  .tree-standalone header h3 {
-    margin-block: 0.35rem 0.4rem;
-    font-size: 1.375rem;
-  }
-
-  .tree-standalone header p:last-child {
-    margin: 0;
+  .content-map-branch p {
+    margin: 0 0 0.75rem;
     color: var(--ink-60);
-    font-size: 0.9375rem;
-    line-height: 1.55;
+    font-size: 0.875rem;
   }
 
-  .tree-forest .tree-branch {
-    flex-basis: calc(50% - 1px);
+  .content-map-branch ul {
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .content-map-branch li {
+    padding-block: 0.3rem;
+    border-block-end: 1px solid var(--line);
+    color: var(--ink-60);
+    font-size: 0.8125rem;
+  }
+
+  .content-map-branch li:last-child {
+    border-block-end: 0;
+  }
+
+  @media (max-width: 1023.98px) {
+    .content-map {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 419.98px) {
+    .service-index-label {
+      display: none;
+    }
   }
 
   @media (max-width: 767.98px) {
-    .tree-forest .tree-branch {
-      flex-basis: 100%;
+    .service-index {
+      top: calc(var(--topbar) + env(safe-area-inset-top, 0px));
+    }
+
+    .service-index-label {
+      padding-inline: 0.7rem;
+    }
+
+    .service-index a {
+      padding: 0.5rem 0.65rem;
+      font-size: 0.6875rem;
+    }
+
+    .scorecard-head,
+    .content-map-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .scorecard-stats {
+      justify-self: start;
+    }
+
+    .scorecard-table thead,
+    .scorecard-table .scorecard-role,
+    .scorecard-table .scorecard-depth {
+      display: none;
+    }
+
+    .scorecard-wrap {
+      overflow: visible;
+    }
+
+    .scorecard-table,
+    .scorecard-table tbody,
+    .scorecard-table tr,
+    .scorecard-table th,
+    .scorecard-table td {
+      display: block;
+    }
+
+    .scorecard-table tr {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 0.65rem;
+      padding: 0.7rem 0.8rem;
+      border-block-end: 1px solid var(--line);
+    }
+
+    .scorecard-table tbody:last-child tr:last-child {
+      border-block-end: 0;
+    }
+
+    .scorecard-table th,
+    .scorecard-table td {
+      padding: 0;
+      border: 0;
+    }
+
+    .scorecard-rank {
+      grid-column: 1;
+      grid-row: 1;
+      width: auto;
+      padding-block-start: 0.2rem;
+    }
+
+    .scorecard-table tr > th {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .scorecard-focus {
+      grid-column: 2;
+      grid-row: 2;
+      margin-block-start: 0.2rem;
+      font-size: 0.8125rem;
+    }
+
+    .scorecard-captain th {
+      font-size: 1rem;
+    }
+
+    .content-map {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

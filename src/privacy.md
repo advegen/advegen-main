@@ -2,6 +2,7 @@
 layout: layouts/legal.njk
 pageIndex: "Legal / Privacy"
 title: "Privacy policy | Advegen"
+heading: "Privacy policy"
 description: "How Advegen handles the information you send through this site, who processes it, how long it is kept and how to ask for a copy or deletion."
 updated: "2 December 2026"
 breadcrumbs: [{ name: "Home", url: "/" }, { name: "Privacy" }]

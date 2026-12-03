@@ -10,7 +10,7 @@ const pages = [
   ["home", "Studio", "Branding built on strategy."],
   ["meet-advegen", "Studio", "A studio built around a single question."],
   ["team", "Team", "Small by design. Accountable by name."],
-  ["services", "Services", "Brand, search and content, with strategy underneath."],
+  ["services", "Services", "Four brand services. One separate content map."],
   ["work", "Work", "Work, in public."],
   ["brandvegen", "Cohort", "Learn brand marketing by doing the work."],
   ["contact", "Contact", "Start with the problem."],
