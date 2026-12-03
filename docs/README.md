@@ -48,7 +48,7 @@ Documentation for the current site. Intent and implementation notes for each pub
 
 ## Interaction layer
 
-- Scroll-driven section reveals, a short staggered cover entrance, press states, click ink and short open/close motion on both menus. The pointer is the native one.
+- Scroll-driven section reveals, press states, click ink and short open/close motion on both menus. The pointer is the native one.
 - The scrollbar is styled with the brand hairline and thumb, and `scrollbar-gutter: stable` keeps it from appearing and disappearing between pages.
 - All motion is disabled under `prefers-reduced-motion` and without JavaScript. Browsers without `animation-timeline` get a small IntersectionObserver reveal instead.
 - `.has-js` gates the Start menu and motion; the three-line menu and `<noscript>` nav remain.
@@ -63,4 +63,4 @@ Documentation for the current site. Intent and implementation notes for each pub
 - No invented proof: no client names, logos, metrics, testimonials or awards without evidence and permission.
 - Meta-only CSP: no inline `style=` and no inline scripts except JSON-LD.
 - One H1 per page; heading levels never skip; every interactive element is keyboard reachable.
-- Only Muhammad Ali is the founder. Tooba Sheikh leads SEO. Abdul Hadi is a co-founder of Emplowise and a contract content strategist at Advegen.
+- Muhammad Ali is the founder. Tooba Sheikh manages the team. Abdul Hadi is a co-founder of Emplowise and a contract content strategist at Advegen. Arsal Haider Jaffri and Saad are named as co-founders in the honorable mentions.

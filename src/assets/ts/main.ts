@@ -6,7 +6,6 @@ document.documentElement.classList.add("has-js");
 // Boot sequence: once per session, skipped by reduced motion or ?noboot
 // ---------------------------------------------------------------------------
 const boot = document.querySelector<HTMLElement>("[data-boot]");
-const markReady = () => document.documentElement.classList.add("is-ready");
 
 if (boot) {
   let alreadyBooted = false;
@@ -23,7 +22,6 @@ if (boot) {
 
   if (skip) {
     boot.remove();
-    markReady();
   } else {
     try {
       window.sessionStorage.setItem("advegen-boot", "1");
@@ -31,16 +29,14 @@ if (boot) {
       // Storage can be unavailable; the boot simply replays.
     }
 
-    const remove = () => {
-      boot.remove();
-      markReady();
-    };
-    window.setTimeout(remove, 1000);
+    const remove = () => boot.remove();
+    boot.addEventListener("animationend", (event) => {
+      if (event.target === boot && event.animationName === "boot-out") remove();
+    });
+    window.setTimeout(remove, 1200);
     document.addEventListener("keydown", remove, { once: true, capture: true });
     document.addEventListener("pointerdown", remove, { once: true, capture: true });
   }
-} else {
-  markReady();
 }
 
 // ---------------------------------------------------------------------------

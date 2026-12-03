@@ -50,7 +50,7 @@
           "num": "02",
           "glyph": "TM",
           "label": "Meet the team",
-          "desc": "The founder, an SEO lead and a content strategist.",
+          "desc": "The founder, the team manager and the content strategist.",
           "url": "/team/",
           "status": "Live"
         },
@@ -153,27 +153,50 @@
       "role": "Founder",
       "initials": "MA",
       "status": "Founder-led",
+      "group": "lineup",
       "summary": "Muhammad Ali founded Advegen and leads its strategy and brand work. His focus is positioning, messaging and the editorial systems that keep a brand consistent after launch.",
       "focus": ["Brand strategy", "Positioning and messaging", "Brand systems", "Brand marketing"],
       "linkedin": "https://www.linkedin.com/in/muhammadali-brandstrategy"
     },
     {
       "name": "Tooba Sheikh",
-      "role": "SEO team lead",
+      "role": "Team Manager",
       "initials": "TS",
       "status": "Team lead",
-      "summary": "Tooba Sheikh leads the SEO team at Advegen.",
-      "focus": ["SEO", "Team lead"],
-      "linkedin": ""
+      "group": "lineup",
+      "summary": "Tooba Sheikh manages the team and leads SEO at Advegen.",
+      "focus": ["Team management", "SEO"],
+      "linkedin": "https://www.linkedin.com/in/toobasheikh-seo/"
     },
     {
       "name": "Abdul Hadi",
-      "role": "Content strategist, contract",
+      "role": "Content Strategist (Contract)",
       "initials": "AH",
       "status": "Contract",
+      "group": "lineup",
       "summary": "Abdul Hadi is a co-founder of Emplowise and a content strategist at Advegen on a contract basis. He leads the teams across management and handles communication and documentation.",
       "focus": ["Content strategy", "Team management", "Communication", "Documentation"],
       "linkedin": "https://www.linkedin.com/in/abdulhadi-lakhpatwala/"
+    },
+    {
+      "name": "Arsal Haider Jaffri",
+      "role": "Co-Founder",
+      "initials": "AJ",
+      "status": "Honorable mention",
+      "group": "mention",
+      "summary": "",
+      "focus": [],
+      "linkedin": ""
+    },
+    {
+      "name": "Saad",
+      "role": "Co-Founder",
+      "initials": "SA",
+      "status": "Honorable mention",
+      "group": "mention",
+      "summary": "",
+      "focus": [],
+      "linkedin": ""
     }
   ],
   "form": {

@@ -27,7 +27,7 @@ The same layout, not a stripped copy. Tap targets, safe-area insets, a wrapping 
 ## The 60-second tour
 
 - **What it is.** A strategy-led branding and consulting studio in Pakistan, working remotely in 2026.
-- **Who runs it.** Muhammad Ali founded Advegen. Tooba Sheikh leads SEO. Abdul Hadi is a contract content strategist.
+- **Who runs it.** Muhammad Ali founded Advegen. Tooba Sheikh manages the team and leads SEO. Abdul Hadi is a contract content strategist, and Arsal Haider Jaffri and Saad are co-founders in the honorable mentions.
 - **What it sells.** Branding, brand visibility, brand management and brand marketing, with a separate content marketing map and strategy underneath all four.
 - **How it is built.** Eleventy 3, hand-written CSS in cascade layers, TypeScript strict, Lightning CSS, self-hosted variable fonts, no client framework.
 - **How it ships.** GitHub Actions builds `_site` and publishes it to Pages from a SHA-1 mirror.
@@ -52,7 +52,7 @@ The same layout, not a stripped copy. Tap targets, safe-area insets, a wrapping 
 |---|---|---|
 | 01 | `/` | The offer at a glance: the headline, the four service pillars and the way in. |
 | 02 | `/meet-advegen/` | Who Advegen is, how it thinks, its standards and the research framework. |
-| 03 | `/team/` | Muhammad Ali (founder), Tooba Sheikh (SEO team lead) and Abdul Hadi (content strategist, contract). |
+| 03 | `/team/` | The lineup: Muhammad Ali (founder), Tooba Sheikh (team manager) and Abdul Hadi (content strategist, contract), plus two co-founders in the honorable mentions. |
 | 04 | `/services/` | Branding, brand visibility, brand management and brand marketing, plus a separate content marketing map. |
 | 05 | `/work/` | Emplowise and Brandvegen in progress, the AWS Community Day project behind them, and an open place for the next project. |
 | 06 | `/brandvegen/` | The cohort for people who want to become brand managers, strategists or marketers. |
@@ -66,8 +66,10 @@ Old routes (`/about/`, `/muhammad-ali/`, `/abdul-hadi/`, `/ali-nisar/`, `/index/
 | Person | Role | Note |
 |---|---|---|
 | Muhammad Ali | Founder | Sets strategy, positioning and the editorial system. |
-| Tooba Sheikh | SEO team lead | Leads the SEO team at Advegen. |
-| Abdul Hadi | Content strategist, contract | Co-founder of Emplowise. Leads teams across management and handles communication and documentation. [LinkedIn](https://www.linkedin.com/in/abdulhadi-lakhpatwala/). |
+| Tooba Sheikh | Team Manager | Manages the team and leads SEO. [LinkedIn](https://www.linkedin.com/in/toobasheikh-seo/). |
+| Abdul Hadi | Content Strategist (Contract) | Co-founder of Emplowise. Leads teams across management and handles communication and documentation. [LinkedIn](https://www.linkedin.com/in/abdulhadi-lakhpatwala/). |
+| Arsal Haider Jaffri | Co-Founder | Honorable mention. |
+| Saad | Co-Founder | Honorable mention. |
 
 <details>
 <summary><strong>Navigation and interaction</strong></summary>
@@ -89,7 +91,7 @@ Old routes (`/about/`, `/muhammad-ali/`, `/abdul-hadi/`, `/ali-nisar/`, `/index/
 - **Honest work page.** Emplowise is described as a product project in progress. No invented client names, metrics or testimonials.
 - **Accessible by construction.** Skip links, visible focus, reduced-motion handling, keyboard-operable menus, live form validation and a no-JS navigation fallback. A full axe pass reports no violations on any public route.
 - **Native pointer.** No custom cursor layer: the operating system pointer is never hidden. A 420 ms square click ink confirms a press on links and buttons, fires on tap too, and turns off under reduced motion.
-- **One boot moment.** The home route opens with a flat, one-second lockup: hairline, mark reveal, wordmark. It runs once per tab session, skips on reload, on `?noboot`, and under reduced motion, and the overlay never blocks input. The cover then eases in with a short staggered entrance.
+- **One boot moment.** The home route opens with a flat, one-second lockup: hairline, mark reveal, wordmark. It runs once per tab session, skips on reload, on `?noboot`, and under reduced motion, and the overlay never blocks input.
 - **Branding notes on arrival.** Home, Meet Advegen and Contact carry one researched branding note at the top, chosen per page load. Without JavaScript the first note stays.
 - **Flat brand map.** Services opens with a hairline diamond: four pillars around one centre, with content marketing placed outside it. The depth is an offset 1px edge, not a shadow.
 - **Minimal footer.** One band with the mark, the five key pages, the documentation link, privacy and terms. No second navigation block.
@@ -188,7 +190,7 @@ scripts/                   asset pipeline and brand guard
 - **Three-line menu** (`partials/site-menu.njk`): native `<details>`. JavaScript adds Escape, outside-press and one-open-at-a-time behaviour only.
 - **Start menu** (`partials/start-menu.njk`): native `<dialog>` with a title bar, close control, deep rail, grouped rows and status chips. Shown only under `.has-js`.
 - **Theming** (`assets/ts/theme.ts`, `tokens.css`): semantic tokens, `:root[data-theme="dark"]`, system preference fallback and a head-loaded external script so the CSP stays inline-free.
-- **Motion and pointer** (`assets/css/vision.css`, `assets/css/components.css`, `assets/ts/main.ts`): scroll-driven section reveals, a staggered cover entrance on first paint, and a square click ink on links and buttons that fires on tap and turns off under reduced motion. No custom cursor.
+- **Motion and pointer** (`assets/css/vision.css`, `assets/css/components.css`, `assets/ts/main.ts`): scroll-driven section reveals and a square click ink on links and buttons that fires on tap and turns off under reduced motion. No custom cursor.
 - **Cascade layers**: `reset, base, layout, components, frame, pages, vision`.
 
 </details>

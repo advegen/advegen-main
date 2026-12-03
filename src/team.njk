@@ -1,8 +1,8 @@
 ---
 layout: layouts/base.njk
 pageIndex: "03 / Meet the team"
-title: "The team: Muhammad Ali, Tooba Sheikh and Abdul Hadi | Advegen"
-description: "Meet the Advegen team. Muhammad Ali is the founder, Tooba Sheikh leads SEO and Abdul Hadi is a contract content strategist."
+title: "The team: founder, manager, strategist and co-founders | Advegen"
+description: "Meet the Advegen team. Muhammad Ali is the founder, Tooba Sheikh is the team manager, Abdul Hadi is a contract content strategist, and Arsal Haider Jaffri and Saad are co-founders."
 ogType: website
 breadcrumbs: [{ name: "Home", url: "/" }, { name: "Meet the team" }]
 ---
@@ -30,13 +30,24 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Meet the team" }]
       {
         "@type": "Person",
         "name": "Tooba Sheikh",
-        "jobTitle": "SEO team lead"
+        "jobTitle": "Team Manager",
+        "sameAs": "https://www.linkedin.com/in/toobasheikh-seo/"
       },
       {
         "@type": "Person",
         "name": "Abdul Hadi",
-        "jobTitle": "Content strategist",
+        "jobTitle": "Content Strategist",
         "sameAs": "https://www.linkedin.com/in/abdulhadi-lakhpatwala/"
+      },
+      {
+        "@type": "Person",
+        "name": "Arsal Haider Jaffri",
+        "jobTitle": "Co-Founder"
+      },
+      {
+        "@type": "Person",
+        "name": "Saad",
+        "jobTitle": "Co-Founder"
       }
     ]
   }
@@ -52,9 +63,9 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Meet the team" }]
         <li aria-current="page">Meet the team</li>
       </ol>
     </nav>
-    <p class="label">Meet the team</p>
+    <p class="label">The lineup</p>
     <h1>Small by design. Accountable by name.</h1>
-    <p class="lede">Advegen is founder-led. A small team runs strategy, SEO and content, with specialists brought in only when a project needs them.</p>
+    <p class="lede">Advegen runs like a small cricket side: a founder sets the strategy, a team manager keeps the work moving, and a contract content strategist handles content, communication and documentation. Two co-founders sit in the honorable mentions.</p>
   </div>
 </section>
 
@@ -62,24 +73,41 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Meet the team" }]
   <div class="container">
     <div class="team-grid">
       {% for person in site.team %}
-        <article class="team-card">
-          <div class="team-monogram" aria-hidden="true">{{ person.initials }}</div>
-          <div class="team-body">
-            <span class="status">{{ person.status }}</span>
-            <h2>{{ person.name }}</h2>
-            <p class="team-role">{{ person.role }}</p>
-            <p>{{ person.summary }}</p>
-            <ul class="team-focus">
-              {% for item in person.focus %}
-                <li>{{ item }}</li>
-              {% endfor %}
-            </ul>
-            {% if person.linkedin %}
-              <p class="mt-4"><a class="link-arrow" href="{{ person.linkedin }}" rel="noopener">LinkedIn</a></p>
-            {% endif %}
-          </div>
-        </article>
+        {% if person.group == "lineup" %}
+          <article class="team-card">
+            <div class="team-monogram" aria-hidden="true">{{ person.initials }}</div>
+            <div class="team-body">
+              <span class="status">{{ person.status }}</span>
+              <h2>{{ person.name }}</h2>
+              <p class="team-role">{{ person.role }}</p>
+              <p>{{ person.summary }}</p>
+              <ul class="team-focus">
+                {% for item in person.focus %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+              {% if person.linkedin %}
+                <p class="mt-4"><a class="link-arrow" href="{{ person.linkedin }}" rel="noopener">LinkedIn</a></p>
+              {% endif %}
+            </div>
+          </article>
+        {% endif %}
       {% endfor %}
+    </div>
+
+    <div class="team-mentions-block">
+      <p class="label">Honorable mention</p>
+      <h2>Co-founders, named with thanks.</h2>
+      <ul class="team-mentions">
+        {% for person in site.team %}
+          {% if person.group == "mention" %}
+            <li>
+              <span class="team-mentions-name">{{ person.name }}</span>
+              <span class="team-mentions-role">{{ person.role }}</span>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
     </div>
   </div>
 </section>
