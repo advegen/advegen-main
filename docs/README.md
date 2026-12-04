@@ -19,6 +19,7 @@ Documentation for the current site. Intent and implementation notes for each pub
 ## Design and operations
 
 - [UI specification map](design/ui-spec-integration.md): how the visual system is implemented.
+- [2026 brand kit adoption](design/brand-kit-2026-adoption.md): the finalized kit, the extracted artwork, sizing rules and the step-by-step rollout.
 - [Navigation audit](design/navigation-audit.md): links, hashes, focus paths and fallbacks.
 - [Improvement audit](design/improvement-audit.md): what changed and the open roadmap.
 - [Enhancement plan](design/enhancement-plan-2026-12.md): launch readiness, the orb and 3D roadmap.

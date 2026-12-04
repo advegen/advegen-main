@@ -45,7 +45,7 @@ The old stepped index and its drawer are gone. The home layout no longer mounts 
 - `.topbar-brand`: icon, home link; swaps to the reverse mark in dark.
 - `.topbar-page`: `pageIndex` front matter, for example `02 / Meet Advegen`, `03 / Meet the team`, `04 / Services`, `05 / Work`, `06 / Brandvegen`, `07 / Contact`.
 - `.theme-toggle`, `.start-button`, `.site-menu` and `.topbar-cta`: right actions. Start and the theme toggle are JS-gated; the three-line menu is always available.
-- Every inner page ends with the deep-purple `.cta-band` and the dark footer.
+- Every inner page ends with the deep-purple `.cta-band` and the dark footer. The footer brand is the finalized horizontal reverse lockup from the 2026 Brand Kit, 15 rem wide so the lilac tagline stays readable; the image carries the accessible name `Advegen` and the tagline is treated as decoration.
 - `<noscript>` adds a plain site nav below the top bar.
 
 ## 4. Three-line menu and Start menu
