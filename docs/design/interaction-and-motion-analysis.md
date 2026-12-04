@@ -16,7 +16,7 @@ The site is not static because it lacks decoration. It is static because it has 
 
 - Every navigation is a full document load with an instant cut.
 - Hover changes colour; almost nothing responds to where the pointer actually is.
-- The only authored motion is a one-off intro and a looping ticker.
+- The only authored motion was a one-off intro and a looping ticker.
 - Every page uses the same vertical rhythm, so moving between routes feels like replacing text inside one template.
 - The service model is a flat list of five anchors. There is no hierarchy to explore and no spatial model to remember.
 - The Index drawer is the only progressive disclosure, and it is a list of links, not a place.
@@ -105,7 +105,7 @@ Entry 07 is rendered as a non-link with an `In build` status. This is deliberate
 | `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entering, settling |
 | `--ease` | `cubic-bezier(0.2, 0.6, 0.2, 1)` | Existing default |
 
-Rules: animate `opacity`, `transform`/`translate`, `clip-path` and colour. Never animate layout dimensions in a loop. Never hide content that search engines or no-JS users need. Nothing moves for longer than 420 ms except the ticker and a deliberate orb orbit.
+Rules: animate `opacity`, `transform`/`translate`, `clip-path` and colour. Never animate layout dimensions in a loop. Never hide content that search engines or no-JS users need. Nothing moves for longer than 420 ms except a deliberate orb orbit.
 
 ### 5.2 Page transitions
 
@@ -120,7 +120,7 @@ Sections use one IntersectionObserver reveal in every browser: content already o
 - Buttons translate down 1 px on press.
 - Arrows move on hover.
 - Start menu rows stagger in at 40 ms intervals when opened.
-- The ticker keeps its pause control and still stops under reduced motion.
+- The home cover has no looping motion; its feedback is hover and the 1 px press state.
 - Reduced motion collapses every duration to `0.01ms` and disables view transitions.
 
 ---
@@ -312,8 +312,8 @@ Non-negotiables: no scroll hijacking, no autoplay video, no custom cursor on tou
 - Start menu: open, close, switch to Index and back, Escape, focus trap, scroll lock, footer visible at 320x568, 360x640 and 390x667: verified in headless Chrome.
 - Pointer: native cursor restored at 1440; the removed ring/dot/label is absent from the DOM.
 - Widths: 1440, 1200, 1024, 768, 390 and 320; no horizontal overflow; top bar CTA hides below 900 px.
-- No JS: Start/Index buttons hidden, `<noscript>` site nav and home links present.
-- Reduced motion: menu stagger, view transition and scroll rise disabled; ticker stops.
+- No JS: Start/Index buttons hidden; the three-line menu and the `<noscript>` site nav remain.
+- Reduced motion: menu stagger, view transition and scroll rise disabled.
 - Dark theme: menu, top bar and cursor verified.
 - Path prefix: `PATH_PREFIX=/advegen-main/` produces `/advegen-main/` in `manifest.webmanifest`, the manifest link and internal URLs.
 

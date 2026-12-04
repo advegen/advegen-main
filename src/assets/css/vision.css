@@ -23,57 +23,6 @@
   }
 
   /* ==========================================================================
-     Home cover: the mark leads, centred, on a flat deep band
-     ========================================================================== */
-  .cover .cover-body {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(1.5rem, 3.2vw, 2.75rem);
-    flex: 1;
-  }
-
-  .cover .cover-mark {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    place-items: center;
-    gap: clamp(1rem, 2.2vw, 1.5rem);
-    min-height: 0;
-    padding: clamp(1.75rem, 4.5vw, 3rem) clamp(1rem, 3vw, 2rem);
-    background: var(--deep);
-    color: var(--white);
-    text-align: center;
-  }
-
-  .cover .cover-mark img {
-    width: clamp(92px, 11vw, 148px);
-    height: auto;
-  }
-
-  .cover .cover-mark-line {
-    margin: 0;
-    font-size: clamp(0.95rem, 1.2vw, 1.15rem);
-    line-height: 1.25;
-    letter-spacing: 0.01em;
-    color: var(--white);
-  }
-
-  .cover .cover-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding-block: 0;
-  }
-
-  .cover .start-lede {
-    margin-inline: auto;
-  }
-
-  .cover .cover-copy .start-actions {
-    justify-content: center;
-  }
-
-  /* ==========================================================================
      Brand map: flat 2.5D diamond, hairlines only
      ========================================================================== */
   .section--map {

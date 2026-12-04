@@ -11,7 +11,7 @@
 | Page changes | Cross-document View Transitions: old root fades 160 ms, new root rises 4 px and fades 220 ms |
 | Scroll | One IntersectionObserver rise, translate only, 16 px; content already on screen is settled at load, so nothing shifts while it is read |
 | Menus | Full-screen index fades and rises 8 px in 160 ms; Start opens from the bottom right in 140 ms; the list scrolls inside the panel |
-| Feedback | Buttons press down 1 px; links and rows invert; the ticker runs with a pause control |
+| Feedback | Buttons press down 1 px; links and rows invert; the home cover holds a still frame apart from hover and press |
 | Reduced motion | Every duration collapses, view transitions stop, the intro is skipped, content stays fully visible |
 
 The gap is not a lack of effects. It is that no moment belongs to the mark itself, and several small interactions still use generic web defaults. The plan adds one authored brand moment and tightens the vocabulary around it.

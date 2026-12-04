@@ -1,6 +1,6 @@
 # ADR-0009: Editorial cover home with an on-demand index
 
-Status: accepted (2026-12-02) · Amends [ADR-0008](0008-start-screen-ui.md)
+Status: accepted (2026-12-02) · Amends [ADR-0008](0008-start-screen-ui.md) · Amended by [ADR-0010](0010-icon-led-cover.md)
 
 Context:
 The Start Screen shipped with a 280px right-hand stairs rail that kept the site index permanently visible on desktop. In review it read as "the index is always open": the home page competed with its own navigation and felt closer to a template than a studio. The brief asked for a richer interface and an index the visitor chooses to open, without abandoning the flat hairline system, the `0px` radius, the Brand Kit palette or the shared drawer.
@@ -28,3 +28,6 @@ Alternatives rejected:
 
 Addendum (December 2026):
 The five-pillar index described above was later regrouped into four service pillars (branding, brand visibility, brand management, brand marketing) with content marketing on a separate map. The home index is now four equal columns and the services page leads with a scorecard table. The frame, cover and navigation decisions in this ADR still hold. See [../pages/04-services.md](../pages/04-services.md).
+
+Addendum (4 December 2026):
+[ADR-0010](0010-icon-led-cover.md) supersedes the cover body. The kicker, lede, secondary action, cover nav, brand panel, four-pillar index and bottom ticker are removed; the stage is now one reverse icon, one headline and one action. The two-row frame, rail, mobile bar and shared menus remain.

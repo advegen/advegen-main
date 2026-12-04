@@ -27,15 +27,13 @@
 | Left rail | `.start-rail` | Static brand mark, vertical studio line, contact link |
 | Rail mark | `.start-trigger` | Static logo, hairline bottom; not a control |
 | Vertical axis label | `.start-axis` | `writing-mode: vertical-rl`, rotated |
-| Top tape | `.tidbit-tape` + `.tidbit-set span` | Mist, philosophy line, theme toggle, Start, three-line menu |
-| Editorial cover | `.cover`, `.cover-meta`, `.cover-body` | Kicker and place rule, fluid headline block |
-| Headline | `.cover-title` | League Spartan 800, plum with a purple second line |
-| Brand panel | `.cover-mark` | Deep purple `#2D133D`, reverse logomark, channel line |
-| Service index | `.cover-services` | Five linked pillars generated from `services.json` |
-| Bottom tape | `.services-tape` | Linear marquee, pause on hover/focus |
+| Utility tape | `.utility-tape` | Mist, theme toggle, Start, three-line menu; right-aligned |
+| Cover stage | `.start-stage` | Full Deep Purple `#2D133D` field, one centred column |
+| Cover mark | `.cover-icon` | Official reverse icon, 240 to 480 px |
+| Headline | `.cover-title` | League Spartan 800, white with a lilac second line |
+| Action | `.start-actions` | One white Start a project button |
 | Start menu | shared `<dialog>` | Compact Windows 98 popover anchored to the bottom, hidden without `.has-js` |
 | Three-line menu | shared `<details>` | Works without JavaScript |
-| Intro | `.start-screen.is-intro` | 1.4s max, session-once, skippable |
 
 The old stepped index and its drawer are gone. The home layout no longer mounts them.
 
@@ -69,11 +67,10 @@ The old stepped index and its drawer are gone. The home layout no longer mounts 
 
 ## 6. Responsive
 
-- `>= 1200px`: two-column cover body; four equal service columns.
-- `768–1199px`: cover body stacks; the brand panel becomes a horizontal lockup; service index becomes two columns.
-- `<= 767px`: the rail becomes a 56px mobile bar; the three-line menu stays; the Start menu sits at `bottom: 0.5rem` with `left/right: 0.5rem`; the home service index is one column and each scorecard row stacks into two lines.
-- `<= 380px`: brand panel tightens so “Branding / Visibility” stays on one line.
-- Reduced motion: intro and ticker stop; page transitions, reveals and pointer interpolation are disabled.
+- `>= 768px`: the frame is two rows, 48 px utility tape plus the stage; the cover centres one icon, headline and action.
+- `<= 767px`: the rail and utility tape are hidden and a 56 px mobile bar takes the first row; the cover fills the stage. The bar wraps rather than clipping at 200% text zoom.
+- Short desktop viewports cap the icon at `min(23vh, 15rem)`; landscape phones shrink it to `clamp(64px, 14vh, 120px)` and hide the axis label.
+- Reduced motion: page transitions, reveals and pointer interpolation are disabled.
 
 ## 7. Motion, pointer and installability
 
@@ -83,12 +80,12 @@ The old stepped index and its drawer are gone. The home layout no longer mounts 
 - **Press states.** One-pixel depression on `:active` inside `(hover: hover)`.
 - **Safe areas.** `viewport-fit=cover` and `env(safe-area-inset-*)`.
 - **Manifest.** `src/manifest.njk` emits a path-aware manifest with `theme_color #43225e`.
-- **Budgets.** Roughly 56KB minified CSS and a small TypeScript bundle; fonts self-hosted.
+- **Budgets.** Under 60KB minified CSS and a small TypeScript bundle; fonts self-hosted.
 
 ## 8. Deliberate deviations
 
-1. **Raster logomark.** The kit has no SVG; the brand panel uses the reverse PNG with `fetchpriority="high"`.
-2. **No footer on home.** The home route is a document, not a fixed frame; the cover links, service list and three-line index cover navigation.
+1. **Raster logomark.** The kit has no SVG; the cover uses the reverse PNG at 1991 px with `fetchpriority="high"`.
+2. **No footer on home.** The home route is a single cover; the rail and mobile bar carry the brand, contact and both menus.
 3. **The headline is real text.** `Branding built on strategy.` is the H1.
 4. **Nine public routes.** About, the person pages and project detail routes were folded into Meet Advegen, Meet the team and Work. Old routes redirect.
 5. **Windows 98 is a visual reference, not a skin.** The Start menu borrows the title bar and bevel structure but uses brand tokens, flat rules and `0px` radius, with no gradients or shadows.

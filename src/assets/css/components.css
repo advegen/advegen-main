@@ -701,8 +701,7 @@
   /* ---------- Tactile press states ---------- */
   .btn,
   .index-button,
-  .theme-toggle,
-  .ticker-toggle {
+  .theme-toggle {
     transition:
       background-color var(--dur-2) var(--ease),
       color var(--dur-2) var(--ease),
@@ -714,7 +713,6 @@
     .btn:active,
     .index-button:active,
     .theme-toggle:active,
-    .ticker-toggle:active,
     .start-close:active,
     .index-close:active {
       translate: 0 1px;

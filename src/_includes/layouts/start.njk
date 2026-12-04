@@ -25,16 +25,13 @@
       <span class="start-trigger" aria-hidden="true">
         {% include "partials/brand-mark.njk" %}
       </span>
-      <p class="start-axis">Advegen // Branding built on strategy</p>
+      <p class="start-axis">Advegen / 2026</p>
       <a class="start-contact" href="/contact/">Contact</a>
     </aside>
 
-    <div class="tidbit-tape" data-tidbit data-tidbits="{{ tidbits | join(' | ') }}">
-      <div class="tidbit-set" aria-hidden="true">
-        <span data-tidbit-text>{{ tidbits[0] }}</span>
-      </div>
+    <div class="utility-tape">
       {% set themeToggleClass = "theme-toggle--bar" %}{% include "partials/theme-toggle.njk" %}
-      <button class="start-index start-index--start" type="button" data-start-open>
+      <button class="start-index" type="button" data-start-open>
         Start
       </button>
       {% set menuId = "tape" %}{% include "partials/site-menu.njk" %}
@@ -42,70 +39,18 @@
 
     <main id="main" class="start-stage" tabindex="-1">
       <div class="cover">
-        <div class="cover-meta">
-          <p class="cover-kicker">Independent branding &amp; consulting studio</p>
-          <p class="cover-place">Pakistan · Remote / 2026</p>
-        </div>
-
-        <div class="cover-body">
-          <aside class="cover-mark" aria-label="Advegen">
-            <img src="/assets/img/brand/logo-reverse-512.png" alt="Advegen" width="512" height="459" fetchpriority="high" decoding="async">
-            <p class="cover-mark-line">Branding / Visibility<br>Management / Marketing</p>
-          </aside>
-
-          <div class="cover-copy">
-            <h1 class="cover-title">
-              <span class="visually-hidden">Advegen: </span>Branding built
-              <span>on strategy.</span>
-            </h1>
-
-            <p class="start-lede">A strategy-led branding and consulting studio. Branding, visibility, management and marketing, with strategy across every channel.</p>
-
-            <div class="start-actions">
-              <a class="btn" href="/contact/">Start a project</a>
-              <a class="link-arrow" href="/services/">See the services</a>
-            </div>
+        <div class="cover-hero">
+          <img class="cover-icon" src="/assets/img/brand/logo-icon-reverse-1991.png" alt="" width="1991" height="1788" fetchpriority="high" decoding="async">
+          <h1 class="cover-title">
+            <span class="visually-hidden">Advegen: </span>Branding built
+            <span>on strategy.</span>
+          </h1>
+          <div class="start-actions">
+            <a class="btn" href="/contact/">Start a project</a>
           </div>
         </div>
-
-        <nav aria-label="Services">
-          <h2 class="visually-hidden">Services</h2>
-          <ol class="cover-services">
-            {% for pillar in services.pillars %}
-              <li>
-                <a class="cover-service" href="/services/#{{ pillar.id }}">
-                  <span class="cover-service-num">{{ pillar.number }}</span>
-                  <h3 class="cover-service-title">{{ pillar.title }}</h3>
-                  <span class="cover-service-short">{{ pillar.short }}</span>
-                  <span class="cover-service-icon" aria-hidden="true">
-                    <svg class="icon" focusable="false"><use href="#i-{{ pillar.icon or 'layers' }}"></use></svg>
-                  </span>
-                </a>
-              </li>
-            {% endfor %}
-          </ol>
-        </nav>
       </div>
     </main>
-
-    <section class="services-tape" aria-label="Brand themes">
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track">
-          <div class="ticker-group">
-            {% for keyword in services.ticker %}
-              <span class="ticker-item">{{ keyword }}</span>
-            {% endfor %}
-          </div>
-          <div class="ticker-group" aria-hidden="true">
-            {% for keyword in services.ticker %}
-              <span class="ticker-item">{{ keyword }}</span>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-      <button class="ticker-toggle" type="button" data-ticker-toggle aria-pressed="false" hidden>Pause</button>
-      <p class="visually-hidden">Brand services: {{ services.ticker | join(', ') }}.</p>
-    </section>
   </div>
 
   {% include "partials/start-menu.njk" %}

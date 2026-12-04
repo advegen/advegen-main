@@ -92,22 +92,6 @@ if (!reducedMotion.matches) {
 
 
 // ---------------------------------------------------------------------------
-// Services ticker pause control
-// ---------------------------------------------------------------------------
-const servicesTape = document.querySelector<HTMLElement>(".services-tape");
-const tickerToggle = document.querySelector<HTMLButtonElement>("[data-ticker-toggle]");
-
-if (servicesTape && tickerToggle) {
-  tickerToggle.hidden = false;
-
-  tickerToggle.addEventListener("click", () => {
-    const paused = servicesTape.classList.toggle("is-paused");
-    tickerToggle.setAttribute("aria-pressed", String(paused));
-    tickerToggle.textContent = paused ? "Play" : "Pause";
-  });
-}
-
-// ---------------------------------------------------------------------------
 // Dialog: the compact Start menu
 // ---------------------------------------------------------------------------
 type DialogController = {
