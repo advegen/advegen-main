@@ -30,7 +30,7 @@
 | IA ambiguity | Brandvegen has no route; “Brands enhanced by Advegen” and “On-going projects” share one anchor. | The Start menu promises destinations the site cannot yet prove. |
 | Measurement | GoatCounter is installed but disabled. | No baseline for enquiries, conversion or content decisions. |
 | Editorial | The Brand Breakdown series is referenced but `/resources/` does not exist; `llms.txt` mentions editorial. | A claim without a surface. |
-| Interaction | Phase 3 orb and Phase 4 3D accents are specified, not shipped; the custom pointer was removed in favour of the native one, with short menu motion and scroll reveals kept. | The site reads strong but still mostly static. |
+| Interaction | Phase 3 orb and Phase 4 3D accents are specified, not shipped. Shipped: native pointer, short menu motion, scroll reveals, a draggable Start window, a Karachi clock, scroll progress and fine-pointer magnetic/tilt flourishes. | The frame is no longer static, but the service hierarchy is still flat. |
 | Quality gate | CI has no axe/Lighthouse smoke test. | Accessibility and performance regressions are found manually. |
 | Operations | Backups are manual; repository descriptions are empty; four public repos are empty shells. | Recovery and organisation legibility depend on memory. |
 

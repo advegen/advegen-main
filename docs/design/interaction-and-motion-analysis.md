@@ -4,7 +4,7 @@ A deep pass on why the site reads as static, how the requested two navigation la
 
 This document is an analysis and a build plan. It is not a claim that everything described is already shipped. Phase 1 is implemented and verified; later phases have acceptance criteria and dependencies.
 
-> **December 2026 update:** The two dialogs described here were replaced. The Index drawer was removed in favour of a three-line `<details>` menu, and Start was rebuilt as a compact Windows 98 popover. References to "Index" below describe the earlier model. The current navigation is documented in [navigation-audit.md](navigation-audit.md) and [ui-spec-integration.md](ui-spec-integration.md). The orb and 3D phases remain unshipped roadmap items.
+> **December 2026 update:** The two dialogs described here were replaced. The Index drawer was removed in favour of a three-line `<details>` menu, and Start was rebuilt as a compact Windows 98 popover. References to "Index" below describe the earlier model. The current navigation is documented in [navigation-audit.md](navigation-audit.md) and [ui-spec-integration.md](ui-spec-integration.md). The services orb and the 3D services diagram remain unshipped roadmap items; the only shipped tilt is the home cover icon (ADR-0011).
 >
 > **Superseded: the custom pointer.** The ring/dot/label cursor described in §6 was removed after a direct complaint that it was annoying. The site now uses the native pointer on every device, including fine pointers. Short open/close motion was added to both menus instead (140 ms fade plus 6 px rise on Start, 160 ms fade plus 8 px rise on the full-screen index), and the scrollbar is styled and gutter-stable. A bootup and crisp-motion plan is recorded in [bootup-and-motion-plan.md](bootup-and-motion-plan.md); it shipped on 3 December 2026 and was refined on 4 December 2026. Everything else in the motion system (view transitions, the single observer reveal, press states, reduced-motion branch) still holds. Later sections that describe the custom pointer are retained as history, not as the shipped state.
 
@@ -115,13 +115,16 @@ Cross-document View Transitions (`@view-transition { navigation: auto; }`) fade 
 
 Sections use one IntersectionObserver reveal in every browser: content already on screen is settled at load, and content below rises 16 px as it enters. There is no scroll-driven animation, so nothing translates while it is being read. Without JavaScript the layout is static.
 
+A 2 px `--accent-ink` hairline is fixed to the top of the viewport on scrollable pages. It is painted from a passive scroll listener through `requestAnimationFrame` and only updates `transform: scaleX()`, so it never causes layout. It is hidden when the document has no scroll range and absent without JavaScript.
+
 ### 5.4 Feedback
 
-- Buttons translate down 1 px on press.
+- Buttons translate down 1 px on press and, on fine pointers, drift up to 6 x 4 px toward the pointer.
 - Arrows move on hover.
 - Start menu rows stagger in at 40 ms intervals when opened.
-- The home cover has no looping motion; its feedback is hover and the 1 px press state.
-- Reduced motion collapses every duration to `0.01ms` and disables view transitions.
+- The Start title bar shows the Karachi time and doubles as the window handle: drag, arrow keys or double-click.
+- The home cover icon tilts up to 2.6° toward a fine pointer; there is no looping motion.
+- Reduced motion collapses every duration to `0.01ms` and disables view transitions, the magnetic drift, the tilt and the menu stagger. The scroll hairline still reports position, with no transition.
 
 ---
 
@@ -142,7 +145,7 @@ The current pointer is the operating system default everywhere. Link targets kee
 
 The cursor is built only when a mouse or pen is present, is `aria-hidden`, and never appears on touch. The ring uses brand ink with a white outer hairline so it stays visible on white, on the dark surface and on the deep-purple panels. `prefers-reduced-motion` removes the trailing interpolation, not the cursor.
 
-This is Phase 1. Magnetic links, a 3D tilt and a “drag” state are later, and only if they test well.
+This is Phase 1. The magnetic buttons, cover tilt and Start-window drag discussed here shipped later, limited to primary buttons, the cover icon and the title bar on fine pointers; see [ADR-0011](../adr/0011-movable-start-window.md).
 
 ---
 
@@ -310,6 +313,8 @@ Non-negotiables: no scroll hijacking, no autoplay video, no custom cursor on tou
 - `npm run build`: 15 HTML routes, manifest and assets written.
 - `npx html-validate "_site/**/*.html"`: pass.
 - Start menu: open, close, switch to Index and back, Escape, focus trap, scroll lock, footer visible at 320x568, 360x640 and 390x667: verified in headless Chrome.
+- Start window: drag from the title bar follows the pointer inside an 8 px margin, position survives close/reopen and same-tab navigation, arrow keys nudge 16 px, double-click snaps to the bottom-right, and the mobile layout ignores the stored position: verified in headed Chrome at 1440x900.
+- Flourishes: `KHI HH:MM` clock ticks, the progress hairline scales with scroll and hides on a non-scrolling home, magnetic buttons offset toward the pointer and the cover icon tilts: verified in headed Chrome, with the effects absent in headless and under reduced motion.
 - Pointer: native cursor restored at 1440; the removed ring/dot/label is absent from the DOM.
 - Widths: 1440, 1200, 1024, 768, 390 and 320; no horizontal overflow; top bar CTA hides below 900 px.
 - No JS: Start/Index buttons hidden; the three-line menu and the `<noscript>` site nav remain.
@@ -331,7 +336,7 @@ Non-negotiables: no scroll hijacking, no autoplay video, no custom cursor on tou
 | `src/_data/site.json` | `startMenu` entries with status |
 | `src/_data/pathPrefix.js` | Normalised path prefix for the manifest |
 | `src/manifest.njk` | Path-aware web app manifest |
-| `src/assets/ts/main.ts` | Dialog controller, switches, custom pointer |
+| `src/assets/ts/main.ts` | Dialog controller, Start window drag and clock, scroll progress, pointer flairs |
 | `src/assets/css/frame.css` | Start menu, triggers, safe areas, dialog lock |
 | `src/assets/css/components.css` | Motion tokens use, page transitions, scroll rise, pointer, press |
 | `src/assets/css/tokens.css` | Motion tokens |

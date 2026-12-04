@@ -9,7 +9,7 @@
 ## Navigation model
 
 - **Three-line menu** (`partials/site-menu.njk`): a native `<details>` full-screen index of the five key pages in `site.keyPages`: Home, Meet Advegen, Services, Work and Contact. Below them, a footer carries Team, Brandvegen, Privacy, Terms, Start a project, WhatsApp and phone. It starts under the bar so the trigger remains visible and clickable, and it works with no JavaScript. Scripts add Escape, focus entry, a Tab trap, body lock and close-on-link.
-- **Start menu** (`partials/start-menu.njk`): a native `<dialog>` anchored to the bottom of the viewport and opening upward, with a title bar, close control, deep rail and three groups: Studio, Projects and More. The list scrolls inside the panel when needed. It is shown only under `.has-js`, so it cannot become a dead control without scripts.
+- **Start menu** (`partials/start-menu.njk`): a native `<dialog>` docked to the bottom-right and opening upward, with a title bar, close control, deep rail and three groups: Studio, Projects and More. The list scrolls inside the panel when needed. On desktop with a fine pointer the title bar drags the window, the arrow keys move it, double-click snaps it back, and the position lasts for the tab; the title bar also shows Karachi time. It is shown only under `.has-js`, so it cannot become a dead control without scripts.
 - **Home cover**: a visible row of links to Meet Advegen, Meet the team, Work and Brandvegen, plus the three-line menu.
 - **Footer**: every public route, wrapped in navigation landmarks.
 

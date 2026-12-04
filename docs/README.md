@@ -27,7 +27,7 @@ Documentation for the current site. Intent and implementation notes for each pub
 - [Logo bootup and crisp motion plan](design/bootup-and-motion-plan.md): the startup sequence and interaction recipes, implemented and refined.
 - [Repositories](operations/repositories.md): every Advegen repository and the deploy flow.
 - [Backup, restore and deployment](operations/backup.md): mirrors, snapshots and Pages setup.
-- [ADR-0008](adr/0008-start-screen-ui.md), [ADR-0009](adr/0009-editorial-cover-home.md) and [ADR-0010](adr/0010-icon-led-cover.md).
+- [ADR-0008](adr/0008-start-screen-ui.md), [ADR-0009](adr/0009-editorial-cover-home.md), [ADR-0010](adr/0010-icon-led-cover.md) and [ADR-0011](adr/0011-movable-start-window.md).
 
 ## Visual reference
 
@@ -36,8 +36,8 @@ Documentation for the current site. Intent and implementation notes for each pub
 ## Navigation model
 
 - **Three-line menu** (`partials/site-menu.njk`): a native `<details>` that opens a full-screen index of the five key pages from `site.keyPages` (Home, Meet Advegen, Services, Work, Contact). Each row has a number, a large label, a note and a current-page mark; a footer carries Team, Brandvegen, legal, contact, WhatsApp and phone. It starts below the bar so the trigger stays usable, works with no JavaScript, and scripts add Escape, focus entry, a Tab trap, scroll lock and close-on-link behaviour.
-- **Start menu** (`partials/start-menu.njk`): a native `<dialog>` styled as a compact Windows 98 popover, anchored to the bottom of the viewport and opening upward. A title bar, close control and deep rail frame three groups: Studio, Projects and More. Every row has a glyph, a label, a one-line note and a status chip. The list has its own styled scrollbar when the content exceeds the panel height. It is shown only under `.has-js`; without JavaScript the three-line menu carries navigation.
-- **Focus handling**: Escape closes either menu and returns focus to its trigger. The Start dialog and the full-screen index wrap Tab. Restored pages close anything left open after a back/forward-cache visit.
+- **Start menu** (`partials/start-menu.njk`): a native `<dialog>` styled as a compact Windows 98 window, docked to the bottom-right. A title bar, close control and deep rail frame three groups: Studio, Projects and More. Every row has a glyph, a label, a one-line note and a status chip. The list has its own styled scrollbar when the content exceeds the panel height. On desktop with a fine pointer the title bar drags the window, arrow keys move it, double-click snaps it back, and the position lasts for the tab; a `KHI HH:MM` Karachi clock sits in the title bar. It is shown only under `.has-js`; without JavaScript the three-line menu carries navigation.
+- **Focus handling**: Escape closes either menu and returns focus to its trigger. The Start dialog and the full-screen index wrap Tab; the Start window's title-bar handle joins the Tab order only while it is draggable. Restored pages close anything left open after a back/forward-cache visit.
 - **Home cover**: one reverse icon, one headline and one action on Deep Purple. Navigation lives in the rail, mobile bar, three-line menu and Start; the cover adds no links.
 
 ## Theming
@@ -49,7 +49,7 @@ Documentation for the current site. Intent and implementation notes for each pub
 
 ## Interaction layer
 
-- Scroll-driven section reveals, press states, click ink and short open/close motion on both menus. The pointer is the native one.
+- Scroll-driven section reveals, press states, click ink and short open/close motion on both menus. Primary buttons pull toward a fine pointer, the cover icon tilts, and a 2 px progress hairline tracks scroll on long pages. The pointer is the native one; the Start window can be dragged.
 - The scrollbar is styled with the brand hairline and thumb, and `scrollbar-gutter: stable` keeps it from appearing and disappearing between pages.
 - All motion is disabled under `prefers-reduced-motion` and without JavaScript. Section reveals use one IntersectionObserver path in every browser, and anything already on screen is settled at load, so text never shifts while it is read.
 - `.has-js` gates the Start menu and motion; the three-line menu and `<noscript>` nav remain.

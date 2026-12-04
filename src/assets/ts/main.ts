@@ -248,6 +248,191 @@ bindDialog(
 );
 
 // ---------------------------------------------------------------------------
+// Start window: drag the title bar and keep the position for the session
+// ---------------------------------------------------------------------------
+const startWindow = document.querySelector<HTMLDialogElement>("#start-menu");
+const startTitlebar = startWindow?.querySelector<HTMLElement>("[data-start-titlebar]");
+
+if (startWindow && startTitlebar) {
+  const margin = 8;
+  const storageKey = "advegen-start-pos";
+  const canDrag = window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+
+  const syncDragHandle = () => {
+    if (canDrag.matches) {
+      startTitlebar.tabIndex = 0;
+      startTitlebar.setAttribute(
+        "aria-label",
+        "Start menu window. Drag the title bar or use the arrow keys to move it."
+      );
+    } else {
+      startTitlebar.removeAttribute("tabindex");
+      startTitlebar.setAttribute("aria-label", "Start menu window");
+    }
+  };
+
+  syncDragHandle();
+  canDrag.addEventListener("change", syncDragHandle);
+
+  let windowX = 0;
+  let windowY = 0;
+  let drag:
+    | { pointerId: number; startX: number; startY: number; originX: number; originY: number }
+    | null = null;
+
+  const clamp = (value: number, min: number, max: number) =>
+    Math.min(Math.max(value, min), Math.max(min, max));
+
+  const placeWindow = (nextX: number, nextY: number) => {
+    const rect = startWindow.getBoundingClientRect();
+    windowX = clamp(nextX, margin, window.innerWidth - rect.width - margin);
+    windowY = clamp(nextY, margin, window.innerHeight - rect.height - margin);
+    startWindow.style.setProperty("--start-menu-x", `${Math.round(windowX)}px`);
+    startWindow.style.setProperty("--start-menu-y", `${Math.round(windowY)}px`);
+    startWindow.dataset.positioned = "true";
+  };
+
+  const rememberWindow = () => {
+    try {
+      window.sessionStorage.setItem(
+        storageKey,
+        JSON.stringify({ x: Math.round(windowX), y: Math.round(windowY) })
+      );
+    } catch {
+      // Storage can be unavailable; the window still moves on this page.
+    }
+  };
+
+  const settleWindow = () => {
+    const rect = startWindow.getBoundingClientRect();
+    windowX = rect.left;
+    windowY = rect.top;
+  };
+
+  const restoreWindow = () => {
+    if (!startWindow.open) return;
+
+    if (!canDrag.matches) {
+      startWindow.removeAttribute("data-positioned");
+      return;
+    }
+
+    let stored: unknown;
+    try {
+      stored = JSON.parse(window.sessionStorage.getItem(storageKey) ?? "null");
+    } catch {
+      return;
+    }
+
+    if (
+      stored &&
+      typeof stored === "object" &&
+      "x" in stored &&
+      "y" in stored &&
+      typeof (stored as { x: unknown }).x === "number" &&
+      typeof (stored as { y: unknown }).y === "number"
+    ) {
+      const { x, y } = stored as { x: number; y: number };
+      if (Number.isFinite(x) && Number.isFinite(y)) placeWindow(x, y);
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-start-open]").forEach((trigger) => {
+    trigger.addEventListener("click", restoreWindow);
+  });
+
+  startTitlebar.addEventListener("pointerdown", (event) => {
+    if (!canDrag.matches || event.button !== 0) return;
+    if (event.target instanceof Element && event.target.closest("[data-start-close]")) return;
+
+    settleWindow();
+    placeWindow(windowX, windowY);
+    drag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: windowX,
+      originY: windowY,
+    };
+    startTitlebar.setPointerCapture(event.pointerId);
+    startWindow.classList.add("is-dragging");
+    event.preventDefault();
+  });
+
+  startTitlebar.addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    placeWindow(
+      drag.originX + event.clientX - drag.startX,
+      drag.originY + event.clientY - drag.startY
+    );
+  });
+
+  const endDrag = (event: PointerEvent) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    drag = null;
+    startWindow.classList.remove("is-dragging");
+    if (startTitlebar.hasPointerCapture(event.pointerId)) {
+      startTitlebar.releasePointerCapture(event.pointerId);
+    }
+    rememberWindow();
+  };
+
+  startTitlebar.addEventListener("pointerup", endDrag);
+  startTitlebar.addEventListener("pointercancel", endDrag);
+
+  startTitlebar.addEventListener("dblclick", (event) => {
+    if (!canDrag.matches) return;
+    if (event.target instanceof Element && event.target.closest("[data-start-close]")) return;
+    const rect = startWindow.getBoundingClientRect();
+    placeWindow(
+      window.innerWidth - rect.width - margin,
+      window.innerHeight - rect.height - margin
+    );
+    rememberWindow();
+  });
+
+  startTitlebar.addEventListener("keydown", (event) => {
+    if (!canDrag.matches) return;
+
+    const step = event.shiftKey ? 48 : 16;
+    let dx = 0;
+    let dy = 0;
+    switch (event.key) {
+      case "ArrowLeft":
+        dx = -step;
+        break;
+      case "ArrowRight":
+        dx = step;
+        break;
+      case "ArrowUp":
+        dy = -step;
+        break;
+      case "ArrowDown":
+        dy = step;
+        break;
+      default:
+        return;
+    }
+
+    if (!startWindow.dataset.positioned) settleWindow();
+    event.preventDefault();
+    placeWindow(windowX + dx, windowY + dy);
+    rememberWindow();
+  });
+
+  window.addEventListener("resize", () => {
+    if (!canDrag.matches) {
+      startWindow.removeAttribute("data-positioned");
+      return;
+    }
+
+    if (startWindow.open && startWindow.dataset.positioned) {
+      placeWindow(windowX, windowY);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------
 // Site menu: a native <details> dropdown. JavaScript only adds the expected
 // close behaviours; the menu itself works with no script at all.
 // ---------------------------------------------------------------------------
@@ -386,3 +571,105 @@ if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
 document.querySelectorAll<HTMLElement>("[data-year]").forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
+
+// ---------------------------------------------------------------------------
+// Start window clock: Karachi time, flat readout in the title bar
+// ---------------------------------------------------------------------------
+const startClock = document.querySelector<HTMLElement>("[data-start-clock]");
+
+if (startClock) {
+  const karachiTime = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Karachi",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+
+  const tickClock = () => {
+    startClock.textContent = `KHI ${karachiTime.format(new Date())}`;
+  };
+
+  tickClock();
+  window.setInterval(tickClock, 15000);
+}
+
+// ---------------------------------------------------------------------------
+// Scroll progress: one flat hairline on every page with scrollable content
+// ---------------------------------------------------------------------------
+const progressBar = document.createElement("div");
+progressBar.className = "scroll-progress";
+progressBar.setAttribute("aria-hidden", "true");
+document.body.append(progressBar);
+
+let progressFrame = 0;
+
+const paintProgress = () => {
+  progressFrame = 0;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  progressBar.hidden = max <= 0;
+  progressBar.style.transform = `scaleX(${progress})`;
+};
+
+const requestProgress = () => {
+  if (!progressFrame) progressFrame = window.requestAnimationFrame(paintProgress);
+};
+
+window.addEventListener("scroll", requestProgress, { passive: true });
+window.addEventListener("resize", requestProgress);
+paintProgress();
+
+// ---------------------------------------------------------------------------
+// Desktop flairs: a magnetic primary button and a tilting cover icon.
+// Both are pointer-only, fine-pointer-only and skipped for reduced motion.
+// ---------------------------------------------------------------------------
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+if (finePointer.matches && !reducedMotion.matches) {
+  document.querySelectorAll<HTMLElement>(".btn").forEach((button) => {
+    const resetButton = () => {
+      button.style.removeProperty("--magnet-x");
+      button.style.removeProperty("--magnet-y");
+    };
+
+    button.addEventListener("pointermove", (event) => {
+      const rect = button.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      button.style.setProperty("--magnet-x", `${(x * 6).toFixed(2)}px`);
+      button.style.setProperty("--magnet-y", `${(y * 4).toFixed(2)}px`);
+    });
+    button.addEventListener("pointerleave", resetButton);
+    button.addEventListener("blur", resetButton);
+  });
+
+  const coverStage = document.querySelector<HTMLElement>(".start-stage");
+  if (coverStage) {
+    let tiltFrame = 0;
+    let tiltX = 0;
+    let tiltY = 0;
+
+    const paintTilt = () => {
+      tiltFrame = 0;
+      coverStage.style.setProperty("--tilt-x", tiltX.toFixed(3));
+      coverStage.style.setProperty("--tilt-y", tiltY.toFixed(3));
+    };
+
+    const requestTilt = () => {
+      if (!tiltFrame) tiltFrame = window.requestAnimationFrame(paintTilt);
+    };
+
+    coverStage.addEventListener("pointermove", (event) => {
+      const rect = coverStage.getBoundingClientRect();
+      tiltX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      tiltY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      requestTilt();
+    });
+
+    coverStage.addEventListener("pointerleave", () => {
+      tiltX = 0;
+      tiltY = 0;
+      requestTilt();
+    });
+  }
+}

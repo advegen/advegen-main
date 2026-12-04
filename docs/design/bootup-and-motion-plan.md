@@ -10,8 +10,8 @@
 | Home boot | `partials/boot.njk` runs a 1.1 s flat sequence once per tab session: hairline, reverse lockup, fade out |
 | Page changes | Cross-document View Transitions: old root fades 160 ms, new root rises 4 px and fades 220 ms |
 | Scroll | One IntersectionObserver rise, translate only, 16 px; content already on screen is settled at load, so nothing shifts while it is read |
-| Menus | Full-screen index fades and rises 8 px in 160 ms; Start opens from the bottom right in 140 ms; the list scrolls inside the panel |
-| Feedback | Buttons press down 1 px; links and rows invert; the home cover holds a still frame apart from hover and press |
+| Menus | Full-screen index fades and rises 8 px in 160 ms; Start opens from the bottom right in 140 ms, then drags by its title bar on fine pointers; the list scrolls inside the panel |
+| Feedback | Buttons press down 1 px and drift toward a fine pointer; links and rows invert; the cover icon tilts toward the pointer; a progress hairline tracks scroll |
 | Reduced motion | Every duration collapses, view transitions stop, the intro is skipped, content stays fully visible |
 
 The gap is not a lack of effects. It is that no moment belongs to the mark itself, and several small interactions still use generic web defaults. The plan adds one authored brand moment and tightens the vocabulary around it.
@@ -89,9 +89,11 @@ Existing `--dur-1` to `--dur-4` stay for compatibility; new work uses the semant
 | Element | Motion | Notes |
 |---|---|---|
 | Text link | 1 px underline grows from left in 140 ms; on leave it retracts to the right | Implement with a pseudo-element `scaleX`, not `background-size`, so it never rounds |
-| Primary button | Fill inverts in 90 ms; label and arrow move down 1 px on press | No colour fade longer than 90 ms |
+| Primary button | Fill inverts in 90 ms; label and arrow move down 1 px on press; on fine pointers the button drifts up to 6 x 4 px toward the pointer | No colour fade longer than 90 ms; the drift is pointer-only and removed on leave |
 | Full-screen index rows | 6 px rise plus `clip-path` inset from left, staggered 30 ms, total under 160 ms | Stagger only on open, never on close |
-| Start rows | 4 px rise, 20 ms stagger, total under 120 ms | The panel itself opens in 140 ms from the bottom |
+| Start rows | 4 px rise, 20 ms stagger, total under 120 ms | The panel opens in 140 ms from the bottom-right and can then be dragged by its title bar |
+| Cover icon | Up to 2.6° tilt on each axis inside a 1200 px perspective, 260 ms settle | Fine pointers and no reduced motion only |
+| Scroll progress | 2 px hairline, `scaleX` from a passive, rAF-throttled scroll listener | No transition; it reports position rather than animating |
 | Theme toggle | Colours swap instantly; the toggle border flashes to `--accent-ink` for 120 ms | A cross-fade of the whole page reads muddy in dark mode |
 | Nav current page | Static fill; no pulse | The row is already marked |
 | Form field | Border darkens in 90 ms; error border and message appear without slide | Errors must not animate away from focus |
@@ -106,7 +108,7 @@ The boot overlay's hairline and the home tape hairline share a coordinate. When 
 ### 3.4 What not to add
 
 - No letter-by-letter typing of headings.
-- No parallax on text, no tilt on cards, no magnetic links.
+- No parallax on text and no tilt on cards. The cover icon may tilt and primary buttons may drift toward a fine pointer; nothing else does.
 - No custom cursor image. The operating system pointer stays visible. A 420 ms square click ink marks activation at pointer-down, is limited to non-coarse pointers and reduced-motion off, and never replaces the cursor.
 - No loading percentage or artificial delay.
 - No animation on the logo in the top bar during navigation; the mark stays still and lets the page move.

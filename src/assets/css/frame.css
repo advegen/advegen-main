@@ -289,6 +289,19 @@
     height: auto;
   }
 
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .cover {
+      perspective: 1200px;
+    }
+
+    .cover-icon {
+      transform: rotateX(calc(var(--tilt-y, 0) * 2.6deg))
+        rotateY(calc(var(--tilt-x, 0) * -2.6deg));
+      transition: transform 260ms var(--ease-out);
+      will-change: transform;
+    }
+  }
+
   .cover-title {
     margin: 0;
     font-family: var(--font-display);
@@ -645,6 +658,15 @@
     left: auto;
   }
 
+  /* Once the title bar has been dragged, the window owns its coordinates. */
+  .start-menu[open][data-positioned],
+  .start-body .start-menu[open][data-positioned] {
+    top: var(--start-menu-y, 0.5rem);
+    right: auto;
+    bottom: auto;
+    left: var(--start-menu-x, 0.5rem);
+  }
+
   .start-menu::backdrop {
     background: transparent;
   }
@@ -658,6 +680,49 @@
     padding-inline: 0.4rem;
     background: var(--purple);
     color: var(--white);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .start-titlebar {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .start-menu.is-dragging .start-titlebar {
+      cursor: grabbing;
+    }
+  }
+
+  .start-titlebar:focus-visible {
+    outline: 2px solid var(--lilac);
+    outline-offset: -4px;
+  }
+
+  .start-titlebar-end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .start-clock {
+    display: none;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--lilac);
+    white-space: nowrap;
+  }
+
+  .has-js .start-clock {
+    display: inline-block;
+  }
+
+  @media (max-width: 359.98px) {
+    .has-js .start-clock {
+      display: none;
+    }
   }
 
   .start-title {

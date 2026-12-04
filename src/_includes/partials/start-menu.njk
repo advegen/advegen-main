@@ -1,11 +1,14 @@
 {% set iconMap = { "AD": "compass", "TM": "users", "SV": "layers", "WK": "folder", "EM": "bolt", "BV": "book", "AWS": "cloud", "YOU": "enter", "RS": "chart", "CT": "mail", "LG": "shield", "DOC": "doc" } %}
 <dialog class="start-menu" id="start-menu" aria-labelledby="start-menu-title">
-  <div class="start-titlebar">
+  <div class="start-titlebar" data-start-titlebar role="group" aria-label="Start menu window">
     <span class="start-title" id="start-menu-title">
       <span class="start-title-mark" aria-hidden="true">A</span>
       Advegen
     </span>
-    <button class="start-close" type="button" data-start-close aria-label="Close the Start menu">×</button>
+    <span class="start-titlebar-end">
+      <span class="start-clock" data-start-clock aria-hidden="true">KHI --:--</span>
+      <button class="start-close" type="button" data-start-close aria-label="Close the Start menu">×</button>
+    </span>
   </div>
 
   <div class="start-shell">
