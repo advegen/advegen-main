@@ -83,6 +83,11 @@
     scroll-margin-top: 8.5rem;
   }
 
+  /* The home index follows the cover directly, with no sticky bar to clear. */
+  .start-body .home-index {
+    scroll-margin-top: 0;
+  }
+
   /* ---------- Page intro ---------- */
   .page-intro {
     padding-block: clamp(3rem, 7vw, 5.5rem) var(--s-6);

@@ -6,6 +6,7 @@ document.documentElement.classList.add("has-js");
 // Boot sequence: once per session, skipped by reduced motion or ?noboot
 // ---------------------------------------------------------------------------
 const boot = document.querySelector<HTMLElement>("[data-boot]");
+const markCoverReady = () => document.documentElement.classList.add("cover-ready");
 
 if (boot) {
   let alreadyBooted = false;
@@ -35,6 +36,7 @@ if (boot) {
 
   if (skip) {
     boot.remove();
+    markCoverReady();
   } else {
     try {
       window.sessionStorage.setItem("advegen-boot", "1");
@@ -42,7 +44,10 @@ if (boot) {
       // Storage can be unavailable; the boot simply replays.
     }
 
-    const remove = () => boot.remove();
+    const remove = () => {
+      boot.remove();
+      markCoverReady();
+    };
     boot.addEventListener("animationend", (event) => {
       if (event.target === boot && event.animationName === "boot-out") remove();
     });
@@ -50,6 +55,8 @@ if (boot) {
     document.addEventListener("keydown", remove, { once: true, capture: true });
     document.addEventListener("pointerdown", remove, { once: true, capture: true });
   }
+} else {
+  markCoverReady();
 }
 
 // ---------------------------------------------------------------------------
@@ -126,6 +133,8 @@ const bindDialog = (
 
   let returnFocus: HTMLElement | null = null;
   let suppressReturn = false;
+  let closing = false;
+  let closeTimer = 0;
 
   const focusable = () =>
     Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector)).filter(
@@ -135,6 +144,11 @@ const bindDialog = (
     );
 
   const open = (origin?: HTMLElement) => {
+    // A close in progress is cancelled if the menu is opened again.
+    closing = false;
+    window.clearTimeout(closeTimer);
+    dialog.classList.remove("is-closing");
+
     if (dialog.open) return;
 
     if (origin) {
@@ -154,9 +168,24 @@ const bindDialog = (
   };
 
   const close = (restoreFocus = true) => {
-    if (!dialog.open) return;
+    if (!dialog.open || closing) return;
+
     suppressReturn = !restoreFocus;
-    dialog.close();
+    const finish = () => {
+      closing = false;
+      window.clearTimeout(closeTimer);
+      dialog.classList.remove("is-closing");
+      dialog.close();
+    };
+
+    if (prefersReducedMotion.matches) {
+      finish();
+      return;
+    }
+
+    closing = true;
+    dialog.classList.add("is-closing");
+    closeTimer = window.setTimeout(finish, 180);
   };
 
   // Advertise a popup only when a modal can actually open. Without JavaScript,
@@ -222,7 +251,16 @@ const bindDialog = (
     }
   });
 
+  // Escape should use the same short exit as the close control.
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    close();
+  });
+
   dialog.addEventListener("close", () => {
+    closing = false;
+    window.clearTimeout(closeTimer);
+    dialog.classList.remove("is-closing");
     document.body.classList.remove("dialog-open");
 
     const target = returnFocus;

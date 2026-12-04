@@ -37,21 +37,63 @@
       {% set menuId = "tape" %}{% include "partials/site-menu.njk" %}
     </div>
 
-    <main id="main" class="start-stage" tabindex="-1">
-      <div class="cover">
-        <div class="cover-hero">
-          <img class="cover-icon" src="/assets/img/brand/logo-icon-reverse-1991.png" alt="" width="1991" height="1788" fetchpriority="high" decoding="async">
-          <h1 class="cover-title">
-            <span class="visually-hidden">Advegen: </span>Branding built
-            <span>on strategy.</span>
-          </h1>
-          <div class="start-actions">
-            <a class="btn" href="/contact/">Start a project</a>
+    <main id="main" class="start-main" tabindex="-1">
+      <section class="start-stage" aria-labelledby="cover-title">
+        <div class="cover">
+          <div class="cover-hero">
+            <img class="cover-icon" src="/assets/img/brand/logo-icon-reverse-1991.png" alt="" width="1991" height="1788" fetchpriority="high" decoding="async">
+            <h1 class="cover-title" id="cover-title">
+              <span class="visually-hidden">Advegen: </span>Branding built
+              <span>on strategy.</span>
+            </h1>
+            <div class="start-actions">
+              <a class="btn" href="/contact/">Start a project</a>
+            </div>
+            <a class="cover-scroll" href="#studio">
+              <span>Scroll</span>
+              <span class="cover-scroll-line" aria-hidden="true"></span>
+            </a>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section class="home-index section section--mist" id="studio" aria-labelledby="studio-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="label">The studio</p>
+              <h2 id="studio-title">Four brand services. One system.</h2>
+            </div>
+            <p class="lede">{{ services.intro }}</p>
+          </div>
+
+          <ul class="home-index-list">
+            {% for p in services.pillars %}
+              <li>
+                <a class="home-index-row" href="/services/#{{ p.id }}">
+                  <span class="home-index-num">{{ p.number }}</span>
+                  <span class="home-index-icon" aria-hidden="true">
+                    <svg class="icon" focusable="false"><use href="#i-{{ p.icon or 'layers' }}"></use></svg>
+                  </span>
+                  <span class="home-index-name">{{ p.title }}</span>
+                  <span class="home-index-note">{{ p.scroll }}</span>
+                  <span class="home-index-arrow" aria-hidden="true">&#8594;</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <div class="home-index-foot">
+            <a class="link-arrow" href="/services/">All services</a>
+            <a class="link-arrow" href="/work/">Selected work</a>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
+
+  {% include "partials/cta.njk" %}
+  {% include "partials/footer.njk" %}
 
   {% include "partials/start-menu.njk" %}
   <script type="module" src="/assets/js/main.js"></script>

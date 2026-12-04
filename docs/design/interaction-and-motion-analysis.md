@@ -6,6 +6,8 @@ This document is an analysis and a build plan. It is not a claim that everything
 
 > **December 2026 update:** The two dialogs described here were replaced. The Index drawer was removed in favour of a three-line `<details>` menu, and Start was rebuilt as a compact Windows 98 popover. References to "Index" below describe the earlier model. The current navigation is documented in [navigation-audit.md](navigation-audit.md) and [ui-spec-integration.md](ui-spec-integration.md). The services orb and the 3D services diagram remain unshipped roadmap items; the only shipped tilt is the home cover icon (ADR-0011).
 >
+> **4 December 2026, scroll and motion pass.** The home is no longer a single non-scrolling cover. It keeps the cover as the exact first viewport and continues into a four-service studio index, the shared CTA band and the footer, with a sticky rail beside them (ADR-0012). The pass also closed three motion gaps: Start now animates out before `dialog.close()`, the cover enters after the boot, and the menus, index rows and scroll cue carry staged entrances. The section 5 recipes below are updated to the shipped values.
+>
 > **Superseded: the custom pointer.** The ring/dot/label cursor described in §6 was removed after a direct complaint that it was annoying. The site now uses the native pointer on every device, including fine pointers. Short open/close motion was added to both menus instead (140 ms fade plus 6 px rise on Start, 160 ms fade plus 8 px rise on the full-screen index), and the scrollbar is styled and gutter-stable. A bootup and crisp-motion plan is recorded in [bootup-and-motion-plan.md](bootup-and-motion-plan.md); it shipped on 3 December 2026 and was refined on 4 December 2026. Everything else in the motion system (view transitions, the single observer reveal, press states, reduced-motion branch) still holds. Later sections that describe the custom pointer are retained as history, not as the shipped state.
 
 ---
@@ -105,7 +107,7 @@ Entry 07 is rendered as a non-link with an `In build` status. This is deliberate
 | `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entering, settling |
 | `--ease` | `cubic-bezier(0.2, 0.6, 0.2, 1)` | Existing default |
 
-Rules: animate `opacity`, `transform`/`translate`, `clip-path` and colour. Never animate layout dimensions in a loop. Never hide content that search engines or no-JS users need. Nothing moves for longer than 420 ms except a deliberate orb orbit.
+Rules: animate `opacity`, `transform`/`translate`, `clip-path` and colour. Never animate layout dimensions in a loop. Never hide content that search engines or no-JS users need. Entrances stay at or under 520 ms; the only loops are the unshipped orb orbit and the 2400 ms scroll cue, which is a single travelling segment, not page motion.
 
 ### 5.2 Page transitions
 
@@ -113,18 +115,23 @@ Cross-document View Transitions (`@view-transition { navigation: auto; }`) fade 
 
 ### 5.3 Scroll
 
-Sections use one IntersectionObserver reveal in every browser: content already on screen is settled at load, and content below rises 16 px as it enters. There is no scroll-driven animation, so nothing translates while it is being read. Without JavaScript the layout is static.
+Sections use one IntersectionObserver reveal in every browser: content already on screen is settled at load, and content below rises 16 px as it enters. There is no scroll-driven animation, so nothing translates while it is being read. Without JavaScript the layout is static. The four home index rows use the same observer and settle with 45 ms steps once the section enters.
 
-A 2 px `--accent-ink` hairline is fixed to the top of the viewport on scrollable pages. It is painted from a passive scroll listener through `requestAnimationFrame` and only updates `transform: scaleX()`, so it never causes layout. It is hidden when the document has no scroll range and absent without JavaScript.
+A 2 px `--accent-ink` hairline is fixed to the top of the viewport on scrollable pages. It is painted from a passive scroll listener through `requestAnimationFrame` and only updates `transform: scaleX()`, so it never causes layout. It is hidden when the document has no scroll range and absent without JavaScript. The home now scrolls, so the hairline appears there too.
+
+The cover adds one authored loop: a lilac `SCROLL` cue whose 1 px line carries a short bright segment down over 2400 ms. It links to `#studio`, disappears on short desktop viewports, and is static under reduced motion. It stops mattering once the visitor scrolls.
 
 ### 5.4 Feedback
 
 - Buttons translate down 1 px on press and, on fine pointers, drift up to 6 x 4 px toward the pointer.
 - Arrows move on hover.
-- Start menu rows stagger in at 40 ms intervals when opened.
+- Start opens in 140 ms, staggers rows 6 px apart at 18 ms intervals, and closes with a 160 ms fade and 6 px drop before the native dialog closes at 180 ms.
+- The three-line panel drops 4 px; its rows rise 8 px at 20 ms intervals over 240 ms.
+- After the boot, the cover icon, headline, action and scroll cue rise 14 px and fade in over 480 to 520 ms with 60 ms steps.
+- The home index rows rise 0.75rem and settle with 45 ms steps as the section enters.
 - The Start title bar shows the Karachi time and doubles as the window handle: drag, arrow keys or double-click.
-- The home cover icon tilts up to 2.6° toward a fine pointer; there is no looping motion.
-- Reduced motion collapses every duration to `0.01ms` and disables view transitions, the magnetic drift, the tilt and the menu stagger. The scroll hairline still reports position, with no transition.
+- The home cover icon tilts up to 2.6° toward a fine pointer; the scroll cue is the only loop.
+- Reduced motion collapses every duration to `0.01ms` and disables view transitions, the magnetic drift, the tilt, the menu stagger, the cover entrance and the scroll cue. The scroll hairline still reports position, with no transition.
 
 ---
 
@@ -239,7 +246,7 @@ The orb should be **SVG + CSS 3D** first. A shader is only justified if the stat
 | Navigation | Index + Start dialogs, hover preview | Same dialogs, full-screen, 44 px+ rows | `<noscript>` site nav, hidden text buttons |
 | Pointer | Custom ring, labels, press, navigation | None | Native touch |
 | Motion | View transitions, scroll rise, tilt | Same but shorter distances; no tilt | Reduced motion freezes |
-| Page frame | 100dvh, internal stage scroll | `100dvh`, safe-area inset top/bottom | Auto height |
+| Page frame | Cover is the first viewport; the page scrolls to the index | Cover subtracts the bar and safe area; the page scrolls | Auto height; index always present |
 | Install |: | Web app manifest, standalone display, 192/512 icons | Browser tab |
 | Haptics |: | Optional `navigator.vibrate(8)` on menu open | Silent |
 
@@ -251,12 +258,12 @@ The manifest is present and path-aware (`start_url` follows `PATH_PREFIX`). It m
 
 | Budget | Limit | Current |
 |---|---|---|
-| Initial JS (gzip) | ≤ 12 KB | ~2.5 KB |
-| CSS (gzip) | ≤ 20 KB | ~10 KB |
+| Initial JS (gzip) | ≤ 12 KB | ~4.6 KB |
+| CSS (gzip) | ≤ 20 KB | ~12.2 KB |
+| CSS (minified) | ≤ 66 KB | ~64.1 KB |
 | LCP (4G, mid mobile) | < 2.0 s | Fonts preloaded, no hero image dependency |
 | CLS | < 0.02 | No dimension-less media; safe-area padding uses fixed rows |
-| Long tasks | None on load | No framework, no hydration |
-| Long tasks | None on load | No framework, no hydration; the removed cursor loop no longer runs |
+| Long tasks | None on load | No framework, no hydration, no cursor loop |
 | 3D addition | ≤ 120 KB gzip, lazy | Not shipped |
 | Contrast | AA for all text | Dark tokens already 5:1+; menu uses white on deep |
 
@@ -314,13 +321,25 @@ Non-negotiables: no scroll hijacking, no autoplay video, no custom cursor on tou
 - `npx html-validate "_site/**/*.html"`: pass.
 - Start menu: open, close, switch to Index and back, Escape, focus trap, scroll lock, footer visible at 320x568, 360x640 and 390x667: verified in headless Chrome.
 - Start window: drag from the title bar follows the pointer inside an 8 px margin, position survives close/reopen and same-tab navigation, arrow keys nudge 16 px, double-click snaps to the bottom-right, and the mobile layout ignores the stored position: verified in headed Chrome at 1440x900.
-- Flourishes: `KHI HH:MM` clock ticks, the progress hairline scales with scroll and hides on a non-scrolling home, magnetic buttons offset toward the pointer and the cover icon tilts: verified in headed Chrome, with the effects absent in headless and under reduced motion.
+- Flourishes: `KHI HH:MM` clock ticks, the progress hairline scales with scroll and hid on the then non-scrolling home (the home scrolls since ADR-0012), magnetic buttons offset toward the pointer and the cover icon tilts: verified in headed Chrome, with the effects absent in headless and under reduced motion.
 - Pointer: native cursor restored at 1440; the removed ring/dot/label is absent from the DOM.
 - Widths: 1440, 1200, 1024, 768, 390 and 320; no horizontal overflow; top bar CTA hides below 900 px.
 - No JS: Start/Index buttons hidden; the three-line menu and the `<noscript>` site nav remain.
 - Reduced motion: menu stagger, view transition and scroll rise disabled.
 - Dark theme: menu, top bar and cursor verified.
 - Path prefix: `PATH_PREFIX=/advegen-main/` produces `/advegen-main/` in `manifest.webmanifest`, the manifest link and internal URLs.
+
+### Verification log, 4 December 2026 scroll and motion pass
+
+- `npm run check` (brand guard, build and `html-validate`): pass. CSS is 65,644 bytes minified (64.1 KB, 12.2 KB gzip); JS is 4.6 KB gzip.
+- Desktop at 1440x900: inner height 900, cover 852, `#studio` top 900, document height 2286, no horizontal overflow. After scrolling to the index, the rail spans 0 to 900 and the progress hairline reads `scaleX(0.55)`.
+- Phone at 390x844 with touch emulation: cover 788 below the 56 px bar, index top 844, document height 2550, no horizontal overflow.
+- Start close: opacity 0.23 at 40 ms, near 0 at 160 ms, `open:false` at 180 ms. Under reduced motion it closes immediately with no `is-closing` class.
+- Start drag still works after the close change (`left 890`, `top 180`, stored) and the close control, Escape and backdrop all route through the same exit.
+- Cover entrance runs once after boot; the `cover-ready` class is present on repeat and no-JS loads without a boot.
+- Scroll cue: 2400 ms loop under normal motion and `animation: none` under reduced motion.
+- No JS: Start hidden, cover 852, index at 900, document height 2286; the index, CTA and footer are present and readable.
+- Three-line menu: panel and row stagger run on open only; Escape closes, body lock clears and focus returns to the summary.
 
 ---
 

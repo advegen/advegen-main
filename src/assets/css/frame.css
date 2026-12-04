@@ -163,6 +163,10 @@
   /* Left start rail */
   .start-rail {
     grid-area: 1 / 1 / 3 / 2;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -259,8 +263,17 @@
   }
 
   /* Editorial cover: one mark, one statement, one action */
-  .start-stage {
+  /* The cover owns the first viewport; the studio index scrolls below it. */
+  html:has(.start-body) {
+    scroll-padding-top: 0;
+  }
+
+  .start-main {
     grid-area: 2 / 2 / 3 / 3;
+    background: var(--surface);
+  }
+
+  .start-stage {
     padding: 0;
     text-align: center;
     background: var(--deep);
@@ -268,11 +281,12 @@
   }
 
   .cover {
+    position: relative;
     display: grid;
     place-items: center;
     width: 100%;
     max-width: 1480px;
-    min-height: 100%;
+    min-height: calc(100dvh - var(--tape-top));
     margin-inline: auto;
     padding: clamp(1.5rem, 4vw, 4rem);
   }
@@ -341,6 +355,164 @@
 
   .start-stage .btn:focus-visible {
     outline-color: var(--white);
+  }
+
+  .cover-scroll {
+    position: absolute;
+    right: clamp(1.5rem, 3vw, 3rem);
+    bottom: clamp(1rem, 2.4vh, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    width: max-content;
+    color: var(--lilac);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .cover-scroll:hover,
+  .cover-scroll:focus-visible {
+    color: var(--white);
+  }
+
+  .cover-scroll-line {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 2.25rem;
+    background: rgb(255 255 255 / 0.28);
+    overflow: hidden;
+  }
+
+  .cover-scroll-line::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 0.6rem;
+    background: currentColor;
+    animation: scroll-cue 2400ms var(--ease) infinite;
+  }
+
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-0.7rem);
+    }
+    60%,
+    100% {
+      transform: translateY(2.25rem);
+    }
+  }
+
+  /* Below the first viewport: the four services, then a plain ending. */
+  .home-index {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .home-index .section-head h2 {
+    max-width: 20ch;
+  }
+
+  .home-index-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .home-index-row {
+    display: grid;
+    grid-template-columns: 3rem 2.5rem minmax(0, 4fr) minmax(0, 7fr) auto;
+    align-items: center;
+    gap: var(--s-3);
+    padding-block: clamp(1rem, 2.4vh, 1.6rem);
+    border-block-end: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    transition:
+      background-color var(--dur-2) var(--ease),
+      padding-inline var(--dur-2) var(--ease);
+  }
+
+  .home-index-row:hover,
+  .home-index-row:focus-visible {
+    background: var(--surface);
+    padding-inline: var(--s-2);
+  }
+
+  .home-index-num {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-40);
+  }
+
+  .home-index-icon .icon {
+    display: block;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--accent-ink);
+  }
+
+  .home-index-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .home-index-note {
+    margin: 0;
+    color: var(--ink-60);
+  }
+
+  .home-index-arrow {
+    font-size: 1.15rem;
+    color: var(--accent-ink);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .home-index-row:hover .home-index-arrow,
+  .home-index-row:focus-visible .home-index-arrow {
+    transform: translateX(0.35rem);
+  }
+
+  .home-index-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-4);
+    margin-block-start: var(--s-5);
+  }
+
+  @media (max-width: 767.98px) {
+    .home-index-row {
+      grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+      gap: 0.2rem 0.75rem;
+    }
+
+    .home-index-icon {
+      display: none;
+    }
+
+    .home-index-num {
+      grid-area: 1 / 1 / 2 / 2;
+    }
+
+    .home-index-name {
+      grid-area: 1 / 2 / 2 / 3;
+    }
+
+    .home-index-note {
+      grid-area: 2 / 2 / 3 / 4;
+      font-size: 0.875rem;
+    }
+
+    .home-index-arrow {
+      grid-area: 1 / 3 / 2 / 4;
+    }
   }
 
   /* Mobile start bar */
@@ -999,8 +1171,46 @@
      Motion
      ========================================================================== */
   @media (prefers-reduced-motion: no-preference) {
+    .cover-ready .cover-icon {
+      animation: cover-in 520ms var(--ease-out) both;
+    }
+
+    .cover-ready .cover-title {
+      animation: cover-in 520ms 60ms var(--ease-out) both;
+    }
+
+    .cover-ready .start-actions {
+      animation: cover-in 480ms 120ms var(--ease-out) both;
+    }
+
+    .cover-ready .cover-scroll {
+      animation: cover-in 480ms 180ms var(--ease-out) both;
+    }
+
+    @keyframes cover-in {
+      from {
+        translate: 0 14px;
+      }
+    }
+
     .start-menu[open] {
       animation: dialog-in 140ms var(--ease-out) both;
+    }
+
+    .start-menu.is-closing {
+      animation: dialog-out 160ms var(--ease-out) both;
+      pointer-events: none;
+    }
+
+    @keyframes dialog-out {
+      from {
+        opacity: 1;
+        translate: 0 0;
+      }
+      to {
+        opacity: 0;
+        translate: 0 6px;
+      }
     }
 
     @keyframes dialog-in {
@@ -1014,9 +1224,61 @@
       }
     }
 
+    .start-menu[open] .start-list > li {
+      animation: start-row-in 220ms var(--ease-out) both;
+    }
+
+    .start-menu[open] .start-list > li:nth-child(2) {
+      animation-delay: 18ms;
+    }
+
+    .start-menu[open] .start-list > li:nth-child(3) {
+      animation-delay: 36ms;
+    }
+
+    .start-menu[open] .start-list > li:nth-child(4) {
+      animation-delay: 54ms;
+    }
+
+    .start-menu[open] .start-list > li:nth-child(n + 5) {
+      animation-delay: 72ms;
+    }
+
+    @keyframes start-row-in {
+      from {
+        translate: 0 6px;
+      }
+    }
+
     .site-menu[open] .site-menu-panel {
       transform-origin: top right;
       animation: menu-drop 140ms var(--ease-out) both;
+    }
+
+    .site-menu[open] .site-menu-full-nav > ul > li {
+      animation: menu-row-in 240ms var(--ease-out) both;
+    }
+
+    .site-menu[open] .site-menu-full-nav > ul > li:nth-child(2) {
+      animation-delay: 20ms;
+    }
+
+    .site-menu[open] .site-menu-full-nav > ul > li:nth-child(3) {
+      animation-delay: 40ms;
+    }
+
+    .site-menu[open] .site-menu-full-nav > ul > li:nth-child(4) {
+      animation-delay: 60ms;
+    }
+
+    .site-menu[open] .site-menu-full-nav > ul > li:nth-child(n + 5) {
+      animation-delay: 80ms;
+    }
+
+    @keyframes menu-row-in {
+      from {
+        translate: 0 8px;
+      }
     }
 
     @keyframes menu-drop {
@@ -1028,6 +1290,37 @@
         opacity: 1;
         translate: 0 0;
       }
+    }
+
+    .reveal-js .home-index .container:not(.is-revealed) .home-index-list > li {
+      translate: 0 0.75rem;
+    }
+
+    .reveal-js .home-index-list > li {
+      transition: translate var(--dur-3) var(--ease-out);
+    }
+
+    .reveal-js .home-index .container.is-revealed .home-index-list > li {
+      translate: 0 0;
+    }
+
+    .reveal-js .home-index-list > li:nth-child(2) {
+      transition-delay: 45ms;
+    }
+
+    .reveal-js .home-index-list > li:nth-child(3) {
+      transition-delay: 90ms;
+    }
+
+    .reveal-js .home-index-list > li:nth-child(4) {
+      transition-delay: 135ms;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover-scroll-line::after {
+      animation: none;
+      transform: translateY(0);
     }
   }
 
@@ -1084,14 +1377,24 @@
       display: none;
     }
 
-    .start-stage {
+    .start-main {
       grid-area: 2 / 1 / 3 / 2;
+    }
+
+    .start-stage {
       padding: 0;
       overflow: visible;
     }
 
     .cover {
+      min-height: calc(100dvh - var(--topbar) - env(safe-area-inset-top, 0px));
       padding: 1.5rem 1.25rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .cover-scroll {
+      right: 0;
+      left: 0;
+      margin-inline: auto;
     }
 
     .cover-icon {
@@ -1118,6 +1421,10 @@
 
     .cover-title {
       font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    }
+
+    .cover-scroll {
+      display: none;
     }
   }
 

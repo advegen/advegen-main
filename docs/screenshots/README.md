@@ -17,6 +17,8 @@ Captured from the current build with headless Chrome. Desktop shots are light th
 | Thanks | [thanks.png](thanks.png) | |
 | 404 | [404.png](404.png) | |
 
+The home cover is the first viewport; the section that follows it is captured separately as [home-index.png](home-index.png), desktop at 1440x1000.
+
 ## Navigation
 
 | Surface | Light | Dark | Phone |
