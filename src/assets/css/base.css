@@ -58,6 +58,25 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+
+  /* Short inner pages keep the footer at the bottom of the viewport instead of
+     leaving a strip of page background under it. */
+  body:not(.start-body) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  body:not(.start-body) > main {
+    flex: 1 0 auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
   }
 
   h1,

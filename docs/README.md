@@ -58,6 +58,8 @@ Documentation for the current site. Intent and implementation notes for each pub
 
 [Motion, mobile overlap and launch audit](audit/2026-12-04-motion-and-overlap-audit.md): the 4 December 2026 pass on sticky headings, desktop reveal drift, the boot gutter, metadata and launch readiness, with the applied fixes and verification.
 
+[Mobile reflow audit](audit/2026-12-04-mobile-audit.md): the same day's phone pass over 150 states at six widths, default and 200% text. It covers the scorecard, form, service index, team and work cards, thanks phone, 44 px controls, the Start dialog and the home cover cue.
+
 [Deep audit and fix plan](audit/2026-12-03-deep-audit.md): 25 findings across speed, SEO, design, UI/UX, front end and backend, with a P0-P3 plan and the fixes applied.
 
 ## Rules that apply to every page

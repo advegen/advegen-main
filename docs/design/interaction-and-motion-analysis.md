@@ -119,7 +119,7 @@ Sections use one IntersectionObserver reveal in every browser: content already o
 
 A 2 px `--accent-ink` hairline is fixed to the top of the viewport on scrollable pages. It is painted from a passive scroll listener through `requestAnimationFrame` and only updates `transform: scaleX()`, so it never causes layout. It is hidden when the document has no scroll range and absent without JavaScript. The home now scrolls, so the hairline appears there too.
 
-The cover adds one authored loop: a lilac `SCROLL` cue whose 1 px line carries a short bright segment down over 2400 ms. It links to `#studio`, disappears on short desktop viewports, and is static under reduced motion. It stops mattering once the visitor scrolls.
+The cover adds one authored loop: a lilac `SCROLL` cue whose 1 px line carries a short bright segment down over 2400 ms. It links to `#studio`, disappears on short desktop viewports, sits in flow under the cover action on phones so enlarged text cannot push it onto the button, and is static under reduced motion. It stops mattering once the visitor scrolls.
 
 ### 5.4 Feedback
 

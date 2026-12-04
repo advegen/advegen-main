@@ -1,6 +1,6 @@
 # Screenshot gallery
 
-Captured from the current build with headless Chrome. Desktop shots are light theme at 1440x1000 unless noted. Phone shots are 390x844.
+Captured from the current build with headless Chrome. Desktop shots are light theme at 1440x1000 unless noted. Phone shots are 390x844, light theme, recaptured on 4 December 2026 after the [mobile reflow audit](../audit/2026-12-04-mobile-audit.md).
 
 ## Pages
 

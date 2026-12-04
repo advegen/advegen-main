@@ -75,7 +75,8 @@ The home now has a real scroll range. The cover is `calc(100dvh - var(--tape-top
 ## 6. Responsive
 
 - `>= 768px`: the frame is two rows, 48 px utility tape plus the stage; the cover centres one icon, headline and action and fills the first viewport; the rail is sticky beside the index, CTA and footer.
-- `<= 767px`: the rail and utility tape are hidden and a 56 px mobile bar takes the first row; the cover fills the remaining height, the scroll cue centres under the action, and the index stacks into a three-column row with the note on a second line. The bar wraps rather than clipping at 200% text zoom.
+- `<= 767px`: the rail and utility tape are hidden and a 56 px mobile bar takes the first row; the cover fills the remaining height, the scroll cue sits in flow under the action, and the index stacks into a three-column row with the note on a second line. The bar wraps rather than clipping at 200% text zoom.
+- **200% text.** Grid and flex tracks are `minmax(0, 1fr)` or `min-width: 0` so cards, pillars, the form and the CTA can shrink to the phone width rather than to a long word. The service index, scorecard stats and team mentions switch to auto-fit grids with 1 px gap hairlines. Icon-only bar controls stay 44 CSS px instead of scaling with rem; the bar therefore stays one row at 390 px and 200%, and wraps to two rows only at 320 to 360 px. Body and heading text carry `overflow-wrap: break-word` as a last resort, and the pullquote hyphenates.
 - Short desktop viewports cap the icon at `min(23vh, 15rem)` and hide the scroll cue below 640 px high; landscape phones shrink the icon to `clamp(64px, 14vh, 120px)` and hide the axis label.
 - Reduced motion: page transitions, cover entrance, reveals, menu stagger, magnetic buttons and cover tilt are disabled, and the scroll cue stops moving; the progress hairline still reports position without animation.
 
@@ -84,14 +85,14 @@ The home now has a real scroll range. The cover is `calc(100dvh - var(--tape-top
 - **Page transitions.** `@view-transition { navigation: auto }`; disabled under reduced motion.
 - **Cover entrance.** After the boot overlay is removed, `main.ts` adds `.cover-ready`; the icon, headline, action and scroll cue rise 14 px and fade in over 480 to 520 ms with 60 ms steps. Repeat visits and no-JS get the same entrance immediately.
 - **Scroll reveals.** One IntersectionObserver reveal; content already on screen is settled at load. The four home index rows settle with 45 ms steps as the section enters.
-- **Scroll cue.** A lilac `SCROLL` label and a 1 px line whose bright segment travels down over 2400 ms; it links to `#studio`, is hidden on short desktop viewports, and stays static under reduced motion.
+- **Scroll cue.** A lilac `SCROLL` label and a 1 px line whose bright segment travels down over 2400 ms; it links to `#studio`, is hidden on short desktop viewports, sits in flow under the cover action on phones, and stays static under reduced motion.
 - **Scroll progress.** A 2 px `--accent-ink` hairline pinned to the top of the viewport on scrollable pages, scaled with `scaleX` inside `requestAnimationFrame`, hidden when the page does not scroll. The home now scrolls, so it appears there too.
 - **Menu motion.** Start opens in 140 ms, staggers rows 18 ms apart, and closes with a 160 ms fade plus 6 px drop before `dialog.close()` at 180 ms. The three-line panel drops 4 px and staggers rows 8 px apart over 240 ms. Both run on open only and are disabled under reduced motion.
 - **Pointer.** The native pointer everywhere; no custom cursor. On fine pointers, primary buttons pull up to 6 x 4 px toward the pointer and the cover icon tilts up to 2.6° inside a 1200 px perspective.
 - **Press states.** One-pixel depression on `:active` inside `(hover: hover)`.
 - **Safe areas.** `viewport-fit=cover` and `env(safe-area-inset-*)`.
 - **Manifest.** `src/manifest.njk` emits a path-aware manifest with `theme_color #43225e`.
-- **Budgets.** Under 66KB minified CSS (currently about 64.1 KB, 12.2 KB gzip) and a small TypeScript bundle (about 4.5 KB gzip); fonts self-hosted.
+- **Budgets.** Under 66KB minified CSS (currently 65.99 KB, 12.6 KB gzip) and a small TypeScript bundle (about 4.5 KB gzip); fonts self-hosted.
 
 ## 8. Deliberate deviations
 

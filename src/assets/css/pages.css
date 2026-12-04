@@ -259,6 +259,8 @@
 
   .scorecard-stats {
     display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     margin: 0;
     border: 1px solid var(--line);
   }
@@ -397,15 +399,17 @@
   }
 
   .scorecard-branch a {
-    display: inline-flex;
-    align-items: center;
+    display: inline-block;
+    max-width: 100%;
     min-height: 1.75rem;
+    vertical-align: middle;
   }
 
   .scorecard-captain th a {
-    display: inline-flex;
-    align-items: center;
+    display: inline-block;
+    max-width: 100%;
     min-height: 1.75rem;
+    vertical-align: middle;
   }
 
   .scorecard-branch::before,
@@ -552,36 +556,49 @@
 
     .service-index ul {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
       width: 100%;
+      gap: 1px;
+      background: rgb(255 255 255 / 0.14);
     }
 
+    /* Hairlines come from the 1px gap, so the column count can change with
+       text size without leaving stray borders. */
     .service-index li {
-      border-block-start: 1px solid rgb(255 255 255 / 0.14);
+      min-width: 0;
+      border: 0;
+      background: var(--deep);
     }
 
-    .service-index li + li,
-    .service-index li:nth-child(odd) {
-      border-inline-start: 0;
-    }
-
-    .service-index li:nth-child(even) {
-      border-inline-start: 1px solid rgb(255 255 255 / 0.14);
-    }
-
-    .service-index li:nth-child(-n + 2) {
-      border-block-start: 0;
+    /* Five entries leave a gap in a two-column grid; let the last one fill
+       the row instead of showing an empty cell. */
+    .service-index li:last-child {
+      grid-column: 1 / -1;
     }
 
     .service-index a {
+      display: block;
       width: 100%;
       padding: 0.5rem 0.65rem;
       font-size: 0.6875rem;
+      white-space: normal;
     }
 
     .scorecard-head,
     .content-map-head {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .scorecard-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .scorecard-stats div {
+      border: 0;
+      background: var(--surface);
     }
 
     .scorecard-stats {
@@ -656,10 +673,16 @@
   /* ---------- Services ---------- */
   .pillar {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-3);
     padding-block: var(--s-6);
     border-block-start: 1px solid var(--line);
     scroll-margin-top: 6rem;
+  }
+
+  .pillar > *,
+  .pillar-body > * {
+    min-width: 0;
   }
 
   @media (min-width: 900px) {
@@ -688,6 +711,7 @@
 
   .pillar-body {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-3);
   }
 
@@ -756,17 +780,24 @@
   /* ---------- Work ---------- */
   .case-list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-4);
   }
 
   .case-card {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-3);
+    min-width: 0;
     padding: var(--s-4);
     background: var(--surface);
     border: 1px solid var(--line);
     border-block-start: 2px solid var(--accent-ink);
     text-decoration: none;
+  }
+
+  .case-card > * {
+    min-width: 0;
   }
 
   @media (min-width: 820px) {
@@ -1070,6 +1101,7 @@
   /* ---------- Team ---------- */
   .team-grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-4);
   }
 
@@ -1081,12 +1113,18 @@
 
   .team-card {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-3);
     align-content: start;
+    min-width: 0;
     padding: var(--s-4);
     border: 1px solid var(--line);
     border-block-start: 2px solid var(--accent-ink);
     background: var(--surface);
+  }
+
+  .team-card > * {
+    min-width: 0;
   }
 
   .team-monogram {
@@ -1141,6 +1179,7 @@
   }
 
   .team-focus li {
+    min-width: 0;
     padding: 0.25rem 0.5rem;
     border: 1px solid var(--line);
     font-size: 0.6875rem;
@@ -1162,7 +1201,7 @@
 
   .team-mentions {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 0 var(--s-4);
     margin: 0;
     padding: 0;
