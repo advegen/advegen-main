@@ -341,6 +341,64 @@ if (startWindow && startTitlebar) {
     trigger.addEventListener("click", restoreWindow);
   });
 
+  let dragMoved = false;
+  let suppressClick = false;
+
+  // A drag can end with the pointer over the dialog, which would make the
+  // dialog's own click handler read it as a backdrop click and close. Swallow
+  // that one click at the window capture phase; the next pointer down clears
+  // the flag so ordinary clicks are never lost.
+  window.addEventListener(
+    "click",
+    (event) => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.stopPropagation();
+      event.preventDefault();
+    },
+    true
+  );
+  window.addEventListener(
+    "pointerdown",
+    () => {
+      suppressClick = false;
+    },
+    true
+  );
+  window.addEventListener(
+    "keydown",
+    () => {
+      suppressClick = false;
+    },
+    true
+  );
+
+  const onPointerMove = (event: PointerEvent) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+
+    if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true;
+    placeWindow(drag.originX + dx, drag.originY + dy);
+  };
+
+  const endDrag = (event: PointerEvent) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+
+    const moved = dragMoved;
+    drag = null;
+    dragMoved = false;
+    startWindow.classList.remove("is-dragging");
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerup", endDrag);
+    window.removeEventListener("pointercancel", endDrag);
+    if (startTitlebar.hasPointerCapture(event.pointerId)) {
+      startTitlebar.releasePointerCapture(event.pointerId);
+    }
+    rememberWindow();
+    if (moved) suppressClick = true;
+  };
+
   startTitlebar.addEventListener("pointerdown", (event) => {
     if (!canDrag.matches || event.button !== 0) return;
     if (event.target instanceof Element && event.target.closest("[data-start-close]")) return;
@@ -354,31 +412,18 @@ if (startWindow && startTitlebar) {
       originX: windowX,
       originY: windowY,
     };
-    startTitlebar.setPointerCapture(event.pointerId);
+    dragMoved = false;
+    try {
+      startTitlebar.setPointerCapture(event.pointerId);
+    } catch {
+      // Window-level listeners still track the drag without capture.
+    }
     startWindow.classList.add("is-dragging");
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
     event.preventDefault();
   });
-
-  startTitlebar.addEventListener("pointermove", (event) => {
-    if (!drag || event.pointerId !== drag.pointerId) return;
-    placeWindow(
-      drag.originX + event.clientX - drag.startX,
-      drag.originY + event.clientY - drag.startY
-    );
-  });
-
-  const endDrag = (event: PointerEvent) => {
-    if (!drag || event.pointerId !== drag.pointerId) return;
-    drag = null;
-    startWindow.classList.remove("is-dragging");
-    if (startTitlebar.hasPointerCapture(event.pointerId)) {
-      startTitlebar.releasePointerCapture(event.pointerId);
-    }
-    rememberWindow();
-  };
-
-  startTitlebar.addEventListener("pointerup", endDrag);
-  startTitlebar.addEventListener("pointercancel", endDrag);
 
   startTitlebar.addEventListener("dblclick", (event) => {
     if (!canDrag.matches) return;
