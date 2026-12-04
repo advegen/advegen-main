@@ -1,6 +1,7 @@
 # Mobile reflow audit, 4 December 2026
 
-**Status:** implemented on 4 December 2026, pending release.
+**Status:** implemented and deployed to the Pages mirror on 4 December 2026
+(source `f25aaf0`, mirror `92a2848`; Pages run 47375153417 succeeded).
 
 Build audited: `b3e272a` plus the fixes below, served from `_site` at
 `http://127.0.0.1:4173`, Chrome 152 with CDP mobile emulation.
