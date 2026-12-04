@@ -6,7 +6,7 @@ This document is an analysis and a build plan. It is not a claim that everything
 
 > **December 2026 update:** The two dialogs described here were replaced. The Index drawer was removed in favour of a three-line `<details>` menu, and Start was rebuilt as a compact Windows 98 popover. References to "Index" below describe the earlier model. The current navigation is documented in [navigation-audit.md](navigation-audit.md) and [ui-spec-integration.md](ui-spec-integration.md). The orb and 3D phases remain unshipped roadmap items.
 >
-> **Superseded: the custom pointer.** The ring/dot/label cursor described in §6 was removed after a direct complaint that it was annoying. The site now uses the native pointer on every device, including fine pointers. Short open/close motion was added to both menus instead (140 ms fade plus 6 px rise on Start, 160 ms fade plus 8 px rise on the full-screen index), and the scrollbar is styled and gutter-stable. A bootup and crisp-motion plan is recorded in [bootup-and-motion-plan.md](bootup-and-motion-plan.md); it is not implemented. Everything else in the motion system (view transitions, scroll-driven reveals, press states, reduced-motion branch) still holds. Later sections that describe the custom pointer are retained as history, not as the shipped state.
+> **Superseded: the custom pointer.** The ring/dot/label cursor described in §6 was removed after a direct complaint that it was annoying. The site now uses the native pointer on every device, including fine pointers. Short open/close motion was added to both menus instead (140 ms fade plus 6 px rise on Start, 160 ms fade plus 8 px rise on the full-screen index), and the scrollbar is styled and gutter-stable. A bootup and crisp-motion plan is recorded in [bootup-and-motion-plan.md](bootup-and-motion-plan.md); it shipped on 3 December 2026 and was refined on 4 December 2026. Everything else in the motion system (view transitions, the single observer reveal, press states, reduced-motion branch) still holds. Later sections that describe the custom pointer are retained as history, not as the shipped state.
 
 ---
 
@@ -113,7 +113,7 @@ Cross-document View Transitions (`@view-transition { navigation: auto; }`) fade 
 
 ### 5.3 Scroll
 
-Sections use CSS scroll-driven animation (`animation-timeline: view()`) with a short `cover 0% → cover 14%` range: content starts fully visible, then rises 16 px as it enters. There is no JavaScript observer, no hidden content before support, and no reveal on the first viewport. Browsers without scroll timelines show the static layout.
+Sections use one IntersectionObserver reveal in every browser: content already on screen is settled at load, and content below rises 16 px as it enters. There is no scroll-driven animation, so nothing translates while it is being read. Without JavaScript the layout is static.
 
 ### 5.4 Feedback
 

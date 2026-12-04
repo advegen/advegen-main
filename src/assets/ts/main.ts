@@ -15,8 +15,21 @@ if (boot) {
     alreadyBooted = false;
   }
 
+  // On a constrained connection the fixed CSS delays would outlast the mark
+  // download. Skip the splash instead of showing a dark, empty frame.
+  const connection = (
+    navigator as Navigator & {
+      connection?: { effectiveType?: string; saveData?: boolean };
+    }
+  ).connection;
+  const constrainedNetwork =
+    Boolean(connection?.saveData) ||
+    (typeof connection?.effectiveType === "string" &&
+      /^(slow-2g|2g|3g)$/.test(connection.effectiveType));
+
   const skip =
     alreadyBooted ||
+    constrainedNetwork ||
     new URLSearchParams(window.location.search).has("noboot") ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -33,7 +46,7 @@ if (boot) {
     boot.addEventListener("animationend", (event) => {
       if (event.target === boot && event.animationName === "boot-out") remove();
     });
-    window.setTimeout(remove, 1200);
+    window.setTimeout(remove, 1300);
     document.addEventListener("keydown", remove, { once: true, capture: true });
     document.addEventListener("pointerdown", remove, { once: true, capture: true });
   }
@@ -349,24 +362,16 @@ window.addEventListener("pageshow", (event) => {
 });
 
 // ---------------------------------------------------------------------------
-// Scroll reveal fallback for browsers without animation-timeline
+// Scroll reveal: translate only, one IntersectionObserver path everywhere
 // ---------------------------------------------------------------------------
-const supportsScrollTimeline =
-  typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (
-  !supportsScrollTimeline &&
-  !prefersReducedMotion.matches &&
-  "IntersectionObserver" in window
-) {
+if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
   const containers = Array.from(
     document.querySelectorAll<HTMLElement>("main > .section > .container")
   );
 
   if (containers.length) {
-    document.documentElement.classList.add("reveal-js");
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -379,6 +384,8 @@ if (
       { rootMargin: "0px 0px -5% 0px", threshold: 0.08 }
     );
 
+    // Anything already at or above the viewport is settled before the class
+    // that applies the offset is added, so nothing in view ever shifts.
     for (const container of containers) {
       if (container.getBoundingClientRect().top < window.innerHeight) {
         container.classList.add("is-revealed");
@@ -386,6 +393,8 @@ if (
         observer.observe(container);
       }
     }
+
+    document.documentElement.classList.add("reveal-js");
   }
 }
 

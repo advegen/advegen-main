@@ -313,6 +313,7 @@
      ========================================================================== */
   .site-footer {
     padding-block: var(--s-3);
+    padding-block-end: max(var(--s-3), env(safe-area-inset-bottom, 0px));
     background: var(--deep);
     border-block-start: 0;
     color: #e7e0ee;
@@ -454,7 +455,7 @@
   }
 
   /* ==========================================================================
-     Boot sequence: one flat lockup, under a second, no gradients or shadows
+     Boot sequence: one flat lockup, about a second, no gradients or shadows
      ========================================================================== */
   .boot {
     position: fixed;
@@ -465,7 +466,27 @@
     background: var(--deep);
     color: var(--white);
     pointer-events: none;
-    animation: boot-out 180ms 820ms var(--ease-out) both;
+    animation: boot-out 200ms 900ms var(--ease-out) both;
+  }
+
+  /* The overlay sits inside the scrollbar gutter, so paint the gutter dark
+     while the boot is on screen. Scoped to has-js: without scripts the boot
+     hides on its own but no class is applied, and the light track returns. */
+  html.has-js:has(.boot) {
+    scrollbar-color: var(--ink-40) var(--deep);
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    html.has-js:has(.boot)::-webkit-scrollbar-track,
+    html.has-js:has(.boot) body::-webkit-scrollbar-track {
+      background: var(--deep);
+      border-inline-start-color: var(--deep);
+    }
+
+    html.has-js:has(.boot)::-webkit-scrollbar-thumb,
+    html.has-js:has(.boot) body::-webkit-scrollbar-thumb {
+      border-color: var(--deep);
+    }
   }
 
   .boot-lock {

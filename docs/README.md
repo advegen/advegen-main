@@ -50,10 +50,12 @@ Documentation for the current site. Intent and implementation notes for each pub
 
 - Scroll-driven section reveals, press states, click ink and short open/close motion on both menus. The pointer is the native one.
 - The scrollbar is styled with the brand hairline and thumb, and `scrollbar-gutter: stable` keeps it from appearing and disappearing between pages.
-- All motion is disabled under `prefers-reduced-motion` and without JavaScript. Browsers without `animation-timeline` get a small IntersectionObserver reveal instead.
+- All motion is disabled under `prefers-reduced-motion` and without JavaScript. Section reveals use one IntersectionObserver path in every browser, and anything already on screen is settled at load, so text never shifts while it is read.
 - `.has-js` gates the Start menu and motion; the three-line menu and `<noscript>` nav remain.
 
 ## Deep audit
+
+[Motion, mobile overlap and launch audit](audit/2026-12-04-motion-and-overlap-audit.md): the 4 December 2026 pass on sticky headings, desktop reveal drift, the boot gutter, metadata and launch readiness, with the applied fixes and verification.
 
 [Deep audit and fix plan](audit/2026-12-03-deep-audit.md): 25 findings across speed, SEO, design, UI/UX, front end and backend, with a P0-P3 plan and the fixes applied.
 

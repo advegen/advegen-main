@@ -745,7 +745,8 @@
     max-width: 96rem;
     min-height: 100%;
     margin-inline: auto;
-    padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter) clamp(1rem, 2.5vw, 2rem);
+    padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter)
+      max(clamp(1rem, 2.5vw, 2rem), env(safe-area-inset-bottom, 0px));
   }
 
   .site-menu-full-head {

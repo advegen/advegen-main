@@ -652,43 +652,9 @@
   }
 
   /* ---------- Motion (opt-in only) ---------- */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .reveal {
-        animation: rise linear both;
-        animation-timeline: view();
-        animation-range: entry 5% cover 22%;
-      }
-
-      main > .section > .container {
-        animation: section-rise linear both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 14%;
-      }
-
-      @keyframes rise {
-        from {
-          translate: 0 1.25rem;
-        }
-        to {
-          translate: 0 0;
-        }
-      }
-
-      @keyframes section-rise {
-        from {
-          translate: 0 1rem;
-        }
-        to {
-          translate: 0 0;
-        }
-      }
-    }
-  }
-
-  /* Fallback for browsers without scroll-driven animations. The class is
-     added by main.ts only when animation-timeline is unsupported. Translate
-     only, so text never sits at a partial opacity that lowers contrast. */
+  /* One IntersectionObserver path for every browser. The class is added by
+     main.ts, so a no-JS visitor never sees translated text. Translate only,
+     so text never sits at a partial opacity that lowers contrast. */
   @media (prefers-reduced-motion: no-preference) {
     .reveal-js main > .section > .container {
       translate: 0 1rem;
@@ -791,15 +757,6 @@
 @layer components {
   .mt-1 {
     margin-block-start: 0.75rem;
-  }
-}
-
-
-@layer components {
-  @media (max-width: 859.98px) {
-    .site-header .header-cta {
-      display: none;
-    }
   }
 }
 
