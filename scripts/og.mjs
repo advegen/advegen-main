@@ -60,12 +60,10 @@ const templates = pages.map(([slug, kicker, title]) => {
     align-items: center;
     justify-content: space-between;
   }
-  .wordmark {
-    font-family: "League Spartan", sans-serif;
-    font-weight: 700;
-    font-size: 26px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+  .lockup {
+    display: block;
+    width: 240px;
+    height: auto;
   }
   .year, .domain {
     font-size: 15px;
@@ -103,7 +101,7 @@ const templates = pages.map(([slug, kicker, title]) => {
 <body>
   <div class="card">
     <div class="top">
-      <span class="wordmark">Advegen</span>
+      <img class="lockup" src="file://${cwd}/src/assets/img/brand/logo-lockup-reverse-1206.png" alt="Advegen" width="1206" height="304">
       <span class="year">2026</span>
     </div>
     <div class="middle">
@@ -136,6 +134,7 @@ for (const { slug, htmlPath } of templates) {
       `--user-data-dir=/tmp/chrome-og-${slug}`,
       "--hide-scrollbars",
       "--force-device-scale-factor=1",
+      "--virtual-time-budget=2000",
       "--window-size=1200,630",
       "--screenshot=" + png,
       "file://" + htmlPath,
