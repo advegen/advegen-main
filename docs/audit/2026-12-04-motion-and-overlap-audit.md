@@ -1,7 +1,7 @@
 # Motion, mobile overlap and launch audit, 4 December 2026
 
-**Status:** implemented in this pass and committed locally. Not yet pushed to the Pages
-mirror.
+**Status:** implemented and deployed to the Pages mirror on 4 December 2026 (source
+`df6a3ce`, mirror `b256dce`).
 
 Build audited: `f2720ef` served from `_site` at `http://127.0.0.1:8080`, Chrome 152.
 Geometry, links, headers, canonical and form state were checked against the live mirror;
@@ -110,4 +110,3 @@ at 900 ms and runs 200 ms; `main.ts` removes the node at 1300 ms at the latest. 
 - GitHub Pages can send HSTS but cannot set `frame-ancestors`,
   `X-Content-Type-Options` or `Permissions-Policy` at the response level. The meta CSP
   remains the only option on this host.
-- The branch is committed locally and awaits an explicit push approval.
