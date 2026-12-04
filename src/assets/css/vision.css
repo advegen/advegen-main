@@ -492,8 +492,8 @@
   .boot-lock {
     display: grid;
     justify-items: center;
-    gap: 0.9rem;
-    width: min(84vw, 20rem);
+    gap: 1.25rem;
+    width: min(88vw, 26rem);
     text-align: center;
   }
 
@@ -506,30 +506,10 @@
     animation: boot-rule 260ms var(--ease-out) both;
   }
 
-  .boot-mark {
-    width: 84px;
+  .boot-lockup {
+    width: 100%;
     height: auto;
-    animation: boot-mark 520ms 140ms var(--ease-out) both;
-  }
-
-  .boot-word {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: var(--white);
-    animation: boot-fade 260ms 430ms var(--ease-out) both;
-  }
-
-  .boot-note {
-    margin: 0;
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--lilac);
-    animation: boot-fade 260ms 520ms var(--ease-out) both;
+    animation: boot-lockup 520ms 140ms var(--ease-out) both;
   }
 
   @keyframes boot-rule {
@@ -541,21 +521,10 @@
     }
   }
 
-  @keyframes boot-mark {
+  @keyframes boot-lockup {
     from {
       opacity: 0;
       transform: translateY(6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes boot-fade {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
     }
     to {
       opacity: 1;

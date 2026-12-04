@@ -7,7 +7,7 @@
 
 | Layer | State today |
 |---|---|
-| Home boot | `partials/boot.njk` runs a 1 s flat sequence once per tab session: hairline, mark reveal, wordmark, descriptor, fade out |
+| Home boot | `partials/boot.njk` runs a 1.1 s flat sequence once per tab session: hairline, reverse lockup, fade out |
 | Page changes | Cross-document View Transitions: old root fades 160 ms, new root rises 4 px and fades 220 ms |
 | Scroll | One IntersectionObserver rise, translate only, 16 px; content already on screen is settled at load, so nothing shifts while it is read |
 | Menus | Full-screen index fades and rises 8 px in 160 ms; Start opens from the bottom right in 140 ms; the list scrolls inside the panel |
@@ -55,13 +55,11 @@ Do not redraw or reinterpret the mark. If an SVG cannot be traced faithfully fro
 
 | Time | Applied |
 |---|---|
-| 0 to 260 ms | A 1 px lilac rule scales from the left inside a 20 rem lockup |
-| 140 to 660 ms | The preloaded 512 px mark (the hero asset) fades in with a 6 px rise |
-| 430 to 690 ms | The wordmark fades up |
-| 520 to 780 ms | The descriptor fades up |
+| 0 to 260 ms | A 1 px lilac rule scales from the left inside a 26 rem lockup |
+| 140 to 660 ms | The reverse lockup (mark, wordmark and lilac tagline) fades in with a 6 px rise |
 | 900 to 1100 ms | The overlay fades out; `main.ts` removes it at 1300 ms at the latest |
 
-Slow and save-data connections skip the overlay outright. The scrollbar gutter is painted dark while the overlay is on screen, so the fixed panel never leaves a light strip at the right edge.
+On 4 December 2026 the separate mark, wordmark and descriptor were replaced by the finalized horizontal reverse lockup from the 2026 brand kit, so the tagline is now the official "Branding built on strategy." Slow and save-data connections skip the overlay outright. The scrollbar gutter is painted dark while the overlay is on screen, so the fixed panel never leaves a light strip at the right edge.
 
 ### 2.4 Performance rules
 
@@ -119,7 +117,7 @@ The boot overlay's hairline and the home tape hairline share a coordinate. When 
 | Phase | Scope | Exit criteria |
 |---|---|---|
 | **B0. Decide the asset** | Trace or commission an SVG monogram, or confirm the PNG clip path | The mark is exact, one file, under 2 KB inline |
-| **B1. Boot layer** | `boot.js` gate, overlay markup, CSS timeline, session flag, skip rules | Implemented: `partials/boot.njk`, `vision.css`, `main.ts`; first visit plays in under 1000 ms; reload, no-JS and reduced motion show no lasting overlay |
+| **B1. Boot layer** | `boot.js` gate, overlay markup, CSS timeline, session flag, skip rules | Implemented: `partials/boot.njk`, `vision.css`, `main.ts`; first visit plays in about 1.1 s; reload, no-JS and reduced motion show no lasting overlay |
 | **B2. Crisp pass** | Link rules, press states, index and Start stagger, theme snap, form states | Every interaction responds within 90 ms; no layout shift |
 | **B3. Transition tuning** | View transition timing, shared hairline alignment, scroll reveal distances | No flash, no double entrance, no scroll jump |
 | **B4. Measure and prune** | Lighthouse, trace, axe, 4x CPU throttle, 320 px and 1440 px | Budgets in section 2.4 hold; remove any effect that fails |

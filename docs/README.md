@@ -23,7 +23,7 @@ Documentation for the current site. Intent and implementation notes for each pub
 - [Improvement audit](design/improvement-audit.md): what changed and the open roadmap.
 - [Enhancement plan](design/enhancement-plan-2026-12.md): launch readiness, the orb and 3D roadmap.
 - [Interaction and motion analysis](design/interaction-and-motion-analysis.md): the motion layer and its history.
-- [Logo bootup and crisp motion plan](design/bootup-and-motion-plan.md): the proposed startup sequence and interaction recipes, not yet implemented.
+- [Logo bootup and crisp motion plan](design/bootup-and-motion-plan.md): the startup sequence and interaction recipes, implemented and refined.
 - [Repositories](operations/repositories.md): every Advegen repository and the deploy flow.
 - [Backup, restore and deployment](operations/backup.md): mirrors, snapshots and Pages setup.
 - [ADR-0008](adr/0008-start-screen-ui.md) and [ADR-0009](adr/0009-editorial-cover-home.md).
